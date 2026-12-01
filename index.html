@@ -1,1 +1,29 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#293f3b"><title>万物学习 · 葡萄酒</title><link rel="stylesheet" href="./wine.css?v=20261125c"></head><body><div id="app"></div><script type="module" src="./wine.mjs?v=20261125c"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#eeece7">
+  <title>酒窖图谱 · 全球奢华酒单与品鉴测验</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Hanken+Grotesk:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css?v=20261201e">
+  <link rel="stylesheet" href="./wine.css?v=20261201e">
+</head>
+<body>
+  <div class="progress-spine" aria-hidden="true"><span class="progress-spine__bar" id="spine-bar"></span></div>
+  <div id="app">
+    <noscript>
+      <main class="container" style="padding: 4rem 0;">
+        <h1>酒窖图谱</h1>
+        <p>请启用 JavaScript 以浏览全球奢华酒店、机场贵宾室与米其林餐厅酒单，并开启随机品鉴测验。</p>
+      </main>
+    </noscript>
+  </div>
+  <dialog id="wine-dialog" class="wine-dialog" aria-labelledby="dialog-title"></dialog>
+  <script type="module" src="./app.mjs?v=20261201e"></script>
+</body>
+</html>

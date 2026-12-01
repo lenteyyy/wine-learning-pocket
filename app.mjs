@@ -1,0 +1,1047 @@
+import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261201e';
+import {
+  ATLAS_CHAPTERS,
+  WINE_CATEGORIES_OVERVIEW,
+  TASTING_METRICS,
+  TASTING_STEPS,
+  SPARKLING_STYLES,
+  CHAMPAGNE_TYPES,
+  CHAMPAGNE_DOSAGE,
+  WHITE_GRAPES,
+  CHARDONNAY_COMPARE,
+  RED_GRAPES,
+  BORDEAUX_BURGUNDY,
+  WORLD_REGIONS,
+  LABEL_ANATOMY,
+  LABEL_TOKENS,
+  SWEET_METHODS,
+  PAIRING_MATRIX
+} from './data/atlas.mjs?v=20261201e';
+import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261201e';
+
+const T = (s, h, e) => [s, h, e];
+const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u) ? u : '');
+function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+const UI = {
+  brand: T('酒窖图谱', '酒窖圖譜', 'Cellar Atlas'),
+  navCellar: T('全球酒单', '全球酒單', 'Cellar'),
+  navAtlas: T('风味辞典', '風味辭典', 'Atlas'),
+  navQuiz: T('随机测验', '隨機測驗', 'Quiz'),
+  heroTitle: T('全球奢华酒单与品鉴图谱', '全球奢華酒單與品鑑圖譜', 'Global Luxury Wine Lists & Tasting Atlas'),
+  heroLead: T('收录航司头等商务空中酒单、机场贵宾室、奢华酒店、行政酒廊与米其林餐厅真实选酒，随时随机抽题检验储备。', '收錄航司頭等商務空中酒單、機場貴賓室、奢華酒店、行政酒廊與米芝蓮餐廳真實選酒，隨時隨機抽題檢驗儲備。', 'Real wine lists from First & Business cabins, airport lounges, grand hotels, executive clubs, and Michelin dining rooms — paired with randomized testing.'),
+  ctaQuiz: T('开始随机测验', '開始隨機測驗', 'Start random quiz'),
+  ctaCellar: T('浏览全球酒单', '瀏覽全球酒單', 'Browse wine lists'),
+  showcaseTitle: T('传奇场所酒单精选', '傳奇場所酒單精選', 'Signature Venue Pours'),
+  cellarTitle: T('全库酒单图鉴', '全庫酒單圖鑑', 'Complete Cellar'),
+  searchPlaceholder: T('搜索酒庄、酒名、产区、葡萄或场所', '搜尋酒莊、酒名、產區、葡萄或場所', 'Search estate, wine, region, grape, or venue'),
+  savedOnly: T('已收藏', '已收藏', 'Saved'),
+  emptyWines: T('当前筛选条件下未找到酒款。', '當前篩選條件下未找到酒款。', 'No bottles match the current filters.'),
+  acidity: T('酸度', '酸度', 'Acidity'),
+  tannin: T('单宁', '單寧', 'Tannin'),
+  body: T('酒体', '酒體', 'Body'),
+  sweetness: T('甜度', '甜度', 'Sweetness'),
+  venueLabel: T('出现场所', '出現場所', 'Venue'),
+  regionLabel: T('产区', '產區', 'Region'),
+  grapeLabel: T('核心葡萄', '核心葡萄', 'Grapes'),
+  classLabel: T('分级与风格', '分級與風格', 'Classification'),
+  aromaLabel: T('风味特征', '風味特徵', 'Tasting notes'),
+  pairingLabel: T('餐酒搭配', '餐酒搭配', 'Pairing'),
+  tempLabel: T('适饮温度', '適飲溫度', 'Serving temperature'),
+  atlasStyles: T('01 葡萄酒的五大基本分类', '01 葡萄酒的五大基本分類', '01 Five Fundamental Styles'),
+  atlasTasting: T('02 五维品鉴指标与四步法', '02 五維品鑑指標與四步法', '02 Five Dimensions & Four-Step Tasting'),
+  atlasSparkling: T('03 香槟与全球起泡酒体系', '03 香檳與全球氣泡酒體系', '03 Champagne & Sparkling Systems'),
+  atlasWhites: T('04 白葡萄酒品种与橡木桶分化', '04 白葡萄酒品種與橡木桶分化', '04 White Varieties & Oak Expression'),
+  atlasReds: T('05 红葡萄酒十大品种结构图谱', '05 紅葡萄酒十大品種結構圖譜', '05 Ten Red Varieties by Structure'),
+  atlasRegions: T('06 波尔多、勃艮第与世界核心产区', '06 波爾多、勃艮第與世界核心產區', '06 Bordeaux, Burgundy & Global Terroirs'),
+  atlasLabels: T('07 真酒标逐段解剖与术语拆解', '07 真酒標逐段解剖與術語拆解', '07 Label Anatomy & Key Terms'),
+  atlasSweet: T('08 甜酒与加强酒深层工艺', '08 甜酒與加強酒深層工藝', '08 Dessert & Fortified Craft'),
+  atlasPairing: T('09 餐酒搭配底层对照', '09 餐酒搭配底層對照', '09 Food & Wine Pairing Matrix'),
+  quizTitle: T('随机酒品知识测验', '隨機酒品知識測驗', 'Randomized Sommelier Exam'),
+  quizWrongMode: T('错题专练', '錯題專練', 'Missed'),
+  quizReshuffle: T('重新洗牌', '重新洗牌', 'Reshuffle'),
+  quizNext: T('下一题', '下一題', 'Next question'),
+  quizFinish: T('查看成绩', '查看成績', 'View score'),
+  quizAgain: T('再抽一轮随机题', '再抽一輪隨機題', 'Draw new random set'),
+  quizCorrect: T('答对', '答對', 'Correct'),
+  quizStreak: T('连胜', '連勝', 'Streak'),
+  quizAccuracy: T('正确率', '正確率', 'Accuracy'),
+  quizDoneTitle: T('本轮随机测验完成', '本輪隨機測驗完成', 'Session complete'),
+  quizRightPrefix: T('回答正确：', '回答正確：', 'Correct — '),
+  quizWrongPrefix: T('正确答案：', '正確答案：', 'Answer — '),
+  close: T('关闭', '關閉', 'Close'),
+  save: T('收藏酒款', '收藏酒款', 'Save bottle'),
+  saved: T('已收藏', '已收藏', 'Saved')
+};
+
+const POOL = buildQuestionPool(WINES);
+
+const savedSession = readJSON('cellar-quiz-session-v1', null);
+const restoredQuestions = savedSession ? hydrateSession(POOL, savedSession.items) : null;
+
+const state = {
+  lang: Math.max(0, Math.min(2, Number(localStorage.getItem('cellar-lang') || 0) || 0)),
+  view: 'cellar',
+  venueCat: 'all',
+  style: 'all',
+  country: 'all',
+  search: '',
+  savedOnly: false,
+  savedIds: Array.isArray(readJSON('cellar-saved', [])) ? readJSON('cellar-saved', []) : [],
+  activeAnatomy: LABEL_ANATOMY[0].key,
+  activeToken: LABEL_TOKENS[0].key,
+  quizTopic: savedSession && typeof savedSession.topic === 'string' ? savedSession.topic : 'all',
+  quizCount: savedSession && [10, 15, 25].includes(savedSession.count) ? savedSession.count : 15,
+  quizSession: restoredQuestions || [],
+  quizIndex: restoredQuestions && Number.isInteger(savedSession.index) ? Math.max(0, Math.min(restoredQuestions.length, savedSession.index)) : 0,
+  quizAnswered: restoredQuestions && (savedSession.answered === null || Number.isInteger(savedSession.answered)) ? savedSession.answered : null,
+  quizScore: restoredQuestions && Number.isInteger(savedSession.score) ? savedSession.score : 0,
+  quizStreak: Number(localStorage.getItem('cellar-streak') || 0) || 0,
+  wrongIds: Array.isArray(readJSON('cellar-wrong', [])) ? readJSON('cellar-wrong', []) : [],
+  totalAnswered: Number(localStorage.getItem('cellar-total') || 0) || 0,
+  totalCorrect: Number(localStorage.getItem('cellar-correct') || 0) || 0
+};
+
+const tr = (arr) => arr[state.lang];
+
+function persist() {
+  try {
+    localStorage.setItem('cellar-lang', String(state.lang));
+    localStorage.setItem('cellar-saved', JSON.stringify(state.savedIds));
+    localStorage.setItem('cellar-wrong', JSON.stringify(state.wrongIds));
+    localStorage.setItem('cellar-total', String(state.totalAnswered));
+    localStorage.setItem('cellar-correct', String(state.totalCorrect));
+    localStorage.setItem('cellar-streak', String(state.quizStreak));
+    localStorage.setItem('cellar-quiz-session-v1', JSON.stringify({
+      topic: state.quizTopic,
+      count: state.quizCount,
+      index: state.quizIndex,
+      answered: state.quizAnswered,
+      score: state.quizScore,
+      items: state.quizSession.map((q) => ({ id: q.id, order: q.optionOrder }))
+    }));
+  } catch {
+    // Ignore storage quota or private-mode errors cleanly.
+  }
+}
+
+function startQuizSession(topic = state.quizTopic, count = state.quizCount) {
+  state.quizTopic = topic;
+  state.quizCount = count;
+  state.quizSession = drawRandomSession(POOL, topic, count, state.wrongIds);
+  state.quizIndex = 0;
+  state.quizAnswered = null;
+  state.quizScore = 0;
+  persist();
+}
+
+if (!state.quizSession.length) {
+  startQuizSession(state.quizTopic, state.quizCount);
+}
+
+function filteredWines() {
+  const q = state.search.trim().toLowerCase();
+  return WINES.filter((w) => {
+    if (state.savedOnly && !state.savedIds.includes(w.id)) return false;
+    if (state.venueCat !== 'all' && w.venueCategory !== state.venueCat) return false;
+    if (state.style !== 'all' && w.style !== state.style) return false;
+    if (state.country !== 'all' && w.country !== state.country) return false;
+    if (!q) return true;
+    const hay = [
+      w.name,
+      ...w.venue,
+      ...w.region,
+      ...w.grape,
+      ...w.classification,
+      ...w.aromas,
+      ...w.pairing
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function heartSvg(filled) {
+  return `<svg width="18" height="18" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.9 3.2 4.5 6.8 4.5c2.1 0 3.7 1.1 5.2 2.8 1.5-1.7 3.1-2.8 5.2-2.8 3.6 0 5.8 3.4 4.3 6.8-2 4.5-9.5 9.2-9.5 9.2z"/></svg>`;
+}
+
+function renderGauge(label, value) {
+  const ratio = Math.max(0, Math.min(1, value / 5));
+  return `<div class="gauge"><span class="gauge__label">${label}</span><div class="gauge__track"><div class="gauge__fill" style="transform:scaleX(${ratio})"></div></div></div>`;
+}
+
+function renderWineCard(w) {
+  const isSaved = state.savedIds.includes(w.id);
+  return `
+    <article class="wine-card" data-style="${w.style}" data-reveal>
+      <button type="button" class="fav-btn" data-fav="${w.id}" aria-pressed="${isSaved}" aria-label="${isSaved ? tr(UI.saved) : tr(UI.save)}">
+        ${heartSvg(isSaved)}
+      </button>
+      <div class="wine-card__plate" data-open="${w.id}" role="button" tabindex="0" aria-label="${esc(w.name)}">
+        <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'wine-card__fallback',textContent:this.alt}))">
+      </div>
+      <div class="wine-card__body">
+        <span class="wine-card__venue">${esc(tr(w.venue))}</span>
+        <h3 class="wine-card__name" data-open="${w.id}">${esc(w.name)}</h3>
+        <p class="wine-card__meta">${esc(tr(w.region))} / ${esc(tr(w.grape))}</p>
+        <p class="wine-card__aromas">${esc(tr(w.aromas))}</p>
+        <div class="gauges">
+          ${renderGauge(tr(UI.acidity), w.profile.acidity)}
+          ${renderGauge(w.style === 'red' ? tr(UI.tannin) : tr(UI.sweetness), w.style === 'red' ? w.profile.tannin : w.profile.sweetness)}
+          ${renderGauge(tr(UI.body), w.profile.body)}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderHero() {
+  const heroIds = ['krug-grande-cuvee', 'chateau-margaux', 'domaine-leflaive-puligny'];
+  const picks = heroIds.map((id) => WINES.find((w) => w.id === id)).filter(Boolean);
+  return `
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__title">${tr(UI.heroTitle)}</h1>
+          <p class="hero__lead">${tr(UI.heroLead)}</p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" data-view="quiz" data-magnetic data-ripple>${tr(UI.ctaQuiz)}</button>
+            <button type="button" class="btn" data-scroll="#cellar-anchor" data-magnetic data-ripple>${tr(UI.ctaCellar)}</button>
+          </div>
+        </div>
+        <div class="hero__stage" id="hero-parallax">
+          ${picks.map((w) => `
+            <button type="button" class="triptych-card" data-open="${w.id}">
+              <span class="triptych-card__frame">
+                <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" referrerpolicy="no-referrer">
+              </span>
+              <span class="triptych-card__name">${esc(w.name)}</span>
+              <span class="triptych-card__venue">${esc(tr(w.venue))}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderCellarView() {
+  const featured = WINES.filter((w) => w.featured);
+  const list = filteredWines();
+  return `
+    ${renderHero()}
+    <section class="showcase">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.showcaseTitle)}</h2>
+          <span class="section-bar__count">${featured.length}</span>
+        </div>
+        <div class="snap-rail">
+          ${featured.map((w) => `
+            <button type="button" class="snap-card" data-open="${w.id}">
+              <span class="snap-card__media">
+                <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" loading="lazy" referrerpolicy="no-referrer">
+              </span>
+              <span class="snap-card__info">
+                <span class="snap-card__venue">${esc(tr(w.venue))}</span>
+                <span class="snap-card__name">${esc(w.name)}</span>
+                <span class="snap-card__region">${esc(tr(w.region))}</span>
+              </span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="cellar-section" id="cellar-anchor">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.cellarTitle)}</h2>
+          <span class="section-bar__count" id="cellar-count">${list.length} / ${WINES.length}</span>
+        </div>
+
+        <div class="filter-rail">
+          <div class="filter-rail__top">
+            <div class="seg-group" data-seg="venue" role="group" aria-label="${tr(UI.venueLabel)}">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              ${VENUE_CATEGORIES.map((c) => `
+                <button type="button" class="seg-btn" data-venue="${c.id}" aria-pressed="${state.venueCat === c.id}">${tr(c.label)}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="filter-rail__bottom">
+            <input id="wine-search" class="field-input" type="search" value="${esc(state.search)}" placeholder="${esc(tr(UI.searchPlaceholder))}" aria-label="${esc(tr(UI.searchPlaceholder))}">
+            <select id="style-select" class="field-select" aria-label="${tr(UI.classLabel)}">
+              ${WINE_STYLES.map((s) => `<option value="${s.id}" ${state.style === s.id ? 'selected' : ''}>${tr(s.label)}</option>`).join('')}
+            </select>
+            <select id="country-select" class="field-select" aria-label="${tr(UI.regionLabel)}">
+              ${COUNTRIES.map((c) => `<option value="${c.id}" ${state.country === c.id ? 'selected' : ''}>${tr(c.label)}</option>`).join('')}
+            </select>
+            <button type="button" class="fav-filter-btn" id="saved-filter" aria-pressed="${state.savedOnly}">
+              ${heartSvg(state.savedOnly)}
+              <span>${tr(UI.savedOnly)} (${state.savedIds.length})</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="wine-grid" id="wine-grid">
+          ${list.length ? list.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderAtlasView() {
+  const token = LABEL_TOKENS.find((t) => t.key === state.activeToken) || LABEL_TOKENS[0];
+  const anatomy = LABEL_ANATOMY.find((a) => a.key === state.activeAnatomy) || LABEL_ANATOMY[0];
+  return `
+    <section class="atlas-section container">
+      <nav class="atlas-toc" aria-label="Atlas chapters">
+        ${ATLAS_CHAPTERS.map((ch) => `<a class="atlas-toc__link" href="#${ch.id}">${tr(ch.label)}</a>`).join('')}
+      </nav>
+
+      <div class="atlas-chapter" id="ch-styles" data-reveal>
+        <div class="section-bar">
+          <h1 class="section-bar__title">${tr(UI.atlasStyles)}</h1>
+          <span class="section-bar__count">05</span>
+        </div>
+        <div class="class-grid">
+          ${WINE_CATEGORIES_OVERVIEW.map((c) => `
+            <button type="button" class="class-card" data-style="${c.style}" data-style-jump="${c.style}">
+              <span class="class-card__name">${tr(c.name)}</span>
+              <span class="class-card__en">${c.en}</span>
+              <span>${tr(c.method)}</span>
+              <span>${tr(c.profile)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-tasting" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.atlasTasting)}</h2>
+          <span class="section-bar__count">05 + 04</span>
+        </div>
+        <div class="metric-table">
+          ${TASTING_METRICS.map((m) => `
+            <div class="metric-row">
+              <span class="metric-row__name">${tr(m.name)}</span>
+              <span class="metric-row__en">${m.en}</span>
+              <span>${tr(m.feel)}</span>
+              <span>${tr(m.source)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="steps-grid">
+          ${TASTING_STEPS.map((s) => `
+            <div class="step-cell">
+              <span class="step-cell__num">${s.num}</span>
+              <span class="step-cell__title">${tr(s.title)}</span>
+              <span>${tr(s.detail)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-sparkling" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.atlasSparkling)}</h2>
+          <span class="section-bar__count">g/L</span>
+        </div>
+        <div class="compare-grid">
+          ${SPARKLING_STYLES.map((sp) => `
+            <article class="compare-card">
+              <h3 class="compare-card__head">${tr(sp.name)}</h3>
+              <p class="compare-card__sub">${tr(sp.method)}</p>
+              <p>${tr(sp.notes)}</p>
+            </article>
+          `).join('')}
+        </div>
+        <div class="pairing-table">
+          ${CHAMPAGNE_TYPES.map((ct) => `
+            <div class="pairing-row">
+              <span class="pairing-row__food">${ct.term}</span>
+              <span class="pairing-row__wine">${tr(ct.meaning)}</span>
+              <span>${tr(ct.style)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="dosage-table">
+          ${CHAMPAGNE_DOSAGE.map((d) => `
+            <div class="dosage-row">
+              <span class="dosage-row__term">${d.term}</span>
+              <span class="dosage-row__sugar">${d.sugar}</span>
+              <div class="dosage-row__bar"><div class="dosage-row__fill" style="transform:scaleX(${d.fill / 100})"></div></div>
+              <span>${tr(d.note)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-whites" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.atlasWhites)}</h2>
+          <span class="section-bar__count">${WHITE_GRAPES.length}</span>
+        </div>
+        <div class="grape-grid">
+          ${WHITE_GRAPES.map((g) => `
+            <button type="button" class="grape-row" data-grape-jump="${esc(g.query)}">
+              <span class="grape-row__head">
+                <span class="grape-row__name">${tr(g.name)}</span>
+                <span class="grape-row__region">${tr(g.regions)}</span>
+              </span>
+              <span class="grape-row__aromas">${tr(g.aromas)}</span>
+              <span class="gauges">
+                ${renderGauge(tr(UI.acidity), g.acidity)}
+                ${renderGauge(tr(UI.body), g.body)}
+                ${renderGauge(tr(UI.sweetness), 1)}
+              </span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="compare-grid">
+          ${CHARDONNAY_COMPARE.map((c) => `
+            <article class="compare-card">
+              <h3 class="compare-card__head">${tr(c.head)}</h3>
+              <p class="compare-card__sub">${tr(c.sub)}</p>
+              <p>${tr(c.body)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-reds" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.atlasReds)}</h2>
+          <span class="section-bar__count">${RED_GRAPES.length}</span>
+        </div>
+        <div class="grape-grid">
+          ${RED_GRAPES.map((g) => `
+            <button type="button" class="grape-row" data-grape-jump="${esc(g.query)}">
+              <span class="grape-row__head">
+                <span class="grape-row__name">${tr(g.name)}</span>
+                <span class="grape-row__region">${tr(g.regions)}</span>
+              </span>
+              <span class="grape-row__aromas">${tr(g.aromas)}</span>
+              <span class="gauges">
+                ${renderGauge(tr(UI.acidity), g.acidity)}
+                ${renderGauge(tr(UI.tannin), g.tannin)}
+                ${renderGauge(tr(UI.body), g.body)}
+              </span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-regions" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.atlasRegions)}</h2>
+          <span class="section-bar__count">${WORLD_REGIONS.length}</span>
+        </div>
+        <div class="compare-grid">
+          ${BORDEAUX_BURGUNDY.map((b) => `
+            <article class="compare-card">
+              <h3 class="compare-card__head">${tr(b.head)}</h3>
+              <p class="compare-card__sub">${tr(b.sub)}</p>
+              <p>${tr(b.body)}</p>
+            </article>
+          `).join('')}
+        </div>
+        <div class="region-grid">
+          ${WORLD_REGIONS.map((r) => `
+            <button type="button" class="region-cell" data-grape-jump="${esc(r.query)}">
+              <span class="region-cell__country">${tr(r.country)}</span>
+              <span class="region-cell__name">${tr(r.name)}</span>
+              <span>${tr(r.style)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-labels" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.atlasLabels)}</h2>
+          <span class="section-bar__count">${LABEL_TOKENS.length}</span>
+        </div>
+        <div class="label-anatomy">
+          <div class="label-anatomy__line">
+            ${LABEL_ANATOMY.map((part) => `
+              <button type="button" class="anatomy-part" data-anatomy="${part.key}" aria-pressed="${part.key === anatomy.key}">${part.text}</button>
+            `).join('')}
+          </div>
+          <div class="anatomy-readout">
+            <span class="anatomy-readout__role">${tr(anatomy.role)}</span>
+            <span class="anatomy-readout__desc">${tr(anatomy.desc)}</span>
+          </div>
+        </div>
+        <div class="decoder">
+          <div class="decoder__tokens">
+            ${LABEL_TOKENS.map((t) => `
+              <button type="button" class="decoder-chip" data-token="${t.key}" aria-pressed="${t.key === token.key}">${t.term}</button>
+            `).join('')}
+          </div>
+          <article class="decoder__panel">
+            <span class="decoder__cat">${tr(token.category)}</span>
+            <h3 class="decoder__term">${token.term}</h3>
+            <p class="decoder__meaning">${tr(token.meaning)}</p>
+            <p class="decoder__example">${esc(token.example)}</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-sweet" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.atlasSweet)}</h2>
+          <span class="section-bar__count">${SWEET_METHODS.length}</span>
+        </div>
+        <div class="compare-grid">
+          ${SWEET_METHODS.map((sw) => `
+            <article class="compare-card">
+              <h3 class="compare-card__head">${tr(sw.head)}</h3>
+              <p class="compare-card__sub">${tr(sw.sub)}</p>
+              <p>${tr(sw.body)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-pairing" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.atlasPairing)}</h2>
+          <span class="section-bar__count">${PAIRING_MATRIX.length}</span>
+        </div>
+        <div class="pairing-table">
+          ${PAIRING_MATRIX.map((p) => `
+            <div class="pairing-row">
+              <span class="pairing-row__food">${tr(p.food)}</span>
+              <span class="pairing-row__wine">${tr(p.wine)}</span>
+              <span>${tr(p.logic)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderQuizView() {
+  const accuracy = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+  const total = state.quizSession.length;
+  const done = state.quizIndex >= total;
+  const current = !done ? state.quizSession[state.quizIndex] : null;
+  const progressRatio = total ? Math.min(1, (state.quizIndex + (state.quizAnswered !== null ? 1 : 0)) / total) : 0;
+
+  return `
+    <section class="quiz-section container">
+      <div class="section-bar">
+        <h1 class="section-bar__title">${tr(UI.quizTitle)}</h1>
+        <div class="quiz-stats">
+          <span class="quiz-stat">${tr(UI.quizCorrect)} <strong>${state.quizScore}/${total}</strong></span>
+          <span class="quiz-stat">${tr(UI.quizStreak)} <strong>${state.quizStreak}</strong></span>
+          <span class="quiz-stat">${tr(UI.quizAccuracy)} <strong>${accuracy}%</strong></span>
+        </div>
+      </div>
+
+      <div class="quiz-controls">
+        <div class="seg-group" data-seg="quiz-topic" role="group">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          ${QUIZ_TOPICS.map((tp) => `
+            <button type="button" class="seg-btn" data-topic="${tp.id}" aria-pressed="${state.quizTopic === tp.id}">${tr(tp.label)}</button>
+          `).join('')}
+          ${state.wrongIds.length ? `<button type="button" class="seg-btn" data-topic="wrong" aria-pressed="${state.quizTopic === 'wrong'}">${tr(UI.quizWrongMode)} (${state.wrongIds.length})</button>` : ''}
+        </div>
+        <div class="masthead__controls">
+          <div class="seg-group" data-seg="quiz-count" role="group" aria-label="Questions per round">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            ${[10, 15, 25].map((n) => `
+              <button type="button" class="seg-btn" data-qcount="${n}" aria-pressed="${state.quizCount === n}">${n}</button>
+            `).join('')}
+          </div>
+          <button type="button" class="btn btn--ghost" id="quiz-reshuffle" data-magnetic data-ripple>${tr(UI.quizReshuffle)} (${POOL.length})</button>
+        </div>
+      </div>
+
+      <div class="quiz-stage">
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" style="transform:scaleX(${progressRatio})"></div></div>
+        ${done ? `
+          <div class="quiz-summary">
+            <h2>${tr(UI.quizDoneTitle)}</h2>
+            <div class="quiz-summary__score">${state.quizScore} / ${total}</div>
+            <div>
+              <button type="button" class="btn btn--primary" id="quiz-again" data-magnetic data-ripple>${tr(UI.quizAgain)}</button>
+            </div>
+          </div>
+        ` : `
+          <div class="quiz-head">
+            <span>${state.quizIndex + 1} / ${total}</span>
+            <span>${esc(tr((QUIZ_TOPICS.find((t) => t.id === current.topic) || QUIZ_TOPICS[0]).label))}</span>
+          </div>
+          ${current.wine ? `
+            <div class="quiz-bottle">
+              <img src="${esc(safeUrl(current.wine.img))}" alt="" referrerpolicy="no-referrer">
+              <div>
+                <p class="quiz-bottle__label">${esc(current.subtitle || '')}</p>
+                <p>${esc(tr(current.wine.venue))}</p>
+              </div>
+            </div>
+          ` : ''}
+          <h2 class="quiz-question">${esc(tr(current.prompt))}</h2>
+          <div class="quiz-options">
+            ${current.mixedOptions.map((opt, idx) => {
+              let cls = 'quiz-option';
+              if (state.quizAnswered !== null) {
+                if (idx === current.correctIndex) cls += ' is-correct';
+                else if (idx === state.quizAnswered) cls += ' is-wrong';
+              }
+              return `
+                <button type="button" class="${cls}" data-answer="${idx}" data-ripple ${state.quizAnswered !== null ? 'disabled' : ''}>
+                  <span class="quiz-option__key">${idx + 1}</span>
+                  <span>${esc(tr(opt))}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${state.quizAnswered !== null ? `
+            <div class="quiz-feedback" aria-live="polite">
+              <p class="quiz-feedback__text">
+                <strong>${state.quizAnswered === current.correctIndex ? tr(UI.quizRightPrefix) : tr(UI.quizWrongPrefix)}</strong>${esc(tr(current.explain))}
+              </p>
+              <button type="button" class="btn btn--primary" id="quiz-next" data-magnetic data-ripple>
+                ${state.quizIndex + 1 >= total ? tr(UI.quizFinish) : tr(UI.quizNext)}
+              </button>
+            </div>
+          ` : ''}
+        `}
+      </div>
+    </section>
+  `;
+}
+
+function render() {
+  document.documentElement.lang = ['zh-CN', 'zh-HK', 'en'][state.lang];
+  document.title = `${tr(UI.brand)} — ${tr(UI.heroTitle)}`;
+
+  const mainContent =
+    state.view === 'cellar' ? renderCellarView()
+    : state.view === 'atlas' ? renderAtlasView()
+    : renderQuizView();
+
+  document.getElementById('app').innerHTML = `
+    <header class="masthead">
+      <div class="container masthead__inner">
+        <a href="#top" class="brand" data-view="cellar">
+          <span class="brand__title">${tr(UI.brand)}</span>
+        </a>
+        <div class="masthead__controls">
+          <nav class="seg-group" data-seg="view" aria-label="Main navigation">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" class="seg-btn" data-view="cellar" aria-selected="${state.view === 'cellar'}">${tr(UI.navCellar)}</button>
+            <button type="button" class="seg-btn" data-view="atlas" aria-selected="${state.view === 'atlas'}">${tr(UI.navAtlas)}</button>
+            <button type="button" class="seg-btn" data-view="quiz" aria-selected="${state.view === 'quiz'}">${tr(UI.navQuiz)}</button>
+          </nav>
+          <div class="seg-group" data-seg="lang" role="group" aria-label="Language">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            ${['简', '繁', 'EN'].map((l, i) => `
+              <button type="button" class="seg-btn" data-lang="${i}" aria-pressed="${state.lang === i}">${l}</button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="top">${mainContent}</main>
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span>${tr(UI.brand)}</span>
+        <div class="site-footer__links">
+          <a href="https://www.wsetglobal.com/" target="_blank" rel="noopener noreferrer">WSET</a>
+          <a href="https://www.champagne.fr/en" target="_blank" rel="noopener noreferrer">Comité Champagne</a>
+          <a href="https://www.cathaypacific.com/" target="_blank" rel="noopener noreferrer">Cathay Pacific</a>
+        </div>
+      </div>
+    </footer>
+  `;
+
+  requestAnimationFrame(() => {
+    syncAllSegThumbs();
+    setupReveals();
+    setupMagnetic();
+  });
+}
+
+function syncAllSegThumbs() {
+  document.querySelectorAll('.seg-group').forEach((group) => {
+    const thumb = group.querySelector('.seg-thumb');
+    const active = group.querySelector('[aria-pressed="true"], [aria-selected="true"]');
+    if (!thumb || !active) return;
+    const x = active.offsetLeft - 3;
+    const w = active.offsetWidth;
+    thumb.style.transform = `translateX(${x}px) scaleX(${w / 100})`;
+  });
+}
+
+function setupReveals() {
+  const nodes = document.querySelectorAll('[data-reveal]');
+  if (!nodes.length) return;
+  if (REDUCED() || !('IntersectionObserver' in window)) {
+    nodes.forEach((n) => n.classList.add('is-seen'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-seen');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  nodes.forEach((n) => io.observe(n));
+}
+
+function setupMagnetic() {
+  if (REDUCED()) return;
+  document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+    btn.addEventListener('pointermove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+function spawnRipple(el, e) {
+  if (REDUCED()) return;
+  const r = el.getBoundingClientRect();
+  const ring = document.createElement('span');
+  ring.className = 'ripple-ring';
+  ring.style.left = `${e.clientX - r.left}px`;
+  ring.style.top = `${e.clientY - r.top}px`;
+  el.appendChild(ring);
+  ring.addEventListener('animationend', () => ring.remove(), { once: true });
+}
+
+function spawnSparks(btn) {
+  if (REDUCED()) return;
+  btn.classList.add('is-popping');
+  setTimeout(() => btn.classList.remove('is-popping'), 440);
+  for (let i = 0; i < 6; i++) {
+    const angle = (Math.PI * 2 * i) / 6;
+    const spark = document.createElement('span');
+    spark.className = 'spark';
+    spark.style.setProperty('--dx', `${Math.cos(angle) * 26}px`);
+    spark.style.setProperty('--dy', `${Math.sin(angle) * 26}px`);
+    btn.appendChild(spark);
+    spark.addEventListener('animationend', () => spark.remove(), { once: true });
+  }
+}
+
+function openWineDialog(id) {
+  const w = WINES.find((x) => x.id === id);
+  if (!w) return;
+  const dialog = document.getElementById('wine-dialog');
+  const isSaved = state.savedIds.includes(w.id);
+  dialog.innerHTML = `
+    <div class="wine-dialog__inner">
+      <button type="button" class="wine-dialog__close" data-close-dialog aria-label="${tr(UI.close)}">×</button>
+      <div class="wine-dialog__plate">
+        <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" referrerpolicy="no-referrer">
+      </div>
+      <div class="wine-dialog__content">
+        <span class="wine-card__venue">${esc(tr(w.venue))}</span>
+        <h2 id="dialog-title">${esc(w.name)}</h2>
+        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.regionLabel)}</span><span class="dialog-row__v">${esc(tr(w.region))}</span></div>
+        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.grapeLabel)}</span><span class="dialog-row__v">${esc(tr(w.grape))}</span></div>
+        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.classLabel)}</span><span class="dialog-row__v">${esc(tr(w.classification))}</span></div>
+        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.aromaLabel)}</span><span class="dialog-row__v">${esc(tr(w.aromas))}</span></div>
+        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.pairingLabel)}</span><span class="dialog-row__v">${esc(tr(w.pairing))}</span></div>
+        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.tempLabel)}</span><span class="dialog-row__v">${esc(w.temp)}</span></div>
+        <div class="gauges">
+          ${renderGauge(tr(UI.acidity), w.profile.acidity)}
+          ${renderGauge(w.style === 'red' ? tr(UI.tannin) : tr(UI.sweetness), w.style === 'red' ? w.profile.tannin : w.profile.sweetness)}
+          ${renderGauge(tr(UI.body), w.profile.body)}
+        </div>
+        <div style="padding-top:0.5rem;">
+          <button type="button" class="btn ${isSaved ? 'btn--primary' : ''}" data-fav="${w.id}" data-ripple>
+            ${heartSvg(isSaved)} <span>${isSaved ? tr(UI.saved) : tr(UI.save)}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  dialog.showModal();
+}
+
+function updateWineGridOnly() {
+  const grid = document.getElementById('wine-grid');
+  const count = document.getElementById('cellar-count');
+  if (!grid) return;
+  const list = filteredWines();
+  grid.innerHTML = list.length ? list.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`;
+  if (count) count.textContent = `${list.length} / ${WINES.length}`;
+  setupReveals();
+}
+
+function answerQuiz(idx) {
+  const current = state.quizSession[state.quizIndex];
+  if (!current || state.quizAnswered !== null) return;
+  state.quizAnswered = idx;
+  state.totalAnswered += 1;
+  if (idx === current.correctIndex) {
+    state.quizScore += 1;
+    state.quizStreak += 1;
+    state.totalCorrect += 1;
+    state.wrongIds = state.wrongIds.filter((id) => id !== current.id);
+  } else {
+    state.quizStreak = 0;
+    if (!state.wrongIds.includes(current.id)) state.wrongIds.push(current.id);
+  }
+  persist();
+  render();
+}
+
+/* Global pointer-sheen tracking on cotton wine cards */
+document.addEventListener('pointermove', (e) => {
+  if (REDUCED()) return;
+  const card = e.target.closest('.wine-card');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  card.style.setProperty('--my', `${e.clientY - r.top}px`);
+});
+
+/* Scroll-linked parallax & spine fallback */
+window.addEventListener('scroll', () => {
+  if (REDUCED()) return;
+  const y = window.scrollY;
+  const stage = document.getElementById('hero-parallax');
+  if (stage && y < 700) {
+    stage.style.transform = `translate3d(0, ${(y * 0.06).toFixed(1)}px, 0)`;
+  }
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    const bar = document.getElementById('spine-bar');
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar && max > 0) bar.style.transform = `scaleY(${Math.min(1, y / max)})`;
+  }
+}, { passive: true });
+
+window.addEventListener('resize', () => requestAnimationFrame(syncAllSegThumbs));
+
+/* Event delegation */
+document.addEventListener('click', (e) => {
+  const rippleTarget = e.target.closest('[data-ripple]');
+  if (rippleTarget) spawnRipple(rippleTarget, e);
+
+  const closeBtn = e.target.closest('[data-close-dialog]');
+  if (closeBtn) {
+    document.getElementById('wine-dialog').close();
+    return;
+  }
+
+  const favBtn = e.target.closest('[data-fav]');
+  if (favBtn) {
+    const id = favBtn.dataset.fav;
+    const adding = !state.savedIds.includes(id);
+    state.savedIds = adding ? [...state.savedIds, id] : state.savedIds.filter((x) => x !== id);
+    persist();
+    if (adding) spawnSparks(favBtn);
+    const dialog = document.getElementById('wine-dialog');
+    if (dialog.open) openWineDialog(id);
+    const savedFilterBtn = document.getElementById('saved-filter');
+    if (savedFilterBtn) {
+      savedFilterBtn.innerHTML = `${heartSvg(state.savedOnly)}<span>${tr(UI.savedOnly)} (${state.savedIds.length})</span>`;
+    }
+    if (state.savedOnly) {
+      updateWineGridOnly();
+    } else {
+      document.querySelectorAll(`.wine-card [data-fav="${id}"]`).forEach((b) => {
+        b.setAttribute('aria-pressed', String(adding));
+        b.innerHTML = heartSvg(adding);
+      });
+    }
+    return;
+  }
+
+  const openTarget = e.target.closest('[data-open]');
+  if (openTarget) {
+    openWineDialog(openTarget.dataset.open);
+    return;
+  }
+
+  const viewTarget = e.target.closest('[data-view]');
+  if (viewTarget) {
+    e.preventDefault();
+    state.view = viewTarget.dataset.view;
+    render();
+    window.scrollTo({ top: 0, behavior: REDUCED() ? 'auto' : 'smooth' });
+    return;
+  }
+
+  const scrollTarget = e.target.closest('[data-scroll]');
+  if (scrollTarget) {
+    const el = document.querySelector(scrollTarget.dataset.scroll);
+    if (el) el.scrollIntoView({ behavior: REDUCED() ? 'auto' : 'smooth' });
+    return;
+  }
+
+  const langBtn = e.target.closest('[data-lang]');
+  if (langBtn) {
+    state.lang = Number(langBtn.dataset.lang);
+    persist();
+    render();
+    return;
+  }
+
+  const venueBtn = e.target.closest('[data-venue]');
+  if (venueBtn) {
+    state.venueCat = venueBtn.dataset.venue;
+    venueBtn.closest('.seg-group').querySelectorAll('[data-venue]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === venueBtn));
+    });
+    syncAllSegThumbs();
+    updateWineGridOnly();
+    return;
+  }
+
+  if (e.target.closest('#saved-filter')) {
+    state.savedOnly = !state.savedOnly;
+    const btn = document.getElementById('saved-filter');
+    btn.setAttribute('aria-pressed', String(state.savedOnly));
+    btn.innerHTML = `${heartSvg(state.savedOnly)}<span>${tr(UI.savedOnly)} (${state.savedIds.length})</span>`;
+    updateWineGridOnly();
+    return;
+  }
+
+  const grapeBtn = e.target.closest('[data-grape-jump]');
+  if (grapeBtn) {
+    state.view = 'cellar';
+    state.venueCat = 'all';
+    state.style = 'all';
+    state.country = 'all';
+    state.savedOnly = false;
+    state.search = grapeBtn.dataset.grapeJump;
+    render();
+    const anchor = document.getElementById('cellar-anchor');
+    if (anchor) anchor.scrollIntoView({ behavior: REDUCED() ? 'auto' : 'smooth' });
+    return;
+  }
+
+  const styleJump = e.target.closest('[data-style-jump]');
+  if (styleJump) {
+    state.view = 'cellar';
+    state.venueCat = 'all';
+    state.style = styleJump.dataset.styleJump;
+    state.country = 'all';
+    state.savedOnly = false;
+    state.search = '';
+    render();
+    const anchor = document.getElementById('cellar-anchor');
+    if (anchor) anchor.scrollIntoView({ behavior: REDUCED() ? 'auto' : 'smooth' });
+    return;
+  }
+
+  const anatomyBtn = e.target.closest('[data-anatomy]');
+  if (anatomyBtn) {
+    state.activeAnatomy = anatomyBtn.dataset.anatomy;
+    render();
+    return;
+  }
+
+  const tokenBtn = e.target.closest('[data-token]');
+  if (tokenBtn) {
+    state.activeToken = tokenBtn.dataset.token;
+    render();
+    return;
+  }
+
+  const topicBtn = e.target.closest('[data-topic]');
+  if (topicBtn) {
+    startQuizSession(topicBtn.dataset.topic, state.quizCount);
+    render();
+    return;
+  }
+
+  const countBtn = e.target.closest('[data-qcount]');
+  if (countBtn) {
+    startQuizSession(state.quizTopic, Number(countBtn.dataset.qcount));
+    render();
+    return;
+  }
+
+  if (e.target.closest('#quiz-reshuffle') || e.target.closest('#quiz-again')) {
+    startQuizSession(state.quizTopic, state.quizCount);
+    render();
+    return;
+  }
+
+  const ansBtn = e.target.closest('[data-answer]');
+  if (ansBtn) {
+    answerQuiz(Number(ansBtn.dataset.answer));
+    return;
+  }
+
+  if (e.target.closest('#quiz-next')) {
+    state.quizIndex += 1;
+    state.quizAnswered = null;
+    persist();
+    render();
+  }
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'wine-search') {
+    state.search = e.target.value;
+    updateWineGridOnly();
+  }
+});
+
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'style-select') {
+    state.style = e.target.value;
+    updateWineGridOnly();
+  } else if (e.target.id === 'country-select') {
+    state.country = e.target.value;
+    updateWineGridOnly();
+  }
+});
+
+/* Keyboard shortcuts: Enter/Space on wine plate, 1-4 & Enter in quiz */
+document.addEventListener('keydown', (e) => {
+  const openPlate = e.target.closest && e.target.closest('[data-open]');
+  if (openPlate && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    openWineDialog(openPlate.dataset.open);
+    return;
+  }
+  if (state.view !== 'quiz' || document.getElementById('wine-dialog').open) return;
+  if (['1', '2', '3', '4'].includes(e.key) && state.quizAnswered === null) {
+    answerQuiz(Number(e.key) - 1);
+  } else if (e.key === 'Enter' && state.quizAnswered !== null) {
+    state.quizIndex += 1;
+    state.quizAnswered = null;
+    persist();
+    render();
+  }
+});
+
+document.getElementById('wine-dialog').addEventListener('click', (e) => {
+  if (e.target.id === 'wine-dialog') e.target.close();
+});
+
+document.documentElement.classList.add('js');
+render();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => requestAnimationFrame(syncAllSegThumbs));
+}
