@@ -1,4 +1,4 @@
-import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261201e';
+import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261203';
 import {
   ATLAS_CHAPTERS,
   WINE_CATEGORIES_OVERVIEW,
@@ -16,8 +16,8 @@ import {
   LABEL_TOKENS,
   SWEET_METHODS,
   PAIRING_MATRIX
-} from './data/atlas.mjs?v=20261201e';
-import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261201e';
+} from './data/atlas.mjs?v=20261203';
+import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261203';
 
 const T = (s, h, e) => [s, h, e];
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,7 +80,9 @@ const UI = {
   quizWrongPrefix: T('正确答案：', '正確答案：', 'Answer — '),
   close: T('关闭', '關閉', 'Close'),
   save: T('收藏酒款', '收藏酒款', 'Save bottle'),
-  saved: T('已收藏', '已收藏', 'Saved')
+  saved: T('已收藏', '已收藏', 'Saved'),
+  loadMore: T('加载更多藏酒', '載入更多藏酒', 'Load more bottles'),
+  showAll: T('展开全部藏酒', '展開全部藏酒', 'Show all bottles')
 };
 
 const POOL = buildQuestionPool(WINES);
@@ -96,11 +98,12 @@ const state = {
   country: 'all',
   search: '',
   savedOnly: false,
+  visibleLimit: 48,
   savedIds: Array.isArray(readJSON('cellar-saved', [])) ? readJSON('cellar-saved', []) : [],
   activeAnatomy: LABEL_ANATOMY[0].key,
   activeToken: LABEL_TOKENS[0].key,
   quizTopic: savedSession && typeof savedSession.topic === 'string' ? savedSession.topic : 'all',
-  quizCount: savedSession && [10, 15, 25].includes(savedSession.count) ? savedSession.count : 15,
+  quizCount: savedSession && [10, 15, 25, 40].includes(savedSession.count) ? savedSession.count : 15,
   quizSession: restoredQuestions || [],
   quizIndex: restoredQuestions && Number.isInteger(savedSession.index) ? Math.max(0, Math.min(restoredQuestions.length, savedSession.index)) : 0,
   quizAnswered: restoredQuestions && (savedSession.answered === null || Number.isInteger(savedSession.answered)) ? savedSession.answered : null,
@@ -233,9 +236,21 @@ function renderHero() {
   `;
 }
 
+function renderCellarMore(totalCount) {
+  const remaining = totalCount - state.visibleLimit;
+  if (remaining <= 0) return '';
+  return `
+    <div class="cellar-more" id="cellar-more">
+      <button type="button" class="btn btn--primary" id="load-more-wines" data-magnetic data-ripple>${tr(UI.loadMore)} (+${Math.min(48, remaining)})</button>
+      <button type="button" class="btn" id="show-all-wines" data-magnetic data-ripple>${tr(UI.showAll)} (${totalCount})</button>
+    </div>
+  `;
+}
+
 function renderCellarView() {
   const featured = WINES.filter((w) => w.featured);
   const list = filteredWines();
+  const visible = list.slice(0, state.visibleLimit);
   return `
     ${renderHero()}
     <section class="showcase">
@@ -294,8 +309,9 @@ function renderCellarView() {
         </div>
 
         <div class="wine-grid" id="wine-grid">
-          ${list.length ? list.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`}
+          ${visible.length ? visible.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`}
         </div>
+        <div id="cellar-more-slot">${renderCellarMore(list.length)}</div>
       </div>
     </section>
   `;
@@ -563,7 +579,7 @@ function renderQuizView() {
         <div class="masthead__controls">
           <div class="seg-group" data-seg="quiz-count" role="group" aria-label="Questions per round">
             <span class="seg-thumb" aria-hidden="true"></span>
-            ${[10, 15, 25].map((n) => `
+            ${[10, 15, 25, 40].map((n) => `
               <button type="button" class="seg-btn" data-qcount="${n}" aria-pressed="${state.quizCount === n}">${n}</button>
             `).join('')}
           </div>
@@ -784,14 +800,19 @@ function openWineDialog(id) {
   dialog.showModal();
 }
 
-function updateWineGridOnly() {
+function updateWineGridOnly(resetLimit = true) {
+  if (resetLimit) state.visibleLimit = 48;
   const grid = document.getElementById('wine-grid');
   const count = document.getElementById('cellar-count');
+  const moreSlot = document.getElementById('cellar-more-slot');
   if (!grid) return;
   const list = filteredWines();
-  grid.innerHTML = list.length ? list.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`;
+  const visible = list.slice(0, state.visibleLimit);
+  grid.innerHTML = visible.length ? visible.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`;
   if (count) count.textContent = `${list.length} / ${WINES.length}`;
+  if (moreSlot) moreSlot.innerHTML = renderCellarMore(list.length);
   setupReveals();
+  setupMagnetic();
 }
 
 function answerQuiz(idx) {
@@ -915,6 +936,18 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  if (e.target.closest('#load-more-wines')) {
+    state.visibleLimit += 48;
+    updateWineGridOnly(false);
+    return;
+  }
+
+  if (e.target.closest('#show-all-wines')) {
+    state.visibleLimit = WINES.length;
+    updateWineGridOnly(false);
+    return;
+  }
+
   if (e.target.closest('#saved-filter')) {
     state.savedOnly = !state.savedOnly;
     const btn = document.getElementById('saved-filter');
@@ -931,6 +964,7 @@ document.addEventListener('click', (e) => {
     state.style = 'all';
     state.country = 'all';
     state.savedOnly = false;
+    state.visibleLimit = 48;
     state.search = grapeBtn.dataset.grapeJump;
     render();
     const anchor = document.getElementById('cellar-anchor');
@@ -945,6 +979,7 @@ document.addEventListener('click', (e) => {
     state.style = styleJump.dataset.styleJump;
     state.country = 'all';
     state.savedOnly = false;
+    state.visibleLimit = 48;
     state.search = '';
     render();
     const anchor = document.getElementById('cellar-anchor');

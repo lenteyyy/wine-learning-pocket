@@ -1,3 +1,5 @@
+import { EXTRA_CORE_QUESTIONS } from './quiz-extra.mjs?v=20261203';
+
 const T = (s, h, e) => [s, h, e];
 const Q = (id, topic, prompt, options, answer, explain) => ({
   id, topic, prompt, options, answer, explain
@@ -1004,7 +1006,9 @@ const COUNTRY_LABELS = {
   hungary: T('匈牙利', '匈牙利', 'Hungary'),
   canada: T('加拿大', '加拿大', 'Canada'),
   china: T('中国', '中國', 'China'),
-  japan: T('日本', '日本', 'Japan')
+  japan: T('日本', '日本', 'Japan'),
+  uk: T('英国', '英國', 'United Kingdom'),
+  lebanon: T('黎巴嫩', '黎巴嫩', 'Lebanon')
 };
 
 function maskStyleClues(name) {
@@ -1065,7 +1069,7 @@ export function buildQuestionPool(wines) {
     }
   }
 
-  return [...STATIC_QUESTIONS, ...dynamic];
+  return [...STATIC_QUESTIONS, ...EXTRA_CORE_QUESTIONS, ...dynamic];
 }
 
 export function drawRandomSession(pool, topic = 'all', count = 15, wrongIds = []) {

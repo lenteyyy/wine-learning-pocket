@@ -1774,3 +1774,11 @@ a:hover {
     padding: 0.75rem 0.55rem;
   }
 }
+
+.cellar-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  padding-top: 2.5rem;
+}
