@@ -145,9 +145,23 @@ a:hover {
 
 .brand {
   display: flex;
-  align-items: baseline;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 0.72rem;
   text-decoration: none;
+}
+
+.brand__mark {
+  width: 34px;
+  height: 34px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand__copy {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  flex-wrap: wrap;
 }
 
 .brand__title {
@@ -156,6 +170,12 @@ a:hover {
   font-weight: var(--serif-small);
   color: var(--color-ink);
   letter-spacing: var(--tracking-display);
+}
+
+.brand__by {
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
 }
 
 .masthead__controls {

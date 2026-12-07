@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Cellar Atlas Emblem">
+  <rect x="4" y="4" width="56" height="56" rx="2" stroke="#282420" stroke-width="1.35"/>
+  <rect x="8.5" y="8.5" width="47" height="47" rx="1" stroke="#b9b0a1" stroke-width="0.75"/>
+  <path d="M23.5 16.5H40.5L39.6 28.4C39.2 33.4 36.1 37.2 32 37.2C27.9 37.2 24.8 33.4 24.4 28.4L23.5 16.5Z" stroke="#282420" stroke-width="1.45" stroke-linejoin="round"/>
+  <path d="M24.6 27.2C27.1 26.1 29.6 28.1 32 27.2C34.4 26.3 36.9 26.1 39.4 27.2L39.1 29.1C38.6 33.4 35.8 36.5 32 36.5C28.2 36.5 25.4 33.4 24.9 29.1L24.6 27.2Z" fill="#6b1f2b"/>
+  <path d="M32 37.2V47.8" stroke="#282420" stroke-width="1.45" stroke-linecap="round"/>
+  <path d="M25.5 48H38.5" stroke="#282420" stroke-width="1.45" stroke-linecap="round"/>
+  <circle cx="32" cy="12.6" r="1.25" fill="#9a7b3e"/>
+</svg>

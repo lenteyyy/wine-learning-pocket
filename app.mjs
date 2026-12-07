@@ -1,4 +1,4 @@
-import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261203';
+import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261207';
 import {
   ATLAS_CHAPTERS,
   WINE_CATEGORIES_OVERVIEW,
@@ -16,8 +16,8 @@ import {
   LABEL_TOKENS,
   SWEET_METHODS,
   PAIRING_MATRIX
-} from './data/atlas.mjs?v=20261203';
-import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261203';
+} from './data/atlas.mjs?v=20261207';
+import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261207';
 
 const T = (s, h, e) => [s, h, e];
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,6 +34,8 @@ function readJSON(key, fallback) {
 
 const UI = {
   brand: T('酒窖图谱', '酒窖圖譜', 'Cellar Atlas'),
+  brandBy: T('冷踢踢 · Lenteyyy 制作', '冷踢踢 · Lenteyyy 製作', 'by Lenteyyy'),
+  footerCredit: T('酒窖图谱 · 由 冷踢踢 / Lenteyyy 策展制作', '酒窖圖譜 · 由 冷踢踢 / Lenteyyy 策展製作', 'Cellar Atlas · Curated & Built by Lenteyyy'),
   navCellar: T('全球酒单', '全球酒單', 'Cellar'),
   navAtlas: T('风味辞典', '風味辭典', 'Atlas'),
   navQuiz: T('随机测验', '隨機測驗', 'Quiz'),
@@ -188,8 +190,8 @@ function renderWineCard(w) {
       <button type="button" class="fav-btn" data-fav="${w.id}" aria-pressed="${isSaved}" aria-label="${isSaved ? tr(UI.saved) : tr(UI.save)}">
         ${heartSvg(isSaved)}
       </button>
-      <div class="wine-card__plate" data-open="${w.id}" role="button" tabindex="0" aria-label="${esc(w.name)}">
-        <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'wine-card__fallback',textContent:this.alt}))">
+      <div class="wine-card__plate" data-open="${esc(w.id)}" role="button" tabindex="0" aria-label="${esc(w.name)}">
+        <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" loading="lazy" referrerpolicy="no-referrer" data-bottle-img>
       </div>
       <div class="wine-card__body">
         <span class="wine-card__venue">${esc(tr(w.venue))}</span>
@@ -495,21 +497,21 @@ function renderAtlasView() {
               <button type="button" class="anatomy-part" data-anatomy="${part.key}" aria-pressed="${part.key === anatomy.key}">${part.text}</button>
             `).join('')}
           </div>
-          <div class="anatomy-readout">
-            <span class="anatomy-readout__role">${tr(anatomy.role)}</span>
-            <span class="anatomy-readout__desc">${tr(anatomy.desc)}</span>
+          <div class="anatomy-readout" id="anatomy-readout">
+            <span class="anatomy-readout__role">${esc(tr(anatomy.role))}</span>
+            <span class="anatomy-readout__desc">${esc(tr(anatomy.desc))}</span>
           </div>
         </div>
         <div class="decoder">
           <div class="decoder__tokens">
             ${LABEL_TOKENS.map((t) => `
-              <button type="button" class="decoder-chip" data-token="${t.key}" aria-pressed="${t.key === token.key}">${t.term}</button>
+              <button type="button" class="decoder-chip" data-token="${esc(t.key)}" aria-pressed="${t.key === token.key}">${esc(t.term)}</button>
             `).join('')}
           </div>
-          <article class="decoder__panel">
-            <span class="decoder__cat">${tr(token.category)}</span>
-            <h3 class="decoder__term">${token.term}</h3>
-            <p class="decoder__meaning">${tr(token.meaning)}</p>
+          <article class="decoder__panel" id="decoder-panel">
+            <span class="decoder__cat">${esc(tr(token.category))}</span>
+            <h3 class="decoder__term">${esc(token.term)}</h3>
+            <p class="decoder__meaning">${esc(tr(token.meaning))}</p>
             <p class="decoder__example">${esc(token.example)}</p>
           </article>
         </div>
@@ -550,21 +552,82 @@ function renderAtlasView() {
   `;
 }
 
-function renderQuizView() {
+function renderQuizStatsInner() {
   const accuracy = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+  const total = state.quizSession.length;
+  return `
+    <span class="quiz-stat">${tr(UI.quizCorrect)} <strong>${state.quizScore}/${total}</strong></span>
+    <span class="quiz-stat">${tr(UI.quizStreak)} <strong>${state.quizStreak}</strong></span>
+    <span class="quiz-stat">${tr(UI.quizAccuracy)} <strong>${accuracy}%</strong></span>
+  `;
+}
+
+function renderQuizStageInner() {
   const total = state.quizSession.length;
   const done = state.quizIndex >= total;
   const current = !done ? state.quizSession[state.quizIndex] : null;
   const progressRatio = total ? Math.min(1, (state.quizIndex + (state.quizAnswered !== null ? 1 : 0)) / total) : 0;
+  return `
+    <div class="quiz-progress-track"><div class="quiz-progress-fill" style="transform:scaleX(${progressRatio})"></div></div>
+    ${done ? `
+      <div class="quiz-summary">
+        <h2>${tr(UI.quizDoneTitle)}</h2>
+        <div class="quiz-summary__score">${state.quizScore} / ${total}</div>
+        <div>
+          <button type="button" class="btn btn--primary" id="quiz-again" data-magnetic data-ripple>${tr(UI.quizAgain)}</button>
+        </div>
+      </div>
+    ` : `
+      <div class="quiz-head">
+        <span>${state.quizIndex + 1} / ${total}</span>
+        <span>${esc(tr((QUIZ_TOPICS.find((t) => t.id === current.topic) || QUIZ_TOPICS[0]).label))}</span>
+      </div>
+      ${current.wine ? `
+        <div class="quiz-bottle">
+          <img src="${esc(safeUrl(current.wine.img))}" alt="" referrerpolicy="no-referrer">
+          <div>
+            <p class="quiz-bottle__label">${esc(current.subtitle || '')}</p>
+            <p>${esc(tr(current.wine.venue))}</p>
+          </div>
+        </div>
+      ` : ''}
+      <h2 class="quiz-question">${esc(tr(current.prompt))}</h2>
+      <div class="quiz-options">
+        ${current.mixedOptions.map((opt, idx) => {
+          let cls = 'quiz-option';
+          if (state.quizAnswered !== null) {
+            if (idx === current.correctIndex) cls += ' is-correct';
+            else if (idx === state.quizAnswered) cls += ' is-wrong';
+          }
+          return `
+            <button type="button" class="${cls}" data-answer="${idx}" data-ripple ${state.quizAnswered !== null ? 'disabled' : ''}>
+              <span class="quiz-option__key">${idx + 1}</span>
+              <span>${esc(tr(opt))}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+      ${state.quizAnswered !== null ? `
+        <div class="quiz-feedback" aria-live="polite">
+          <p class="quiz-feedback__text">
+            <strong>${state.quizAnswered === current.correctIndex ? tr(UI.quizRightPrefix) : tr(UI.quizWrongPrefix)}</strong>${esc(tr(current.explain))}
+          </p>
+          <button type="button" class="btn btn--primary" id="quiz-next" data-magnetic data-ripple>
+            ${state.quizIndex + 1 >= total ? tr(UI.quizFinish) : tr(UI.quizNext)}
+          </button>
+        </div>
+      ` : ''}
+    `}
+  `;
+}
 
+function renderQuizView() {
   return `
     <section class="quiz-section container">
       <div class="section-bar">
         <h1 class="section-bar__title">${tr(UI.quizTitle)}</h1>
-        <div class="quiz-stats">
-          <span class="quiz-stat">${tr(UI.quizCorrect)} <strong>${state.quizScore}/${total}</strong></span>
-          <span class="quiz-stat">${tr(UI.quizStreak)} <strong>${state.quizStreak}</strong></span>
-          <span class="quiz-stat">${tr(UI.quizAccuracy)} <strong>${accuracy}%</strong></span>
+        <div class="quiz-stats" id="quiz-stats">
+          ${renderQuizStatsInner()}
         </div>
       </div>
 
@@ -587,57 +650,8 @@ function renderQuizView() {
         </div>
       </div>
 
-      <div class="quiz-stage">
-        <div class="quiz-progress-track"><div class="quiz-progress-fill" style="transform:scaleX(${progressRatio})"></div></div>
-        ${done ? `
-          <div class="quiz-summary">
-            <h2>${tr(UI.quizDoneTitle)}</h2>
-            <div class="quiz-summary__score">${state.quizScore} / ${total}</div>
-            <div>
-              <button type="button" class="btn btn--primary" id="quiz-again" data-magnetic data-ripple>${tr(UI.quizAgain)}</button>
-            </div>
-          </div>
-        ` : `
-          <div class="quiz-head">
-            <span>${state.quizIndex + 1} / ${total}</span>
-            <span>${esc(tr((QUIZ_TOPICS.find((t) => t.id === current.topic) || QUIZ_TOPICS[0]).label))}</span>
-          </div>
-          ${current.wine ? `
-            <div class="quiz-bottle">
-              <img src="${esc(safeUrl(current.wine.img))}" alt="" referrerpolicy="no-referrer">
-              <div>
-                <p class="quiz-bottle__label">${esc(current.subtitle || '')}</p>
-                <p>${esc(tr(current.wine.venue))}</p>
-              </div>
-            </div>
-          ` : ''}
-          <h2 class="quiz-question">${esc(tr(current.prompt))}</h2>
-          <div class="quiz-options">
-            ${current.mixedOptions.map((opt, idx) => {
-              let cls = 'quiz-option';
-              if (state.quizAnswered !== null) {
-                if (idx === current.correctIndex) cls += ' is-correct';
-                else if (idx === state.quizAnswered) cls += ' is-wrong';
-              }
-              return `
-                <button type="button" class="${cls}" data-answer="${idx}" data-ripple ${state.quizAnswered !== null ? 'disabled' : ''}>
-                  <span class="quiz-option__key">${idx + 1}</span>
-                  <span>${esc(tr(opt))}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-          ${state.quizAnswered !== null ? `
-            <div class="quiz-feedback" aria-live="polite">
-              <p class="quiz-feedback__text">
-                <strong>${state.quizAnswered === current.correctIndex ? tr(UI.quizRightPrefix) : tr(UI.quizWrongPrefix)}</strong>${esc(tr(current.explain))}
-              </p>
-              <button type="button" class="btn btn--primary" id="quiz-next" data-magnetic data-ripple>
-                ${state.quizIndex + 1 >= total ? tr(UI.quizFinish) : tr(UI.quizNext)}
-              </button>
-            </div>
-          ` : ''}
-        `}
+      <div class="quiz-stage" id="quiz-stage">
+        ${renderQuizStageInner()}
       </div>
     </section>
   `;
@@ -645,7 +659,7 @@ function renderQuizView() {
 
 function render() {
   document.documentElement.lang = ['zh-CN', 'zh-HK', 'en'][state.lang];
-  document.title = `${tr(UI.brand)} — ${tr(UI.heroTitle)}`;
+  document.title = `${tr(UI.brand)} · ${tr(UI.brandBy)}`;
 
   const mainContent =
     state.view === 'cellar' ? renderCellarView()
@@ -656,7 +670,11 @@ function render() {
     <header class="masthead">
       <div class="container masthead__inner">
         <a href="#top" class="brand" data-view="cellar">
-          <span class="brand__title">${tr(UI.brand)}</span>
+          <img class="brand__mark" src="./assets/logo.svg?v=20261207" alt="" width="34" height="34">
+          <span class="brand__copy">
+            <span class="brand__title">${tr(UI.brand)}</span>
+            <span class="brand__by">${tr(UI.brandBy)}</span>
+          </span>
         </a>
         <div class="masthead__controls">
           <nav class="seg-group" data-seg="view" aria-label="Main navigation">
@@ -677,8 +695,9 @@ function render() {
     <main id="top">${mainContent}</main>
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <span>${tr(UI.brand)}</span>
+        <span>${tr(UI.footerCredit)}</span>
         <div class="site-footer__links">
+          <a href="https://github.com/lenteyyy/wine-learning-pocket" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.wsetglobal.com/" target="_blank" rel="noopener noreferrer">WSET</a>
           <a href="https://www.champagne.fr/en" target="_blank" rel="noopener noreferrer">Comité Champagne</a>
           <a href="https://www.cathaypacific.com/" target="_blank" rel="noopener noreferrer">Cathay Pacific</a>
@@ -815,6 +834,75 @@ function updateWineGridOnly(resetLimit = true) {
   setupMagnetic();
 }
 
+function updateAnatomyOnly() {
+  const anatomy = LABEL_ANATOMY.find((a) => a.key === state.activeAnatomy) || LABEL_ANATOMY[0];
+  document.querySelectorAll('[data-anatomy]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.anatomy === anatomy.key));
+  });
+  const readout = document.getElementById('anatomy-readout');
+  if (readout) {
+    readout.innerHTML = `
+      <span class="anatomy-readout__role">${esc(tr(anatomy.role))}</span>
+      <span class="anatomy-readout__desc">${esc(tr(anatomy.desc))}</span>
+    `;
+  }
+}
+
+function updateTokenOnly() {
+  const token = LABEL_TOKENS.find((t) => t.key === state.activeToken) || LABEL_TOKENS[0];
+  document.querySelectorAll('[data-token]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.token === token.key));
+  });
+  const panel = document.getElementById('decoder-panel');
+  if (panel) {
+    panel.innerHTML = `
+      <span class="decoder__cat">${esc(tr(token.category))}</span>
+      <h3 class="decoder__term">${esc(token.term)}</h3>
+      <p class="decoder__meaning">${esc(tr(token.meaning))}</p>
+      <p class="decoder__example">${esc(token.example)}</p>
+    `;
+  }
+}
+
+function updateQuizStageOnly() {
+  const stage = document.getElementById('quiz-stage');
+  const stats = document.getElementById('quiz-stats');
+  if (!stage) {
+    render();
+    return;
+  }
+  stage.innerHTML = renderQuizStageInner();
+  if (stats) stats.innerHTML = renderQuizStatsInner();
+  const wrongBtn = document.querySelector('[data-topic="wrong"]');
+  if (wrongBtn) {
+    if (state.wrongIds.length) {
+      wrongBtn.textContent = `${tr(UI.quizWrongMode)} (${state.wrongIds.length})`;
+      syncAllSegThumbs();
+    } else {
+      wrongBtn.remove();
+      if (state.quizTopic === 'wrong') {
+        state.quizTopic = 'all';
+        const allBtn = document.querySelector('[data-topic="all"]');
+        if (allBtn) allBtn.setAttribute('aria-pressed', 'true');
+      }
+      syncAllSegThumbs();
+    }
+  } else if (state.wrongIds.length) {
+    const topicGroup = document.querySelector('[data-seg="quiz-topic"]');
+    if (topicGroup) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'seg-btn';
+      btn.dataset.topic = 'wrong';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = `${tr(UI.quizWrongMode)} (${state.wrongIds.length})`;
+      topicGroup.appendChild(btn);
+      syncAllSegThumbs();
+    }
+  }
+  setupMagnetic();
+}
+
 function answerQuiz(idx) {
   const current = state.quizSession[state.quizIndex];
   if (!current || state.quizAnswered !== null) return;
@@ -830,7 +918,7 @@ function answerQuiz(idx) {
     if (!state.wrongIds.includes(current.id)) state.wrongIds.push(current.id);
   }
   persist();
-  render();
+  updateQuizStageOnly();
 }
 
 /* Global pointer-sheen tracking on cotton wine cards */
@@ -887,7 +975,8 @@ document.addEventListener('click', (e) => {
     if (state.savedOnly) {
       updateWineGridOnly();
     } else {
-      document.querySelectorAll(`.wine-card [data-fav="${id}"]`).forEach((b) => {
+      document.querySelectorAll('.wine-card [data-fav]').forEach((b) => {
+        if (b.dataset.fav !== id) return;
         b.setAttribute('aria-pressed', String(adding));
         b.innerHTML = heartSvg(adding);
       });
@@ -990,34 +1079,42 @@ document.addEventListener('click', (e) => {
   const anatomyBtn = e.target.closest('[data-anatomy]');
   if (anatomyBtn) {
     state.activeAnatomy = anatomyBtn.dataset.anatomy;
-    render();
+    updateAnatomyOnly();
     return;
   }
 
   const tokenBtn = e.target.closest('[data-token]');
   if (tokenBtn) {
     state.activeToken = tokenBtn.dataset.token;
-    render();
+    updateTokenOnly();
     return;
   }
 
   const topicBtn = e.target.closest('[data-topic]');
   if (topicBtn) {
     startQuizSession(topicBtn.dataset.topic, state.quizCount);
-    render();
+    topicBtn.closest('.seg-group').querySelectorAll('[data-topic]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === topicBtn));
+    });
+    syncAllSegThumbs();
+    updateQuizStageOnly();
     return;
   }
 
   const countBtn = e.target.closest('[data-qcount]');
   if (countBtn) {
     startQuizSession(state.quizTopic, Number(countBtn.dataset.qcount));
-    render();
+    countBtn.closest('.seg-group').querySelectorAll('[data-qcount]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === countBtn));
+    });
+    syncAllSegThumbs();
+    updateQuizStageOnly();
     return;
   }
 
   if (e.target.closest('#quiz-reshuffle') || e.target.closest('#quiz-again')) {
     startQuizSession(state.quizTopic, state.quizCount);
-    render();
+    updateQuizStageOnly();
     return;
   }
 
@@ -1031,7 +1128,7 @@ document.addEventListener('click', (e) => {
     state.quizIndex += 1;
     state.quizAnswered = null;
     persist();
-    render();
+    updateQuizStageOnly();
   }
 });
 
@@ -1067,13 +1164,23 @@ document.addEventListener('keydown', (e) => {
     state.quizIndex += 1;
     state.quizAnswered = null;
     persist();
-    render();
+    updateQuizStageOnly();
   }
 });
 
 document.getElementById('wine-dialog').addEventListener('click', (e) => {
   if (e.target.id === 'wine-dialog') e.target.close();
 });
+
+/* Safe image fallback without inline onerror attributes */
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-bottle-img')) return;
+  const fallback = document.createElement('div');
+  fallback.className = 'wine-card__fallback';
+  fallback.textContent = img.alt || '';
+  img.replaceWith(fallback);
+}, true);
 
 document.documentElement.classList.add('js');
 render();
