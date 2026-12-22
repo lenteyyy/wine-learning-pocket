@@ -2018,5 +2018,126 @@ export const EXTRA_CORE_QUESTIONS = [
       T('属于烈性蒸馏白兰地', '屬於烈性蒸餾白蘭地', 'Distilled grape brandy')
     ], 0,
     T('轻轻的珍珠微泡不会冲击味蕾，让卢瓦尔白诗南的榅桲、洋甘菊与白垩矿石感显得格外优雅。', '輕柔珍珠微泡讓白詩南的榲桲、洋甘菊與白堊礦石感顯得格外優雅。', 'Gentle half-pressure lets Vouvray’s quince, chamomile, and chalky Chenin Blanc shine softly.')
+  ),
+  /* ── 扩充：寰宇一家四大航司贵宾室精选 (QF / MH / JL / CX · 12 题) ── */
+  Q('ow-qf-hunter-semillon', 'venues',
+    T('在澳洲航空（Qantas）悉尼头等与商务贵宾室酒单中，Brokenwood ILR 与 Tyrrell’s Vat 1 所代表的猎人谷干型赛美蓉（Semillon）最具辨识度的风格特征是？', '在澳洲航空雪梨貴賓室酒單中，Brokenwood ILR 與 Tyrrell’s Vat 1 代表的獵人谷乾型賽美蓉最具辨識度的風格特徵是？', 'In Qantas Sydney First & Business Lounges, what makes Hunter Valley Dry Semillon (Brokenwood ILR, Tyrrell’s Vat 1) globally unique?'),
+    [
+      T('低酒精度、极高酸度且不经橡木桶，瓶陈后演化出烤吐司与蜂蜜风味', '低酒精度、極高酸度且不經橡木桶，瓶陳後演化出烤多士與蜂蜜風味', 'Low alcohol, razor acidity, unoaked, ageing into buttered toast and honey'),
+      T('高酒精度、高单宁且全程重度新美国橡木桶陈酿的浓郁风格', '高酒精度、高單寧且全程重度新美國橡木桶陳釀的濃郁風格', 'High alcohol, heavy tannin, aged exclusively in charred new American oak'),
+      T('必须感染贵腐菌才能酿造的极甜型餐后酒，残糖通常超过两百克', '必須感染貴腐菌才能釀造的極甜型餐後酒，殘糖通常超過兩百克', 'Botrytis-affected ultra-sweet dessert wine exceeding 200 g/L residual sugar'),
+      T('采用二次瓶中发酵工艺酿造的高气压粉红色桃红起泡酒', '採用二次瓶中發酵工藝釀造的高氣壓粉紅色桃紅氣泡酒', 'High-pressure pink rosé sparkling made via bottle fermentation')
+    ], 0,
+    T('猎人谷赛美蓉常在 10.5%–11.5% 酒精度早采且零新桶，年轻时清冽如青柠，瓶陈五到十年后凭空长出烤吐司、蜂蜡与柠檬凝乳复杂度，是澳航贵宾室必喝的国宝白葡萄酒。', '獵人谷賽美蓉低酒精零新桶，瓶陳多年後長出烤多士與蜂蠟香氣，是澳航酒廊必試國寶白酒。', 'Hunter Valley Semillon is harvested early with zero oak yet ages decades into waxy, toasty complexity.')
+  ),
+  Q('ow-qf-tasmania-tolpuddle', 'venues',
+    T('澳洲航空悉尼与墨尔本贵宾室重点推荐的 Tolpuddle Vineyard（煤炭河谷），凭借哪两个冷凉气候葡萄品种成为澳大利亚顶级单一园标杆？', '澳洲航空貴賓室重點推薦的塔斯曼尼亞 Tolpuddle Vineyard，憑藉哪兩個冷涼品種成為澳洲頂級單一園標杆？', 'Featured in Qantas First & Business Lounges, Tasmania’s Tolpuddle Vineyard is celebrated as an Australian icon for which two cool-climate grapes?'),
+    [
+      T('霞多丽与黑皮诺（Chardonnay & Pinot Noir）', '霞多麗與黑皮諾（Chardonnay & Pinot Noir）', 'Chardonnay and Pinot Noir'),
+      T('歌海娜与慕合怀特（Grenache & Mourvèdre）', '歌海娜與慕合懷特（Grenache & Mourvèdre）', 'Grenache and Mourvèdre'),
+      T('内比奥罗与桑娇维塞（Nebbiolo & Sangiovese）', '內比奧羅與桑嬌維塞（Nebbiolo & Sangiovese）', 'Nebbiolo and Sangiovese'),
+      T('马尔贝克与佳美娜（Malbec & Carmenère）', '馬爾貝克與佳美娜（Malbec & Carmenère）', 'Malbec and Carmenère')
+    ], 0,
+    T('塔斯马尼亚纬度接近南纬 43°，极度冷凉的海洋气候让 Tolpuddle 的霞多丽与黑皮诺兼具勃艮第般精致矿感与纯净果味。', '塔斯曼尼亞冷涼海洋氣候讓 Tolpuddle 的霞多麗與黑皮諾兼具勃艮第般礦感與純淨度。', 'Tasmania’s cool southerly latitude gives Tolpuddle Chardonnay and Pinot Noir taut Burgundian finesse.')
+  ),
+  Q('ow-mh-cellars-gold', 'venues',
+    T('马来西亚航空（Malaysia Airlines）吉隆坡 KLIA 卫星楼黄金与白金贵宾室凭借优异选酒在 Cellars in the Sky 大赛屡获殊荣，其白金贵宾室曾以哪家白丘家族香槟斩获奖项？', '馬來西亞航空吉隆坡 KLIA 貴賓室屢獲 Cellars in the Sky 大獎，其白金貴賓室以哪家白丘獨立香檳斬獲殊榮？', 'Malaysia Airlines’ award-winning KLIA Platinum Lounge earned Cellars in the Sky honours pouring which Côte des Blancs family Champagne house?'),
+    [
+      T('Philippe Gonet（菲利普·戈内干型香槟）', 'Philippe Gonet（菲利普·戈內乾型香檳）', 'Champagne Philippe Gonet Brut Réserve'),
+      T('Prosecco Conegliano（意大利普罗塞克起泡酒）', 'Prosecco Conegliano（意大利普羅塞克氣泡酒）', 'Prosecco Conegliano Valdobbiadene'),
+      T('Moscato d’Asti（意大利皮埃蒙特莫斯卡托）', 'Moscato d’Asti（意大利皮埃蒙特莫斯卡托）', 'Moscato d’Asti DOCG'),
+      T('Lambrusco Secco（艾米利亚微起泡红酒）', 'Lambrusco Secco（艾米利亞微氣泡紅酒）', 'Lambrusco Secco Frizzante')
+    ], 0,
+    T('来自白丘特级村 Le Mesnil-sur-Oger 的 Philippe Gonet Brut Réserve 矿感清冽，搭配马航招牌炭烤沙嗲非常解腻。', '來自白丘特級村的 Philippe Gonet 礦感清冽，搭配馬航沙嗲十分解膩。', 'Philippe Gonet from Le Mesnil-sur-Oger brings crisp chalky freshness to KLIA’s Platinum Lounge.')
+  ),
+  Q('ow-mh-satay-pairing', 'venues',
+    T('在马来西亚航空吉隆坡 KLIA 黄金贵宾室享用微辣带花生酱香的招牌炭烤鸡肉/牛肉沙嗲时，以下哪类酒单选酒搭配最和谐？', '在馬航 KLIA 黃金貴賓室享用微辣帶花生醬香的招牌炭烤沙嗲時，酒單上哪類選酒搭配最和諧？', 'When pairing Malaysia Airlines KLIA Golden Lounge’s spiced chargrilled satay with peanut sauce, which lounge wine style harmonises best?'),
+    [
+      T('果香圆润、单宁柔和的波尔多超级红或柔和澳洲西拉/干型香槟', '果香圓潤、單寧柔和的超級波爾多紅或柔和澳洲西拉／乾型香檳', 'Supple-tannin Bordeaux Supérieur, juicy Shiraz, or crisp Brut Champagne'),
+      T('单宁极其生涩且高酒精的年轻未熟巴罗洛干红', '單寧極其生澀且高酒精的年輕未熟巴羅洛乾紅', 'Astringent, high-tannin youthful Barolo'),
+      T('高度氧化且极其咸鲜的雪莉酒菲诺配甜花生酱', '高度氧化且極其鹹鮮的雪莉酒配甜花生醬', 'Bone-dry bitter vermouth served warm'),
+      T('未经冰镇、常温三十度直接倒出的廉价甜白', '未經冰鎮、常溫三十度直接倒出的甜白', 'Unchilled warm sweet white served at 30 °C')
+    ], 0,
+    T('沙嗲带炭火焦香与微辣甜咸花生酱，柔和果味红酒（如 Château Larteau、Oxford Landing Shiraz）或清爽高酸白/香槟最能平衡风味而不会产生苦涩冲突。', '柔和果味紅酒或高酸起泡酒最能平衡沙嗲的炭火香與微辣花生醬。', 'Supple reds and crisp Champagne complement satay’s smokiness and gentle spice without tannin clash.')
+  ),
+  Q('ow-jl-koshu-grape', 'venues',
+    T('在日本航空（Japan Airlines）羽田与成田樱花商务贵宾室里，Château Mercian、Grace Wine 与登美之丘频繁主打的日本标志本土品种是？', '在日本航空羽田與成田櫻花貴賓室中，Château Mercian、Grace Wine 與登美之丘主打的日本本土葡萄品種是？', 'Inside Japan Airlines’ Haneda & Narita Sakura Lounges, Château Mercian, Grace Wine, and Tomi no Oka spotlight which signature Japanese grape?'),
+    [
+      T('甲州（Koshu），粉红果皮酿造出带柚子与鲜美旨味的清透干白', '甲州（Koshu），粉紅果皮釀造出帶柚子與鮮美旨味的清透乾白', 'Koshu — a pink-skinned grape yielding delicate yuzu-scented dry whites'),
+      T('赤霞珠（Cabernet Sauvignon），以深黑浓重单宁著称', '赤霞珠（Cabernet Sauvignon），以深黑濃重單寧著稱', 'Cabernet Sauvignon — known for deep opaque colour and heavy tannins'),
+      T('桑娇维塞（Sangiovese），托斯卡纳经典高酸红葡萄', '桑嬌維塞（Sangiovese），托斯卡納經典高酸紅葡萄', 'Sangiovese — Tuscany’s classic high-acid red grape'),
+      T('仙粉黛（Zinfandel），加州高酒精度果酱风格红葡萄', '仙粉黛（Zinfandel），加州高酒精度果醬風格紅葡萄', 'Zinfandel — California’s high-alcohol jammy red grape')
+    ], 0,
+    T('山梨县甲州（Koshu）清透低酒精、带日本柚子与酢橘清香，且无重橡木压迫，是日航头等贵宾室现握寿司“鹤亭”的绝配。', '甲州清透帶柚子清香，是日航貴賓室現握壽司鶴亭的絕配。', 'Yamanashi’s Koshu offers crystalline citrus delicacy and subtle umami built for sushi and dashi.')
+  ),
+  Q('ow-jl-red-suite', 'venues',
+    T('日本航空羽田机场头等贵宾室标志性的隐秘空间 “RED SUITE” 以哪家香槟名庄作为代表性佳酿与陈列亮点？', '日本航空羽田機場頭等貴賓室標誌性的「RED SUITE」以哪家香檳名莊作為代表性佳釀與陳列亮點？', 'Japan Airlines’ iconic “RED SUITE” inside the Haneda First Class Lounge is famously associated with which Champagne house?'),
+    [
+      T('Joseph Perrier（约瑟夫·佩里埃，包括 Cuvée Royale 与 Cuvée Joséphine）', 'Joseph Perrier（約瑟夫·佩里埃，包括 Cuvée Royale 與 Cuvée Joséphine）', 'Champagne Joseph Perrier (Cuvée Royale & Cuvée Joséphine)'),
+      T('Martini Asti（意大利阿斯蒂甜起泡酒）', 'Martini Asti（意大利阿斯蒂甜氣泡酒）', 'Martini Asti Spumante'),
+      T('Freixenet Cordon Negro（西班牙黑牌卡瓦）', 'Freixenet Cordon Negro（西班牙黑牌卡瓦）', 'Freixenet Cordon Negro Cava'),
+      T('Jacob’s Creek Moscato（澳洲甜型莫斯卡托）', 'Jacob’s Creek Moscato（澳洲甜型莫斯卡托）', 'Jacob’s Creek Sparkling Moscato')
+    ], 0,
+    T('日航羽田头等贵宾室 RED SUITE 长期与香槟名庄 Joseph Perrier 合作，并搭配 Laurent-Perrier 等名家轮换，氛围堪比私人绅士俱乐部。', '日航 RED SUITE 長期呈獻 Joseph Perrier 香檳，氛圍猶如私人俱樂部。', 'JAL’s RED SUITE is renowned for its curated Joseph Perrier Champagne showcase.')
+  ),
+  Q('ow-jl-mariko-nagano', 'venues',
+    T('日本航空贵宾室收录的 Château Mercian Mariko Vineyard（椀子葡萄园）位于日本哪个高海拔冷凉葡萄产区？', '日本航空貴賓室收錄的 Château Mercian 椀子葡萄園（Mariko Vineyard）位於日本哪個高海拔冷涼產區？', 'Château Mercian’s acclaimed Mariko Vineyard, poured by Japan Airlines, sits in which cool high-elevation Japanese prefecture?'),
+    [
+      T('长野县（Nagano），昼夜温差大且降水较少，盛产优雅西拉与霞多丽', '長野縣（Nagano），晝夜溫差大且降水較少，盛產優雅西拉與霞多麗', 'Nagano — a high-altitude, low-rainfall region prized for Syrah and Chardonnay'),
+      T('冲绳县（Okinawa），热带海岛气候以甘蔗种植为主', '沖繩縣（Okinawa），熱帶海島氣候以甘蔗種植為主', 'Okinawa — a subtropical island climate focused on sugarcane'),
+      T('鹿儿岛县（Kagoshima），以火山地热与红薯烧酒闻名', '鹿兒島縣（Kagoshima），以火山地熱與紅薯燒酒聞名', 'Kagoshima — famed for volcanic springs and sweet potato shochu'),
+      T('青森县（Aomori），以日本苹果种植和苹果酒著称', '青森縣（Aomori），以日本蘋果種植和蘋果酒著稱', 'Aomori — famed primarily for orchard apples and cider')
+    ], 0,
+    T('长野县椀子葡萄园曾多次入选“世界最佳葡萄园”榜单，其冷凉胡椒风格西拉与北信霞多丽代表了当代日本精细葡萄酒的最高水准。', '長野縣椀子葡萄園多次入選世界最佳葡萄園，代表當代日本精品葡萄酒高水準。', 'Nagano’s Mariko Vineyard ranks among the World’s Best Vineyards for cool-climate Syrah and Chardonnay.')
+  ),
+  Q('ow-cx-pier-silver-heights', 'venues',
+    T('国泰航空（Cathay Pacific）在香港玉衡堂（The Pier）与寰宇堂（The Wing）持续向全球旅客推广中国精品名庄，其中标志性的银色高地（Silver Heights）产自哪里？', '國泰航空在香港玉衡堂與寰宇堂向全球旅客推廣的中國精品名莊銀色高地（Silver Heights）產自哪裡？', 'Championed by Cathay Pacific in Hong Kong’s The Pier and The Wing lounges, Silver Heights hails from which Chinese wine region?'),
+    [
+      T('宁夏贺兰山东麓，高海拔干旱大陆性气候造就细腻波尔多混酿', '寧夏賀蘭山東麓，高海拔乾旱大陸性氣候造就細膩波爾多混釀', 'Helan Mountain East, Ningxia — high-altitude continental terroir for fine Bordeaux blends'),
+      T('海南三亚热带海岸，全年高温高湿的热带雨林产区', '海南三亞熱帶海岸，全年高溫高濕的熱帶雨林產區', 'Tropical coastal Sanya in Hainan'),
+      T('西藏青藏高原五千米冰川雪线之上', '西藏青藏高原五千米冰川雪線之上', 'Above 5,000 m glacier lines on the Tibetan Plateau'),
+      T('上海崇明岛长江入海口湿地', '上海崇明島長江入海口濕地', 'Chongming Island wetlands at the Yangtze estuary')
+    ], 0,
+    T('国泰航空的“国泰精选”酒单长期收录银色高地 Emma’s Reserve 与 The Summit，贺兰山东麓干燥充足的日照与显著昼夜温差让赤霞珠成熟而优雅。', '賀蘭山東麓乾燥日照充足且溫差大，讓銀色高地成為國泰酒單的中國名片。', 'Ningxia’s Helan Mountain East delivers sunlit maturity and cool nights for Silver Heights’ benchmark reds.')
+  ),
+  Q('ow-cx-dandan-riesling', 'venues',
+    T('在国泰航空香港玉衡堂“风味坊（The Noodle Bar）”点一碗微麻香辣的招牌担担面时，贵宾室酒单上的哪款酒最能化解辣感并提鲜？', '在國泰航空玉衡堂「風味坊」點一碗微麻香辣的招牌擔擔麵時，酒單上哪款酒最能化解辣感並提鮮？', 'At Cathay Pacific’s Noodle Bar in The Pier, which lounge wine best cools and elevates the spice of signature Sichuan dan dan noodles?'),
+    [
+      T('Framingham Classic Riesling（新西兰微甜高酸雷司令）', 'Framingham Classic Riesling（紐西蘭微甜高酸雷司令）', 'Framingham Classic Riesling (off-dry, crisp acidity)'),
+      T('Château Batailley（高单宁年轻波雅克赤霞珠）', 'Château Batailley（高單寧年輕波雅克赤霞珠）', 'Youthful high-tannin Pauillac Cabernet Sauvignon'),
+      T('重度橡木桶高酒精度纳帕赤霞珠', '重度橡木桶高酒精度納帕赤霞珠', 'Heavily oaked 15.5% ABV Napa Cabernet'),
+      T('极干型苦味草本阿玛罗利口酒', '極乾型苦味草本阿瑪羅利口酒', 'Bone-dry bitter herbal amaro')
+    ], 0,
+    T('川式辣味遇到高单宁高酒精红酒会放大灼热苦感，而半干高酸且低酒精的雷司令（如 Framingham Classic Riesling）则能用微甜与青柠酸度瞬间清爽解辣。', '半乾高酸雷司令能以微甜與青檸酸度化解川辣，避免高單寧紅酒放大灼熱感。', 'Off-dry, crisp Riesling tempers chilli heat where high-tannin, high-alcohol reds would amplify burn.')
+  ),
+  Q('ow-cx-bordeaux-blanc', 'venues',
+    T('国泰航空香港玉衡堂头等贵宾室甄选的 Domaine de Chevalier Blanc 与 Château Carbonnieux Blanc，均出自波尔多哪个以顶级干白闻名的子产区？', '國泰航空玉衡堂貴賓室甄選的 Domaine de Chevalier Blanc 與 Château Carbonnieux Blanc，均出自波爾多哪個頂級乾白子產區？', 'Poured in Cathay Pacific’s Hong Kong lounges, Domaine de Chevalier Blanc and Château Carbonnieux Blanc come from which famed Bordeaux white appellation?'),
+    [
+      T('佩萨克-雷奥良（Pessac-Léognan，格拉夫北部的列级名庄核心）', '佩薩克-雷奧良（Pessac-Léognan，格拉夫北部的列級名莊核心）', 'Pessac-Léognan (the Grand Cru Classé heart of northern Graves)'),
+      T('波美侯（Pomerol，仅生产红葡萄酒的右岸小产区）', '波美侯（Pomerol，僅生產紅葡萄酒的右岸小產區）', 'Pomerol (an exclusively red Right Bank appellation)'),
+      T('波雅克（Pauillac，以赤霞珠三大一级庄著称的左岸红酒区）', '波雅克（Pauillac，以赤霞珠三大一級莊著稱的左岸紅酒區）', 'Pauillac (a Left Bank red-only Cabernet stronghold)'),
+      T('圣埃美隆（Saint-Émilion，右岸梅洛与品丽珠名区）', '聖埃美隆（Saint-Émilion，右岸梅洛與品麗珠名區）', 'Saint-Émilion (Right Bank Merlot & Cabernet Franc)')
+    ], 0,
+    T('佩萨克-雷奥良是波尔多最顶尖橡木桶干白（长相思 + 赛美蓉）的殿堂，兼有清脆柑橘矿感与数十年陈年潜力。', '佩薩克-雷奧良是波爾多頂級長相思與賽美蓉桶陳乾白的殿堂。', 'Pessac-Léognan is Bordeaux’s premier home for age-worthy oak-fermented Sauvignon-Semillon whites.')
+  ),
+  Q('ow-cx-port-tawny-vs-lbv', 'venues',
+    T('国泰航空香港贵宾室芝士吧常同时提供 Warre’s Otima 10 年茶色波特（Tawny）与 Dow’s 晚装瓶年份波特（LBV），两者在风格上最核心的区别是？', '國泰香港貴賓室芝士吧常同時提供 10 年茶色波特（Tawny）與晚裝瓶年份波特（LBV），兩者最核心的風格區別是？', 'Cathay Pacific’s Hong Kong lounges often offer both 10-Year Tawny Port (Warre’s Otima) and LBV Port (Dow’s). What is their key stylistic difference?'),
+    [
+      T('茶色波特经长期小桶氧化陈年、呈焦糖坚果香；LBV 偏宝石红果味浓郁、带单宁骨架', '茶色波特經長期小桶氧化陳年、呈焦糖堅果香；LBV 偏寶石紅果味濃郁、帶單寧骨架', 'Tawny ages oxidatively in wood for nutty caramel notes; LBV stays ruby-deep, fruity, and structured'),
+      T('茶色波特是完全不甜的干型白葡萄酒，LBV 是起泡酒', '茶色波特是完全不甜的乾型白葡萄酒，LBV 是氣泡酒', 'Tawny is a bone-dry white wine while LBV is a sparkling wine'),
+      T('LBV 必须用白葡萄酿造且酒精度低于 8%', 'LBV 必須用白葡萄釀造且酒精度低於 8%', 'LBV must be made from white grapes below 8% ABV'),
+      T('茶色波特只能加热煮沸后饮用，不能冰镇', '茶色波特只能加熱煮沸後飲用，不能冰鎮', 'Tawny Port can only be served boiled hot and never chilled')
+    ], 0,
+    T('10 年茶色波特适合微微冰镇配港式蛋挞或坚果甜点，而果味浓郁的 LBV 则是蓝纹奶酪与黑巧克力的天作之合。', '10 年茶色波特微冰配蛋撻極佳，LBV 則是藍紋芝士與黑朱古力的絕配。', 'Slightly chilled 10-Year Tawny shines with egg tarts and nuts; rich LBV matches Stilton and dark chocolate.')
+  ),
+  Q('ow-qf-margaret-river-vs-barossa', 'venues',
+    T('在澳洲航空贵宾室对比西澳玛格丽特河（Voyager Estate、Howard Park）与南澳巴罗萨谷（Grant Burge Meshach、Hentley Farm）红酒时，最典型的产区风格差异是？', '在澳航貴賓室對比西澳瑪格麗特河與南澳巴羅薩谷紅酒時，最典型的產區風格差異是？', 'Comparing Qantas Lounge reds from Margaret River (Voyager Estate, Howard Park) versus Barossa Valley (Grant Burge, Hentley Farm), what is the classic contrast?'),
+    [
+      T('玛格丽特河以海洋冷凉的波尔多式优雅赤霞珠见长；巴罗萨谷以温暖浓郁、老藤饱满西拉闻名', '瑪格麗特河以海洋冷涼的波爾多式優雅赤霞珠見長；巴羅薩谷以溫暖濃郁的老藤西拉聞名', 'Margaret River excels at maritime Bordeaux-style Cabernet; Barossa excels at plush, powerful old-vine Shiraz'),
+      T('玛格丽特河只生产甜酒，巴罗萨谷只生产起泡酒', '瑪格麗特河只生產甜酒，巴羅薩谷只生產氣泡酒', 'Margaret River makes only sweet wine while Barossa makes only sparkling'),
+      T('玛格丽特河气候比巴罗萨谷更炎热干旱、酒精度普遍超过 17%', '瑪格麗特河氣候比巴羅薩谷更炎熱乾旱、酒精度超過 17%', 'Margaret River is hotter and drier than Barossa, exceeding 17% ABV'),
+      T('两个产区都禁止种植赤霞珠与西拉', '兩個產區都禁止種植赤霞珠與西拉', 'Both regions legally ban Cabernet Sauvignon and Shiraz')
+    ], 0,
+    T('西澳玛格丽特河三面环海、气候酷似波尔多，孕育出极其精细的赤霞珠与霞多丽；内陆温暖的巴罗萨谷则拥有全球最珍贵的百年老藤西拉。', '瑪格麗特河三面環海擅長波爾多式赤霞珠，溫暖的巴羅薩谷則以百年老藤西拉稱雄。', 'Maritime Margaret River mirrors Bordeaux for refined Cabernet, while warm Barossa reigns for centenary Shiraz.')
   )
 ];

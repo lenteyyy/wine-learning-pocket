@@ -1,4 +1,4 @@
-import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261222';
+import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261222c';
 import {
   ATLAS_CHAPTERS,
   WINE_CATEGORIES_OVERVIEW,
@@ -16,7 +16,7 @@ import {
   LABEL_TOKENS,
   SWEET_METHODS,
   PAIRING_MATRIX
-} from './data/atlas.mjs?v=20261222';
+} from './data/atlas.mjs?v=20261222c';
 import {
   SPARKLING_CHAPTERS,
   CHAMPAGNE_SUBREGIONS,
@@ -28,8 +28,8 @@ import {
   GLOBAL_SPARKLING_REGIONS,
   SPARKLING_SERVICE,
   SPARKLING_SUBFILTERS
-} from './data/sparkling.mjs?v=20261222';
-import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261222';
+} from './data/sparkling.mjs?v=20261222c';
+import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261222c';
 
 const T = (s, h, e) => [s, h, e];
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,9 +53,18 @@ const UI = {
   navAtlas: T('风味辞典', '風味辭典', 'Atlas'),
   navQuiz: T('随机测验', '隨機測驗', 'Quiz'),
   heroTitle: T('全球奢华酒单与品鉴图谱', '全球奢華酒單與品鑑圖譜', 'Global Luxury Wine Lists & Tasting Atlas'),
-  heroLead: T('收录航司头等商务空中酒单、机场贵宾室、奢华酒店、行政酒廊与米其林餐厅真实选酒，随时随机抽题检验储备。', '收錄航司頭等商務空中酒單、機場貴賓室、奢華酒店、行政酒廊與米芝蓮餐廳真實選酒，隨時隨機抽題檢驗儲備。', 'Real wine lists from First & Business cabins, airport lounges, grand hotels, executive clubs, and Michelin dining rooms — paired with randomized testing.'),
+  heroItalic: T('Le Carnet de Cave · 冷踢踢私藏档案', 'Le Carnet de Cave · 冷踢踢私藏檔案', 'Le Carnet de Cave · Curated by Lenteyyy'),
+  heroSeal: T('冷踢踢 · 藏', '冷踢踢 · 藏', 'LENTEYYY'),
+  heroMetricBottles: T('全库藏酒', '全庫藏酒', 'Bottles'),
+  heroMetricLounges: T('四大航司贵宾室', '四大航司貴賓室', 'Flagship Lounges'),
+  heroMetricQuiz: T('随机题库', '隨機題庫', 'Quiz Pool'),
+  heroLead: T('收录澳航、马航、日航、国泰等全球航司商务头等贵宾室、奢华酒店、行政酒廊与米其林餐厅真实选酒，随时随机抽题检验储备。', '收錄澳航、馬航、日航、國泰等全球航司商務頭等貴賓室、奢華酒店、行政酒廊與米芝蓮餐廳真實選酒，隨時隨機抽題檢驗儲備。', 'Real wine lists from Qantas, Malaysia Airlines, JAL, and Cathay Pacific lounges, grand hotels, and Michelin dining rooms — paired with randomized testing.'),
   ctaQuiz: T('开始随机测验', '開始隨機測驗', 'Start random quiz'),
-  ctaCellar: T('浏览全球酒单', '瀏覽全球酒單', 'Browse wine lists'),
+  ctaCellar: T('浏览全库酒单', '瀏覽全庫酒單', 'Browse cellar'),
+  ctaLounges: T('四大航司贵宾室', '四大航司貴賓室', 'Four-airline lounges'),
+  loungeTitle: T('寰宇一家四大航司贵宾室酒单特展', '寰宇一家四大航司貴賓室酒單特展', 'oneworld Four-Airline Lounge Pavilion'),
+  loungeSubtitle: T('Qantas · Malaysia Airlines · Japan Airlines · Cathay Pacific', 'Qantas · Malaysia Airlines · Japan Airlines · Cathay Pacific', 'Qantas · Malaysia Airlines · Japan Airlines · Cathay Pacific'),
+  loungeFilterCta: T('在全库筛选此航司', '在全庫篩選此航司', 'Filter in full cellar'),
   showcaseTitle: T('传奇场所酒单精选', '傳奇場所酒單精選', 'Signature Venue Pours'),
   cellarTitle: T('全库酒单图鉴', '全庫酒單圖鑑', 'Complete Cellar'),
   searchPlaceholder: T('搜索酒庄、酒名、产区、葡萄或场所', '搜尋酒莊、酒名、產區、葡萄或場所', 'Search estate, wine, region, grape, or venue'),
@@ -117,6 +126,62 @@ const UI = {
   showAll: T('展开全部藏酒', '展開全部藏酒', 'Show all bottles')
 };
 
+const LOUNGE_AIRLINES = [
+  {
+    id: 'all',
+    code: 'QF · MH · JL · CX',
+    label: T('全部四大贵宾室', '全部四大貴賓室', 'All Four Lounges'),
+    hub: T('悉尼 / 吉隆坡 / 羽田 / 香港核心贵宾室全景', '雪梨 / 吉隆坡 / 羽田 / 香港核心貴賓室全景', 'Sydney, Kuala Lumpur, Haneda & Hong Kong Lounges'),
+    note: T('汇集澳洲航空、马来西亚航空、日本航空与国泰航空头等及商务贵宾室真实酒单，从猎人谷老藤赛美蓉、白丘香槟、山梨甲州到格拉夫干白与宁夏银色高地。', '匯集澳洲航空、馬來西亞航空、日本航空與國泰航空頭等及商務貴賓室真實酒單。', 'Authentic Business & First Lounge pours across Qantas, Malaysia Airlines, Japan Airlines, and Cathay Pacific.'),
+    query: ''
+  },
+  {
+    id: 'qf',
+    code: 'QF',
+    label: T('澳洲航空 QF', '澳洲航空 QF', 'Qantas QF'),
+    hub: T('悉尼 / 墨尔本 / 珀斯 / 新加坡 / 伦敦头等与商务贵宾室', '雪梨 / 墨爾本 / 珀斯 / 新加坡 / 倫敦頭等與商務貴賓室', 'Sydney, Melbourne, Perth, Singapore & London Lounges'),
+    note: T('全澳最深厚的本土单一园酒窖：Brokenwood 墓地西拉与 ILR 赛美蓉、Tolpuddle 塔斯马尼亚双雄、Tyrrell’s Vat 1、Voyager Estate 与 Jacquart 香槟。', '全澳最深厚的本土單一園酒窖：Brokenwood、Tolpuddle、Tyrrell’s Vat 1、Voyager Estate 與 Jacquart 香檳。', 'Australia’s deepest lounge cellar: Brokenwood Graveyard & ILR, Tolpuddle Tasmania, Tyrrell’s Vat 1, Voyager Estate, and Jacquart Champagne.'),
+    query: '澳洲航空'
+  },
+  {
+    id: 'mh',
+    code: 'MH',
+    label: T('马来西亚航空 MH', '馬來西亞航空 MH', 'Malaysia MH'),
+    hub: T('吉隆坡 KLIA 卫星楼黄金商务与白金头等贵宾室', '吉隆坡 KLIA 衛星樓黃金商務與白金頭等貴賓室', 'Kuala Lumpur KLIA Satellite Golden & Platinum Lounges'),
+    note: T('Cellars in the Sky 获奖商务贵宾室酒单：白丘 Philippe Gonet 香槟、Château Larteau、Château Kirwan 玛歌三级庄、库纳瓦拉红土赤霞珠与马尔堡霞多丽。', 'Cellars in the Sky 獲獎商務貴賓室酒單：Philippe Gonet 香檳、Château Larteau、Château Kirwan 與庫納瓦拉紅土赤霞珠。', 'Cellars in the Sky award-winning lounge list: Philippe Gonet Champagne, Château Larteau, Château Kirwan, and Coonawarra Cabernets.'),
+    query: '马来西亚航空'
+  },
+  {
+    id: 'jl',
+    code: 'JL',
+    label: T('日本航空 JL', '日本航空 JL', 'JAL JL'),
+    hub: T('东京羽田 / 成田樱花商务与头等贵宾室 RED SUITE', '東京羽田 / 成田櫻花商務與頭等貴賓室 RED SUITE', 'Tokyo Haneda & Narita Sakura & First Class RED SUITE'),
+    note: T('东方精致与法式名门交汇：RED SUITE 标志 Joseph Perrier 香槟、Château Mercian 椀子西拉与北信霞多丽、Grace 甲州、Kenzo Estate 与勃艮第伯恩一级园。', '東方精緻與法式名門交匯：Joseph Perrier 香檳、Château Mercian、Grace 甲州、Kenzo Estate 與勃艮第名家。', 'Japanese refinement meets French classics: Joseph Perrier in RED SUITE, Château Mercian Mariko & Hokushin, Grace Koshu, and Kenzo Estate.'),
+    query: '日本航空'
+  },
+  {
+    id: 'cx',
+    code: 'CX',
+    label: T('国泰航空 CX', '國泰航空 CX', 'Cathay CX'),
+    hub: T('香港玉衡堂 The Pier / 寰宇堂 The Wing / 玲珑堂 The Deck', '香港玉衡堂 The Pier / 寰宇堂 The Wing / 玲瓏堂 The Deck', 'Hong Kong The Pier, The Wing & The Deck Lounges'),
+    note: T('全球航空贵宾室标杆酒窖：库克与 Thiénot 香槟、佩萨克-雷奥良 Domaine de Chevalier 干白、波尔多列级庄、宁夏银色高地双旗舰与芝士吧茶色/LBV 波特。', '全球航空貴賓室標杆酒窖：庫克與 Thiénot 香檳、Domaine de Chevalier 乾白、波爾多列級莊、寧夏銀色高地與芝士吧波特酒。', 'Benchmark HKG lounge cellar: Krug & Thiénot Champagne, Domaine de Chevalier Blanc, Bordeaux Crus, Silver Heights Ningxia, and Cheese Bar Ports.'),
+    query: '国泰航空'
+  }
+];
+
+function matchesAirlineLounge(w, code) {
+  const hay = w.venue.join(' ').toLowerCase();
+  const isQF = /qantas|澳洲航空|澳航/.test(hay);
+  const isMH = /malaysia|马来西亚航空|馬來西亞航空|klia/.test(hay);
+  const isJL = /japan airlines|日本航空|日航|sakura|樱花|櫻花/.test(hay);
+  const isCX = /cathay|国泰|國泰|the pier|the wing|the deck|玉衡堂|寰宇堂|玲珑堂|玲瓏堂/.test(hay);
+  if (code === 'qf') return isQF;
+  if (code === 'mh') return isMH;
+  if (code === 'jl') return isJL;
+  if (code === 'cx') return isCX;
+  return isQF || isMH || isJL || isCX;
+}
+
 const POOL = buildQuestionPool(WINES);
 
 const savedSession = readJSON('cellar-quiz-session-v1', null);
@@ -125,6 +190,7 @@ const restoredQuestions = savedSession ? hydrateSession(POOL, savedSession.items
 const state = {
   lang: Math.max(0, Math.min(2, Number(localStorage.getItem('cellar-lang') || 0) || 0)),
   view: 'cellar',
+  loungeAirline: 'all',
   venueCat: 'all',
   style: 'all',
   country: 'all',
@@ -274,10 +340,13 @@ function renderGauge(label, value) {
   return `<div class="gauge"><span class="gauge__label">${label}</span><div class="gauge__track"><div class="gauge__fill" style="--ratio:${ratio};transform:scaleX(${ratio})"></div></div></div>`;
 }
 
-function renderWineCard(w) {
+function renderWineCard(w, idx = 0, allowSpread = false) {
   const isSaved = state.savedIds.includes(w.id);
+  const isSpread = allowSpread && (idx === 0 || idx === 6);
+  const plateNum = String(idx + 1).padStart(3, '0');
   return `
-    <article class="wine-card" data-style="${w.style}" data-reveal>
+    <article class="wine-card${isSpread ? ' wine-card--spread' : ''}" data-style="${w.style}" data-reveal>
+      <span class="wine-card__index" aria-hidden="true">N° ${plateNum}</span>
       <button type="button" class="fav-btn" data-fav="${w.id}" aria-pressed="${isSaved}" aria-label="${isSaved ? tr(UI.saved) : tr(UI.save)}">
         ${heartSvg(isSaved)}
       </button>
@@ -305,28 +374,116 @@ function renderWineCard(w) {
 
 function renderHero() {
   const heroIds = ['krug-grande-cuvee', 'chateau-margaux', 'domaine-leflaive-puligny'];
+  const plateLabels = ['PLATE I', 'PLATE II', 'PLATE III'];
+  const speeds = ['0.032', '-0.042', '0.052'];
   const picks = heroIds.map((id) => WINES.find((w) => w.id === id)).filter(Boolean);
   return `
     <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <h1 class="hero__title">${tr(UI.heroTitle)}</h1>
-          <p class="hero__lead">${tr(UI.heroLead)}</p>
-          <div class="hero__actions">
-            <button type="button" class="btn btn--primary" data-view="quiz" data-magnetic data-ripple>${tr(UI.ctaQuiz)}</button>
-            <button type="button" class="btn" data-scroll="#cellar-anchor" data-magnetic data-ripple>${tr(UI.ctaCellar)}</button>
+      <div class="container">
+        <div class="hero__masthead">
+          <div class="hero__headline-wrap">
+            <p class="hero__kicker">${esc(tr(UI.heroItalic))}</p>
+            <h1 class="hero__title">${tr(UI.heroTitle)}</h1>
+          </div>
+          <div class="hero__ledger">
+            <div class="hero__ledger-item">
+              <span class="hero__ledger-val">${WINES.length}</span>
+              <span class="hero__ledger-lbl">${tr(UI.heroMetricBottles)}</span>
+            </div>
+            <div class="hero__ledger-item">
+              <span class="hero__ledger-val">4</span>
+              <span class="hero__ledger-lbl">${tr(UI.heroMetricLounges)}</span>
+            </div>
+            <div class="hero__ledger-item">
+              <span class="hero__ledger-val">${POOL.length}</span>
+              <span class="hero__ledger-lbl">${tr(UI.heroMetricQuiz)}</span>
+            </div>
+            <div class="chop-seal" aria-hidden="true">${tr(UI.heroSeal)}</div>
           </div>
         </div>
-        <div class="hero__stage" id="hero-parallax">
-          ${picks.map((w) => `
-            <button type="button" class="triptych-card" data-open="${w.id}">
-              <span class="triptych-card__frame">
-                <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" referrerpolicy="no-referrer">
-              </span>
-              <span class="triptych-card__name">${esc(w.name)}</span>
-              <span class="triptych-card__venue">${esc(tr(w.venue))}</span>
-            </button>
-          `).join('')}
+
+        <div class="hero__spread">
+          <div class="hero__copy">
+            <p class="hero__lead">${tr(UI.heroLead)}</p>
+            <div class="hero__actions">
+              <button type="button" class="btn btn--primary" data-view="quiz" data-magnetic data-ripple>${tr(UI.ctaQuiz)}</button>
+              <button type="button" class="btn" data-scroll="#lounge-pavilion" data-magnetic data-ripple>${tr(UI.ctaLounges)}</button>
+              <button type="button" class="btn btn--ghost" data-scroll="#cellar-anchor" data-magnetic data-ripple>${tr(UI.ctaCellar)}</button>
+            </div>
+          </div>
+          <div class="hero__stage" id="hero-parallax">
+            ${picks.map((w, i) => `
+              <button type="button" class="triptych-card" data-open="${w.id}" data-parallax-speed="${speeds[i] || '0.03'}">
+                <span class="triptych-card__plate">${plateLabels[i] || ''}</span>
+                <span class="triptych-card__frame">
+                  <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" referrerpolicy="no-referrer">
+                </span>
+                <span class="triptych-card__name">${esc(w.name)}</span>
+                <span class="triptych-card__venue">${esc(tr(w.venue))}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderLoungeCards(airlineId) {
+  const list = WINES.filter((w) => matchesAirlineLounge(w, airlineId));
+  return list.map((w, idx) => `
+    <button type="button" class="snap-card snap-card--lounge" data-open="${w.id}">
+      <span class="snap-card__idx">${String(idx + 1).padStart(2, '0')}</span>
+      <span class="snap-card__media">
+        <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" loading="lazy" referrerpolicy="no-referrer">
+      </span>
+      <span class="snap-card__info">
+        <span class="snap-card__venue">${esc(tr(w.venue))}</span>
+        <span class="snap-card__name">${esc(w.name)}</span>
+        <span class="snap-card__region">${esc(tr(w.region))}</span>
+        <span class="snap-card__appraisal">
+          <span>★ ${(Number(w.rating) || 4.5).toFixed(1)}</span>
+          <span>${esc(w.price || '')}</span>
+        </span>
+      </span>
+    </button>
+  `).join('');
+}
+
+function renderLoungePavilion() {
+  const active = LOUNGE_AIRLINES.find((a) => a.id === state.loungeAirline) || LOUNGE_AIRLINES[0];
+  const matches = WINES.filter((w) => matchesAirlineLounge(w, active.id));
+  return `
+    <section class="lounge-pavilion" id="lounge-pavilion">
+      <div class="container">
+        <div class="section-bar" data-reveal>
+          <div>
+            <p class="section-bar__italic">${esc(tr(UI.loungeSubtitle))}</p>
+            <h2 class="section-bar__title">${tr(UI.loungeTitle)}</h2>
+          </div>
+          <span class="section-bar__count" id="lounge-count">${matches.length}</span>
+        </div>
+
+        <div class="lounge-controls">
+          <div class="seg-group" data-seg="lounge-airline" role="group" aria-label="${tr(UI.loungeTitle)}">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            ${LOUNGE_AIRLINES.map((a) => `
+              <button type="button" class="seg-btn" data-lounge-airline="${a.id}" aria-pressed="${state.loungeAirline === a.id}">${tr(a.label)}</button>
+            `).join('')}
+          </div>
+          <button type="button" class="btn btn--ghost lounge-filter-cta" id="lounge-filter-jump" data-lounge-jump="${active.id}" data-ripple>${tr(UI.loungeFilterCta)}</button>
+        </div>
+
+        <div class="lounge-dossier" id="lounge-dossier">
+          <div class="lounge-dossier__head">
+            <span class="lounge-dossier__code">${esc(active.code)}</span>
+            <h3 class="lounge-dossier__hub">${esc(tr(active.hub))}</h3>
+          </div>
+          <p class="lounge-dossier__note">${esc(tr(active.note))}</p>
+        </div>
+
+        <div class="snap-rail" id="lounge-rail">
+          ${renderLoungeCards(active.id)}
         </div>
       </div>
     </section>
@@ -350,9 +507,10 @@ function renderCellarView() {
   const visible = list.slice(0, state.visibleLimit);
   return `
     ${renderHero()}
+    ${renderLoungePavilion()}
     <section class="showcase">
       <div class="container">
-        <div class="section-bar">
+        <div class="section-bar" data-reveal>
           <h2 class="section-bar__title">${tr(UI.showcaseTitle)}</h2>
           <span class="section-bar__count">${featured.length}</span>
         </div>
@@ -416,7 +574,7 @@ function renderCellarView() {
         </div>
 
         <div class="wine-grid" id="wine-grid">
-          ${visible.length ? visible.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`}
+          ${visible.length ? visible.map((w, i) => renderWineCard(w, i, true)).join('') : `<p>${tr(UI.emptyWines)}</p>`}
         </div>
         <div id="cellar-more-slot">${renderCellarMore(list.length)}</div>
       </div>
@@ -1049,10 +1207,12 @@ function setupHeroTilt() {
       const py = (e.clientY - r.top) / r.height - 0.5;
       card.style.setProperty('--mx', `${e.clientX - r.left}px`);
       card.style.setProperty('--my', `${e.clientY - r.top}px`);
-      card.style.transform = `translate3d(${(px * 4).toFixed(1)}px, ${(py * 4 - 5).toFixed(1)}px, 0)`;
+      card.style.setProperty('--hx', `${(px * 4).toFixed(1)}px`);
+      card.style.setProperty('--hy', `${(py * 4 - 5).toFixed(1)}px`);
     });
     card.addEventListener('pointerleave', () => {
-      card.style.transform = '';
+      card.style.setProperty('--hx', '0px');
+      card.style.setProperty('--hy', '0px');
     });
   });
 }
@@ -1176,11 +1336,37 @@ function updateWineGridOnly(resetLimit = true) {
   if (!grid) return;
   const list = filteredWines();
   const visible = list.slice(0, state.visibleLimit);
-  grid.innerHTML = visible.length ? visible.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`;
+  grid.innerHTML = visible.length ? visible.map((w, i) => renderWineCard(w, i, true)).join('') : `<p>${tr(UI.emptyWines)}</p>`;
   if (count) count.textContent = `${list.length} / ${WINES.length}`;
   if (moreSlot) moreSlot.innerHTML = renderCellarMore(list.length);
   setupReveals();
   setupMagnetic();
+}
+
+function updateLoungeShowcaseOnly() {
+  const active = LOUNGE_AIRLINES.find((a) => a.id === state.loungeAirline) || LOUNGE_AIRLINES[0];
+  const matches = WINES.filter((w) => matchesAirlineLounge(w, active.id));
+  const countEl = document.getElementById('lounge-count');
+  const dossier = document.getElementById('lounge-dossier');
+  const rail = document.getElementById('lounge-rail');
+  const jumpBtn = document.getElementById('lounge-filter-jump');
+  if (countEl) countEl.textContent = String(matches.length);
+  if (jumpBtn) jumpBtn.dataset.loungeJump = active.id;
+  if (dossier) {
+    dossier.innerHTML = `
+      <div class="lounge-dossier__head">
+        <span class="lounge-dossier__code">${esc(active.code)}</span>
+        <h3 class="lounge-dossier__hub">${esc(tr(active.hub))}</h3>
+      </div>
+      <p class="lounge-dossier__note">${esc(tr(active.note))}</p>
+    `;
+    triggerCalmSwap(dossier);
+  }
+  if (rail) {
+    rail.innerHTML = renderLoungeCards(active.id);
+    rail.scrollLeft = 0;
+    triggerCalmSwap(rail);
+  }
 }
 
 function triggerCalmSwap(el) {
@@ -1347,8 +1533,11 @@ window.addEventListener('scroll', () => {
   if (masthead) masthead.classList.toggle('is-scrolled', y > 20);
   if (REDUCED()) return;
   const stage = document.getElementById('hero-parallax');
-  if (stage && y < 760) {
-    stage.style.transform = `translate3d(0, ${(y * 0.055).toFixed(1)}px, 0)`;
+  if (stage && y < 900) {
+    stage.querySelectorAll('[data-parallax-speed]').forEach((card) => {
+      const spd = Number(card.dataset.parallaxSpeed) || 0.03;
+      card.style.setProperty('--py', `${(y * spd).toFixed(1)}px`);
+    });
   }
   if (!CSS.supports('animation-timeline: scroll()')) {
     const bar = document.getElementById('spine-bar');
@@ -1433,6 +1622,43 @@ document.addEventListener('click', (e) => {
     });
     syncAllSegThumbs();
     updateWineGridOnly();
+    return;
+  }
+
+  const loungeAirlineBtn = e.target.closest('[data-lounge-airline]');
+  if (loungeAirlineBtn) {
+    state.loungeAirline = loungeAirlineBtn.dataset.loungeAirline;
+    loungeAirlineBtn.closest('.seg-group').querySelectorAll('[data-lounge-airline]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === loungeAirlineBtn));
+    });
+    syncAllSegThumbs();
+    updateLoungeShowcaseOnly();
+    return;
+  }
+
+  const loungeJumpBtn = e.target.closest('[data-lounge-jump]');
+  if (loungeJumpBtn) {
+    const code = loungeJumpBtn.dataset.loungeJump;
+    const item = LOUNGE_AIRLINES.find((a) => a.id === code) || LOUNGE_AIRLINES[0];
+    state.venueCat = 'lounge';
+    state.style = 'all';
+    state.country = 'all';
+    state.savedOnly = false;
+    state.search = item.query;
+    state.visibleLimit = 48;
+    const searchInput = document.getElementById('wine-search');
+    if (searchInput) searchInput.value = state.search;
+    document.querySelectorAll('[data-venue]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.venue === 'lounge'));
+    });
+    const styleSel = document.getElementById('style-select');
+    if (styleSel) styleSel.value = 'all';
+    const countrySel = document.getElementById('country-select');
+    if (countrySel) countrySel.value = 'all';
+    syncAllSegThumbs();
+    updateWineGridOnly();
+    const anchor = document.getElementById('cellar-anchor');
+    if (anchor) anchor.scrollIntoView({ behavior: REDUCED() ? 'auto' : 'smooth' });
     return;
   }
 
