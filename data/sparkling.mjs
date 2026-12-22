@@ -1,14 +1,14 @@
 const T = (s, h, e) => [s, h, e];
 
 export const SPARKLING_CHAPTERS = [
-  { id: 'sp-terroir', label: T('01 产区风土', '01 產區風土', '01 Terroir') },
-  { id: 'sp-method', label: T('02 传统法七步', '02 傳統法七步', '02 Traditional Method') },
-  { id: 'sp-methods', label: T('03 六大起泡工艺', '03 六大氣泡工藝', '03 Six Methods') },
-  { id: 'sp-grapes', label: T('04 品种与酒型', '04 品種與酒型', '04 Grapes & Styles') },
-  { id: 'sp-codes', label: T('05 酒标与酒农密码', '05 酒標與酒農密碼', '05 Label Codes') },
-  { id: 'sp-world', label: T('06 全球起泡版图', '06 全球氣泡版圖', '06 Global Map') },
-  { id: 'sp-service', label: T('07 侍酒、杯型与搭餐', '07 侍酒、杯型與搭餐', '07 Service & Pairing') },
-  { id: 'sp-cellar', label: T('08 全库起泡酒单', '08 全庫氣泡酒單', '08 Bubbles Cellar') }
+  { id: 'sp-terroir', num: '01', label: T('产区风土', '產區風土', 'Terroir') },
+  { id: 'sp-method', num: '02', label: T('传统法七步', '傳統法七步', 'Traditional Method') },
+  { id: 'sp-methods', num: '03', label: T('六大起泡工艺', '六大氣泡工藝', 'Six Methods') },
+  { id: 'sp-grapes', num: '04', label: T('品种与酒型', '品種與酒型', 'Grapes & Styles') },
+  { id: 'sp-codes', num: '05', label: T('酒标与酒农密码', '酒標與酒農密碼', 'Label Codes') },
+  { id: 'sp-world', num: '06', label: T('全球起泡版图', '全球氣泡版圖', 'Global Map') },
+  { id: 'sp-service', num: '07', label: T('侍酒、杯型与搭餐', '侍酒、杯型與搭餐', 'Service & Pairing') },
+  { id: 'sp-cellar', num: '08', label: T('全库起泡酒单', '全庫氣泡酒單', 'Bubbles Cellar') }
 ];
 
 export const CHAMPAGNE_SUBREGIONS = [

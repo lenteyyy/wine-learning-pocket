@@ -44,10 +44,11 @@
   --color-err: oklch(46% 0.115 22);
   --color-err-bg: oklch(93% 0.028 22);
 
-  /* Editorial Luxury Typography (Cormorant Garamond + Songti SC / Noto Serif SC) */
-  --font-display: "Cormorant Garamond", "Sentient", "Songti SC", "STSong", "Noto Serif SC", "Noto Serif TC", Georgia, serif;
-  --font-italic: "Cormorant Garamond", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  /* Editorial Luxury Typography (Playfair Italic + Cormorant + Noto Serif SC + IBM Plex Mono) */
+  --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", "Noto Serif TC", Georgia, serif;
+  --font-italic: "Playfair Display", "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
   --font-body: "Hanken Grotesk", "PingFang SC", "Noto Sans SC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Type scale */
   --text-display-monument: clamp(2.85rem, 6.2vw, 5.15rem);
@@ -59,8 +60,8 @@
 
   --tracking-display: 0.02em;
   --tracking-serif-ui: 0.055em;
-  --display-weight: 400;
-  --serif-small: 400;
+  --display-weight: 600;
+  --serif-small: 500;
 
   /* Layout & geometry */
   --container-max: 1240px;

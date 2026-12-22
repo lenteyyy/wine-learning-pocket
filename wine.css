@@ -1008,27 +1008,27 @@ button:focus:not(:focus-visible) {
   top: var(--banner-height);
   z-index: var(--z-sticky);
   display: flex;
-  gap: 0.55rem;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.55rem;
+  overflow: visible;
   padding-block: 0.85rem;
   background-color: var(--color-paper);
   border-top: var(--rule-head) solid var(--color-ink);
   border-bottom: var(--rule-hair) solid var(--color-rule);
-  scrollbar-width: none;
-}
-
-.atlas-toc::-webkit-scrollbar {
-  display: none;
 }
 
 .atlas-toc__link {
-  flex-shrink: 0;
-  padding: 0.45rem 0.9rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42rem;
+  padding: 0.44rem 0.88rem;
   border: var(--rule-hair) solid var(--color-rule-strong);
   border-radius: var(--radius-pill);
   background-color: var(--color-card);
   color: var(--color-ink);
+  font-family: var(--font-display);
   font-size: var(--text-meta);
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   transition:
@@ -1036,6 +1036,15 @@ button:focus:not(:focus-visible) {
     color var(--dur-short) var(--ease-out),
     border-color var(--dur-short) var(--ease-out),
     transform var(--dur-micro) var(--ease-spring);
+}
+
+.atlas-toc__num {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--color-accent);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2547,6 +2556,166 @@ button:focus:not(:focus-visible) {
   .triptych-card:nth-child(2),
   .triptych-card:nth-child(3) {
     --base-y: 0px;
+  }
+}
+
+/* Expressive Editorial Typography Hierarchy (Bold Display + Italic Counterpoint + Mono Figures) */
+.section-bar__title {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-weight: 600;
+}
+
+.chap-num {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--color-accent);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.section-bar__count {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.wine-card__name {
+  font-weight: 600;
+}
+
+.wine-card__meta,
+.snap-card__region,
+.class-card__en,
+.metric-row__en,
+.compare-card__sub,
+.grape-row__region,
+.subregion-cell__grape,
+.dosage-row__term,
+.decoder__example {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.wine-card__price,
+.stars__num,
+.wine-card__index,
+.dosage-row__sugar,
+.method-detail__metric,
+.snap-card__appraisal {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.wine-card__index {
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+}
+
+.brand__title,
+.compare-card__head,
+.metric-row__name,
+.class-card__name,
+.grape-row__name,
+.region-cell__name,
+.step-cell__title,
+.pairing-row__food,
+.subregion-cell__name,
+.method-detail__title,
+.decoder__term,
+.triptych-card__name,
+.snap-card__name,
+.quiz-question {
+  font-weight: 600;
+}
+
+.brand__by {
+  font-family: var(--font-italic);
+  font-style: italic;
+}
+
+.step-cell__num,
+.method-step-btn__num {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.hero__ledger-val,
+.bubbles-metric__val,
+.quiz-stat strong,
+.quiz-summary__score {
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Primary / Secondary / Tertiary Aroma Tier Cards (Chapter 02) */
+.aroma-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.aroma-tier-card {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  padding: 1.5rem 1.35rem;
+  border-radius: var(--radius-card);
+  background:
+    var(--fibre) 0 0 / 220px 220px,
+    linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade));
+  box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
+}
+
+.aroma-tier-card::before {
+  content: "";
+  position: absolute;
+  inset: 0.6rem;
+  border: var(--rule-hair) solid var(--color-card-edge);
+  pointer-events: none;
+}
+
+.aroma-tier-card__en {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+}
+
+.aroma-tier-card__name {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.aroma-tier-card__src {
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+}
+
+.aroma-tier-card__ex {
+  padding-top: 0.55rem;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-ink-2);
+  line-height: 1.65;
+}
+
+@media (max-width: 60rem) {
+  .aroma-tiers {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

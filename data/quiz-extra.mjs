@@ -2139,5 +2139,107 @@ export const EXTRA_CORE_QUESTIONS = [
       T('两个产区都禁止种植赤霞珠与西拉', '兩個產區都禁止種植赤霞珠與西拉', 'Both regions legally ban Cabernet Sauvignon and Shiraz')
     ], 0,
     T('西澳玛格丽特河三面环海、气候酷似波尔多，孕育出极其精细的赤霞珠与霞多丽；内陆温暖的巴罗萨谷则拥有全球最珍贵的百年老藤西拉。', '瑪格麗特河三面環海擅長波爾多式赤霞珠，溫暖的巴羅薩谷則以百年老藤西拉稱雄。', 'Maritime Margaret River mirrors Bordeaux for refined Cabernet, while warm Barossa reigns for centenary Shiraz.')
+  ),
+
+  /* ── 扩充：WSET 深度酿造、侍酒缺陷与产区分级 (10 题) ── */
+  Q('wset-mlf-butter', 'basics',
+    T('浓郁型勃艮第默尔索（Meursault）或纳帕谷霞多丽里标志性的柔和黄油、奶油顺滑口感，主要源于哪道酿造工艺？', '濃郁型默爾索或納帕霞多麗裡標誌性的黃油奶油順滑口感，主要源於哪道釀造工藝？', 'The hallmark buttery, creamy smoothness of Meursault or Napa Chardonnay comes primarily from which winemaking step?'),
+    [
+      T('苹果酸乳酸发酵（MLF），将尖锐苹果酸转化为柔和乳酸并释放双乙酰', '蘋果酸乳酸發酵（MLF），將尖銳蘋果酸轉為柔和乳酸並釋放雙乙酰', 'Malolactic conversion (MLF), turning sharp malic acid into soft lactic acid and diacetyl'),
+      T('在发酵结束后往酒里直接加入淡奶油搅拌', '在發酵結束後往酒裡直接加入淡忌廉攪拌', 'Stirring fresh dairy cream directly into the finished wine'),
+      T('零下八度夜间冰冻采收浓缩果糖', '零下八度夜間冰凍採收濃縮果糖', 'Harvesting grapes frozen solid at -8 °C to concentrate sugar'),
+      T('采用二氧化碳密闭罐进行整串胞内发酵', '採用二氧化碳密閉罐進行整串胞內發酵', 'Intracellular fermentation inside sealed CO₂ tanks')
+    ], 0,
+    T('MLF 是由乳酸菌主导的二次转化，能显著柔化尖锐酸度并带来黄油（Diacetyl）气息；而长相思与雷司令则常刻意阻断 MLF 以保留脆爽青柠感。', 'MLF 令尖銳蘋果酸變柔和並帶來奶油感；長相思與雷司令常刻意阻斷以保持脆爽。', 'MLF softens sharp malic acid into lactic creaminess; crisp aromatic whites usually block it.')
+  ),
+  Q('wset-french-vs-american-oak', 'basics',
+    T('对比法国橡木桶（如波尔多 225L 桶）与美国橡木桶在葡萄酒风味贡献上的经典差异是？', '對比法國橡木桶與美國橡木桶在葡萄酒風味貢獻上的經典差異是？', 'What is the classic sensory contrast between French oak and American oak maturation?'),
+    [
+      T('法国桶细腻克制、呈丁香雪松与烤榛子；美国桶内酯更高、呈奔放香草与甜椰子', '法國桶細膩克制、呈丁香雪松與烤榛子；美國桶內酯高、呈奔放香草與甜椰子', 'French oak brings subtle clove, cedar, and hazelnut; American oak brings bold vanilla and sweet coconut'),
+      T('美国桶完全不赋予任何香气，法国桶只带来椰子味', '美國桶完全不賦予香氣，法國桶只帶來椰子味', 'American oak is flavour-neutral while French oak gives pure coconut'),
+      T('法国桶只能用来陈酿白葡萄酒，美国桶只能陈酿起泡酒', '法國桶只能陳釀白酒，美國桶只能陳釀起泡酒', 'French oak is restricted to whites and American oak to sparkling'),
+      T('两者风味完全一致，差异仅在于桶身油漆颜色', '兩者風味完全一致，差異僅在於桶身顏色', 'Both taste identical and differ only in exterior paint')
+    ], 0,
+    T('法国橡木因生长缓慢、纹理致密必须沿纹劈裂，风味优雅精细；美国橡木纹理较宽、内酯丰富，经典里奥哈与澳洲西拉常借其塑造浓郁香草与椰子气息。', '法國桶細膩優雅，美國桶內酯豐富帶來濃郁香草與椰子香。', 'Tight-grained French oak offers subtle spice and cedar; lactone-rich American oak gives sweet vanilla and coconut.')
+  ),
+  Q('wset-tca-fault', 'basics',
+    T('在餐厅试酒时，如果闻到明显湿纸板、发霉地下室或潮湿旧报纸气味，且原本果香彻底钝化干涩，这是哪种经典酒品缺陷？', '在餐廳試酒時若聞到明顯濕紙板、發霉地下室氣味且果香徹底鈍化，這是哪種經典酒品缺陷？', 'When tasting a newly opened bottle that smells of wet cardboard and damp basement with muted fruit, which wine fault is present?'),
+    [
+      T('木塞污染（TCA，三氯苯甲醚化学污染）', '木塞污染（TCA，三氯苯甲醚化學污染）', 'Cork taint caused by TCA (2,4,6-trichloroanisole)'),
+      T('轻微还原硫味（打火石火柴气息）', '輕微還原硫味（打火石氣息）', 'Mild reductive flint / struck-match aroma'),
+      T('三类陈年香气（松露与森林落叶）', '三類陳年香氣（松露與森林落葉）', 'Tertiary ageing notes of truffle and forest floor'),
+      T('天然酒石酸结晶沉淀（葡萄酒钻石）', '天然酒石酸結晶沉澱（葡萄酒鑽石）', 'Harmless tartrate crystal precipitation')
+    ], 0,
+    T('TCA 污染是不可逆缺陷，不会随醒酒消散，在餐厅或贵宾室遇上可直接礼貌请侍酒师品鉴并更换新瓶。', 'TCA 屬不可逆木塞污染，遇上可直接請侍酒師更換新瓶。', 'TCA cork taint is irreversible and warrants politely requesting a fresh bottle.')
+  ),
+  Q('wset-decanting-old-vs-young', 'basics',
+    T('侍酒师面对“3 年年轻波尔多列级庄”与“25 年老年份波尔多一级庄”时，醒酒策略的关键区别是什么？', '面對「3 年年輕波爾多列級莊」與「25 年老年份一級莊」時，醒酒策略的關鍵區別是？', 'How does a sommelier’s decanting approach differ between a 3-year-old Bordeaux and a 25-year-old First Growth?'),
+    [
+      T('年轻酒提前 1–3 小时透气柔化单宁；老酒仅在临饮前轻柔换瓶去沉淀，忌过度氧化', '年輕酒提前 1–3 小時透氣柔化單寧；老酒臨飲前輕柔換瓶去沉澱，忌過度氧化', 'Aerate the young wine 1–3 hours to soften tannins; decant the old wine gently right before service solely to remove sediment'),
+      T('老年份酒必须倒进宽口醒酒器暴晒吹风六小时', '老年份酒必須提前六小時劇烈醒酒', 'Old wines must be aggressively aerated for six hours beforehand'),
+      T('年轻高单宁红酒绝对不能接触任何空气', '年輕高單寧紅酒絕對不能接觸空氣', 'Young tannic reds must never touch air'),
+      T('两者都应该直接放进零下十度冷冻柜急冻', '兩者都應該直接急凍至零下十度', 'Both should be flash-frozen to -10 °C')
+    ], 0,
+    T('老年份名庄的细腻三类香气非常脆弱，过度提前醒酒反而会让巅峰香气在二十分钟内散尽。', '老年份名莊香氣脆弱，臨飲前輕柔換瓶濾去沉澱即可。', 'Mature wines hold fragile tertiary aromatics that can fade quickly if over-aerated.')
+  ),
+  Q('wset-aroma-tiers', 'basics',
+    T('按照 WSET 品鉴体系，成熟名庄酒里迷人的“黑松露、森林落叶、潮湿蘑菇、皮革与蜂蜜杏脯”属于哪一类香气？', '按 WSET 品鑑體系，成熟名莊酒裡的「黑松露、森林落葉、皮革與蜂蜜杏脯」屬於哪一類香氣？', 'Under WSET tasting systematics, truffle, forest floor, leather, and dried apricot belong to which aroma category?'),
+    [
+      T('三类香气（Tertiary Aromas，源自岁月瓶陈与缓慢氧化演化）', '三類香氣（Tertiary Aromas，源於歲月瓶陳與緩慢氧化演化）', 'Tertiary aromas developed through bottle ageing and maturation'),
+      T('一类香气（Primary Aromas，源自新鲜葡萄果皮）', '一類香氣（Primary Aromas，源於新鮮葡萄果皮）', 'Primary aromas derived from fresh grape skins'),
+      T('二类香气（Secondary Aromas，源自发酵与橡木桶）', '二類香氣（Secondary Aromas，源於發酵與橡木桶）', 'Secondary aromas from fermentation and oak'),
+      T('酒品变质污染气味（TCA 与挥发酸缺陷）', '酒品變質污染氣味（TCA 與揮發酸缺陷）', 'Spoilage faults from TCA and volatile acidity')
+    ], 0,
+    T('一类看品种花果，二类看酿造工艺（橡木、MLF、酒泥），三类看时间赋予的瓶陈深度——三类共存正是顶级名庄“复杂度”的来源。', '一類看品種、二類看釀造、三類看歲月演化，三者交織即頂級名莊的複雜度。', 'Primary = grape, Secondary = winemaking, Tertiary = time; harmony across all three defines great complexity.')
+  ),
+  Q('wset-burgundy-grand-cru-share', 'regions',
+    T('勃艮第以精细的风土四级金字塔闻名于世，全产区 33 座特级园（Grand Cru）的年产量大约占整个勃艮第总产量的多少？', '勃艮第全產區 33 座特級園（Grand Cru）的年產量大約佔整個勃艮第總產量的多少？', 'Across all of Burgundy, roughly what percentage of total production comes from its 33 Grand Cru vineyards?'),
+    [
+      T('仅约 1.4%（极度稀缺，酒标直接标注特级园名而无需写村名）', '僅約 1.4%（極度稀缺，酒標直標特級園名而無需寫村名）', 'Roughly 1.4% — ultra-scarce plots labelled by vineyard name alone'),
+      T('约 55%（超过一半勃艮第酒都属于特级园）', '約 55%（超過一半勃艮第酒都屬於特級園）', 'About 55% — more than half of Burgundy is Grand Cru'),
+      T('约 35%（与大区级产量基本持平）', '約 35%（與大區級產量基本持平）', 'About 35% — equal to regional Bourgogne output'),
+      T('约 80%（只要是黑皮诺就自动获评特级园）', '約 80%（只要是黑皮諾就自動獲評特級園）', 'About 80% — all Pinot Noir automatically qualifies')
+    ], 0,
+    T('勃艮第产量主体是大区级（约 52%）与村庄级（约 36%），一级园约占 10%，特级园仅占约 1.4%，这也是罗曼尼·康帝、蒙哈榭一瓶难求的底层原因。', '勃艮第特級園僅佔總產約 1.4%，極致稀缺造就了其殿堂地位。', 'Grand Cru represents barely 1.4% of Burgundy’s output, beneath ~10% Premier Cru and ~88% Village/Regional.')
+  ),
+  Q('wset-german-pradikat', 'labels',
+    T('德国法定优质酒分级（Prädikatswein：Kabinett → Spätlese → Auslese → BA → TBA）最核心的划分依据是什么？', '德國法定優質酒分級（Kabinett 至 TBA）最核心的劃分依據是什麼？', 'Germany’s Prädikatswein hierarchy (Kabinett through TBA) is classified strictly according to what factor?'),
+    [
+      T('采收时葡萄果实的天然含糖成熟度（Oechsle 糖度）', '採收時葡萄果實的天然含糖成熟度（糖度）', 'Natural grape sugar ripeness (must weight) at harvest'),
+      T('橡木桶陈酿年数从一年到十年依次递增', '橡木桶陳釀年數從一年到十年遞增', 'Length of oak barrel ageing from one to ten years'),
+      T('葡萄园距离莱茵河的直线公里数', '葡萄園距離萊茵河的直線公里數', 'Distance in kilometres from the Rhine River'),
+      T('瓶身玻璃厚度与酒精度从 14% 起步', '瓶身玻璃厚度與酒精度由 14% 起步', 'Glass bottle weight and alcohol above 14% ABV')
+    ], 0,
+    T('Prädikatswein 衡量的是采收时的天然糖度（并不必然等于最终成品一定甜，如 Spätlese Trocken 可全发酵成干型），而干型特级园最高荣誉则看 VDP 的 GG（Grosses Gewächs）。', 'Prädikatswein 按採收含糖成熟度分級，頂級乾型特級園則看 VDP GG 標誌。', 'Prädikat measures harvest must weight; top dry single-vineyard icons carry the VDP Grosses Gewächs (GG) seal.')
+  ),
+  Q('wset-rioja-gran-reserva', 'labels',
+    T('在西班牙里奥哈（Rioja）酒单上看到 “Gran Reserva（特级珍藏）” 红葡萄酒时，法定最低陈年总时长要求至少达到多久？', '在西班牙里奧哈酒單上看到「Gran Reserva（特級珍藏）」紅酒時，法定最低陳年總時長至少為多久？', 'For a Rioja red wine labelled “Gran Reserva”, what is the statutory minimum total ageing period before release?'),
+    [
+      T('至少 60 个月（含至少 24 个月橡木桶陈年与 24 个月瓶陈）', '至少 60 個月（含至少 24 個月橡木桶陳年與 24 個月瓶陳）', 'At least 60 months (minimum 24 months in oak plus 24 months in bottle)'),
+      T('只需 6 个月不锈钢罐发酵后即可装瓶上市', '只需 6 個月不鏽鋼罐發酵即可上市', 'Just 6 months in stainless steel before release'),
+      T('至少 12 个月且严禁接触任何橡木桶', '至少 12 個月且嚴禁接觸橡木桶', '12 months with oak strictly prohibited'),
+      T('必须陈年满 30 年才能贴标发售', '必須陳年滿 30 年才能發售', 'Must be aged a full 30 years before release')
+    ], 0,
+    T('西班牙陈年标尺极易记忆：Crianza 24 个月、Reserva 36 个月、Gran Reserva 60 个月，让消费者一眼就能预判酒款的桶陈厚度与三类陈年香气。', 'Crianza 24 個月、Reserva 36 個月、Gran Reserva 60 個月，一目了然。', 'Rioja reds step clearly from Crianza (24m) to Reserva (36m) and Gran Reserva (60m).')
+  ),
+  Q('wset-reduction-vs-tca', 'basics',
+    T('开一瓶年轻顶级勃艮第白葡萄酒时，初闻带有一丝划燃火柴与打火石硫味（轻度还原 Reduction），最专业的处理方式是？', '開一瓶年輕頂級勃艮第白酒時，初聞帶一絲火柴與打火石氣息（輕度還原），最專業的處理方式是？', 'When a young top White Burgundy opens with a faint struck-match reductive note, what is the smartest response?'),
+    [
+      T('轻轻旋杯或短暂醒酒接触氧气，轻度还原常会自然散开并绽放柑橘与榛子香', '輕輕旋杯或短暫醒酒接觸氧氣，輕度還原常會自然散開並綻放果香', 'Swirl or briefly decant to introduce oxygen — mild reduction lifts cleanly to reveal citrus and hazelnut'),
+      T('立刻认定是木塞污染并直接倒掉整瓶酒', '立刻認定是木塞污染並直接倒掉', 'Immediately condemn it as cork taint and discard the bottle'),
+      T('往杯中加入冰块与苏打水冲淡气味', '往杯中加入冰塊與梳打水沖淡', 'Dilute it with ice cubes and soda water'),
+      T('把酒瓶放进微波炉加热三十秒挥发', '把酒瓶加熱三十秒揮發', 'Warm the glass in a microwave for 30 seconds')
+    ], 0,
+    T('许多大师级勃艮第白（如 Coche-Dury、Roulot）都以精致的“打火石火柴头”轻度还原矿感著称，遇空气后层层舒展，与发霉干涩的 TCA 截然不同。', '精緻火石感是頂級勃艮第白常見魅力，旋杯透氣後便會華麗綻放。', 'Subtle struck-match reduction is a prized hallmark of elite White Burgundy and blooms with air.')
+  ),
+  Q('wset-ageing-pillars', 'basics',
+    T('为什么德国摩泽尔甜型雷司令与波尔多苏玳贵腐甜白尽管几乎不含单宁，却能像左岸一级庄红酒一样陈年三五十年？', '為什麼德國甜型雷司令與蘇玳貴腐甜白幾乎不含單寧，卻能像波爾多一級莊一樣陳年數十年？', 'Why can Mosel Riesling and Sauternes age gracefully for 30–50 years despite having virtually zero tannin?'),
+    [
+      T('极高天然酸度与高残糖（以及浓缩风味）共同构成了强大的天然防腐结构', '極高天然酸度與高殘糖（及濃縮風味）共同構成強大的天然防腐結構', 'Electric natural acidity, high residual sugar, and intense fruit concentration act as natural preservatives'),
+      T('因为酿酒师在装瓶前添加了大量工业防腐剂', '因為釀酒師在裝瓶前添加了大量防腐劑', 'Because winemakers add heavy artificial preservatives before bottling'),
+      T('因为白葡萄酒瓶玻璃比红葡萄酒更厚十倍', '因為白酒瓶玻璃比紅酒厚十倍', 'Because white wine bottles are ten times thicker'),
+      T('因为它们完全不含水分且酒精度超过 45%', '因為它們完全不含水分且酒精度超過 45%', 'Because they contain no water and exceed 45% ABV')
+    ], 0,
+    T('决定陈年潜力的五大结构柱是高酸、高单宁、高残糖、高风味浓缩度与高酒精度；红酒常靠单宁 + 酸度，而顶级甜白靠极高酸度 + 高糖 + 浓缩度撑起半个世纪的生命力。', '頂級甜白憑極高酸度、高殘糖與濃縮度，同樣擁有跨越數十年的陳年生命力。', 'High acidity, sugar, and concentration give great Riesling and Sauternes multi-decade longevity without tannin.')
   )
 ];

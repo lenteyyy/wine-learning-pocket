@@ -1,9 +1,10 @@
-import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261222d';
+import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261222e';
 import {
   ATLAS_CHAPTERS,
   WINE_CATEGORIES_OVERVIEW,
   TASTING_METRICS,
   TASTING_STEPS,
+  AROMA_TIERS,
   SPARKLING_STYLES,
   CHAMPAGNE_TYPES,
   CHAMPAGNE_DOSAGE,
@@ -15,8 +16,12 @@ import {
   LABEL_ANATOMY,
   LABEL_TOKENS,
   SWEET_METHODS,
-  PAIRING_MATRIX
-} from './data/atlas.mjs?v=20261222d';
+  PAIRING_MATRIX,
+  VINIFICATION_TECHNIQUES,
+  SERVICE_GUIDE,
+  WINE_FAULTS,
+  CLASSIFICATION_SYSTEMS
+} from './data/atlas.mjs?v=20261222e';
 import {
   SPARKLING_CHAPTERS,
   CHAMPAGNE_SUBREGIONS,
@@ -28,8 +33,8 @@ import {
   GLOBAL_SPARKLING_REGIONS,
   SPARKLING_SERVICE,
   SPARKLING_SUBFILTERS
-} from './data/sparkling.mjs?v=20261222d';
-import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261222d';
+} from './data/sparkling.mjs?v=20261222e';
+import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261222e';
 
 const T = (s, h, e) => [s, h, e];
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,6 +108,9 @@ const UI = {
   atlasLabels: T('07 真酒标逐段解剖与术语拆解', '07 真酒標逐段解剖與術語拆解', '07 Label Anatomy & Key Terms'),
   atlasSweet: T('08 甜酒与加强酒深层工艺', '08 甜酒與加強酒深層工藝', '08 Dessert & Fortified Craft'),
   atlasPairing: T('09 餐酒搭配底层对照', '09 餐酒搭配底層對照', '09 Food & Wine Pairing Matrix'),
+  atlasVinification: T('10 酿造工艺、橡木桶与容器选择', '10 釀造工藝、橡木桶與容器選擇', '10 Vinification, Oak & Vessels'),
+  atlasService: T('11 侍酒温度、醒酒、杯型与五大缺陷', '11 侍酒溫度、醒酒、杯型與五大缺陷', '11 Service, Decanting & Wine Faults'),
+  atlasClassification: T('12 世界顶级产区分级制度与陈年潜力', '12 世界頂級產區分級制度與陳年潛力', '12 Appellation Hierarchies & Ageing'),
   quizTitle: T('随机酒品知识测验', '隨機酒品知識測驗', 'Randomized Sommelier Exam'),
   quizWrongMode: T('错题专练', '錯題專練', 'Missed'),
   quizReshuffle: T('重新洗牌', '重新洗牌', 'Reshuffle'),
@@ -157,6 +165,12 @@ const state = {
 };
 
 const tr = (arr) => arr[state.lang];
+function chapTitle(arr) {
+  const txt = tr(arr);
+  const m = txt.match(/^(\d{2})\s+(.+)$/);
+  if (!m) return esc(txt);
+  return `<span class="chap-num">${m[1]}</span><span>${esc(m[2])}</span>`;
+}
 
 function persist() {
   try {
@@ -508,12 +522,12 @@ function renderSparklingView() {
       </div>
 
       <nav class="atlas-toc" aria-label="Sparkling chapters">
-        ${SPARKLING_CHAPTERS.map((ch) => `<a class="atlas-toc__link" href="#${ch.id}">${tr(ch.label)}</a>`).join('')}
+        ${SPARKLING_CHAPTERS.map((ch) => `<a class="atlas-toc__link" href="#${ch.id}"><span class="atlas-toc__num">${ch.num}</span><span>${tr(ch.label)}</span></a>`).join('')}
       </nav>
 
       <div class="atlas-chapter" id="sp-terroir" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.spTerroir)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.spTerroir)}</h2>
           <span class="section-bar__count">05</span>
         </div>
         <div class="subregion-grid">
@@ -539,7 +553,7 @@ function renderSparklingView() {
 
       <div class="atlas-chapter" id="sp-method" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.spMethod)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.spMethod)}</h2>
           <span class="section-bar__count">07</span>
         </div>
         <div class="method-pipeline">
@@ -563,7 +577,7 @@ function renderSparklingView() {
 
       <div class="atlas-chapter" id="sp-methods" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.spMethods)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.spMethods)}</h2>
           <span class="section-bar__count">06</span>
         </div>
         <div class="metric-table">
@@ -580,7 +594,7 @@ function renderSparklingView() {
 
       <div class="atlas-chapter" id="sp-grapes" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.spGrapes)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.spGrapes)}</h2>
           <span class="section-bar__count">04</span>
         </div>
         <div class="compare-grid">
@@ -596,7 +610,7 @@ function renderSparklingView() {
 
       <div class="atlas-chapter" id="sp-codes" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.spCodes)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.spCodes)}</h2>
           <span class="section-bar__count">${SPARKLING_LABEL_CODES.length}</span>
         </div>
         <div class="dosage-table">
@@ -626,7 +640,7 @@ function renderSparklingView() {
 
       <div class="atlas-chapter" id="sp-world" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.spWorld)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.spWorld)}</h2>
           <span class="section-bar__count">${GLOBAL_SPARKLING_REGIONS.length}</span>
         </div>
         <div class="region-grid">
@@ -642,7 +656,7 @@ function renderSparklingView() {
 
       <div class="atlas-chapter" id="sp-service" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.spService)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.spService)}</h2>
           <span class="section-bar__count">04</span>
         </div>
         <div class="steps-grid">
@@ -658,7 +672,7 @@ function renderSparklingView() {
 
       <div class="atlas-chapter" id="sp-cellar" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.spCellar)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.spCellar)}</h2>
           <span class="section-bar__count" id="sparkling-count">${list.length} / ${allBubbles.length}</span>
         </div>
         <div class="filter-rail__top">
@@ -684,12 +698,12 @@ function renderAtlasView() {
   return `
     <section class="atlas-section container">
       <nav class="atlas-toc" aria-label="Atlas chapters">
-        ${ATLAS_CHAPTERS.map((ch) => `<a class="atlas-toc__link" href="#${ch.id}">${tr(ch.label)}</a>`).join('')}
+        ${ATLAS_CHAPTERS.map((ch) => `<a class="atlas-toc__link" href="#${ch.id}"><span class="atlas-toc__num">${ch.num}</span><span>${tr(ch.label)}</span></a>`).join('')}
       </nav>
 
       <div class="atlas-chapter" id="ch-styles" data-reveal>
         <div class="section-bar">
-          <h1 class="section-bar__title">${tr(UI.atlasStyles)}</h1>
+          <h1 class="section-bar__title">${chapTitle(UI.atlasStyles)}</h1>
           <span class="section-bar__count">05</span>
         </div>
         <div class="class-grid">
@@ -706,8 +720,8 @@ function renderAtlasView() {
 
       <div class="atlas-chapter" id="ch-tasting" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.atlasTasting)}</h2>
-          <span class="section-bar__count">05 + 04</span>
+          <h2 class="section-bar__title">${chapTitle(UI.atlasTasting)}</h2>
+          <span class="section-bar__count">05 + 04 + 03</span>
         </div>
         <div class="metric-table">
           ${TASTING_METRICS.map((m) => `
@@ -728,11 +742,21 @@ function renderAtlasView() {
             </div>
           `).join('')}
         </div>
+        <div class="aroma-tiers">
+          ${AROMA_TIERS.map((a) => `
+            <article class="aroma-tier-card">
+              <span class="aroma-tier-card__en">${a.tier}</span>
+              <h3 class="aroma-tier-card__name">${tr(a.name)}</h3>
+              <p class="aroma-tier-card__src">${tr(a.source)}</p>
+              <p class="aroma-tier-card__ex">${tr(a.examples)}</p>
+            </article>
+          `).join('')}
+        </div>
       </div>
 
       <div class="atlas-chapter" id="ch-sparkling" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.atlasSparkling)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.atlasSparkling)}</h2>
           <span class="section-bar__count">g/L</span>
         </div>
         <div class="compare-grid">
@@ -767,7 +791,7 @@ function renderAtlasView() {
 
       <div class="atlas-chapter" id="ch-whites" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.atlasWhites)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.atlasWhites)}</h2>
           <span class="section-bar__count">${WHITE_GRAPES.length}</span>
         </div>
         <div class="grape-grid">
@@ -799,7 +823,7 @@ function renderAtlasView() {
 
       <div class="atlas-chapter" id="ch-reds" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.atlasReds)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.atlasReds)}</h2>
           <span class="section-bar__count">${RED_GRAPES.length}</span>
         </div>
         <div class="grape-grid">
@@ -822,7 +846,7 @@ function renderAtlasView() {
 
       <div class="atlas-chapter" id="ch-regions" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.atlasRegions)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.atlasRegions)}</h2>
           <span class="section-bar__count">${WORLD_REGIONS.length}</span>
         </div>
         <div class="compare-grid">
@@ -847,7 +871,7 @@ function renderAtlasView() {
 
       <div class="atlas-chapter" id="ch-labels" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.atlasLabels)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.atlasLabels)}</h2>
           <span class="section-bar__count">${LABEL_TOKENS.length}</span>
         </div>
         <div class="label-anatomy">
@@ -878,7 +902,7 @@ function renderAtlasView() {
 
       <div class="atlas-chapter" id="ch-sweet" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.atlasSweet)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.atlasSweet)}</h2>
           <span class="section-bar__count">${SWEET_METHODS.length}</span>
         </div>
         <div class="compare-grid">
@@ -894,7 +918,7 @@ function renderAtlasView() {
 
       <div class="atlas-chapter" id="ch-pairing" data-reveal>
         <div class="section-bar">
-          <h2 class="section-bar__title">${tr(UI.atlasPairing)}</h2>
+          <h2 class="section-bar__title">${chapTitle(UI.atlasPairing)}</h2>
           <span class="section-bar__count">${PAIRING_MATRIX.length}</span>
         </div>
         <div class="pairing-table">
@@ -904,6 +928,64 @@ function renderAtlasView() {
               <span class="pairing-row__wine">${tr(p.wine)}</span>
               <span>${tr(p.logic)}</span>
             </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-vinification" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${chapTitle(UI.atlasVinification)}</h2>
+          <span class="section-bar__count">06</span>
+        </div>
+        <div class="compare-grid">
+          ${VINIFICATION_TECHNIQUES.map((v) => `
+            <article class="compare-card">
+              <h3 class="compare-card__head">${tr(v.head)}</h3>
+              <p class="compare-card__sub">${tr(v.sub)}</p>
+              <p>${tr(v.body)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-service" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${chapTitle(UI.atlasService)}</h2>
+          <span class="section-bar__count">04 + 05</span>
+        </div>
+        <div class="steps-grid">
+          ${SERVICE_GUIDE.map((s) => `
+            <article class="step-cell">
+              <span class="step-cell__num">${s.step}</span>
+              <h3 class="step-cell__title">${tr(s.title)}</h3>
+              <p>${tr(s.body)}</p>
+            </article>
+          `).join('')}
+        </div>
+        <div class="metric-table">
+          ${WINE_FAULTS.map((f) => `
+            <div class="metric-row">
+              <span class="metric-row__name">${tr(f.name)}</span>
+              <span class="metric-row__en">${f.en}</span>
+              <span>${tr(f.sign)}</span>
+              <span>${tr(f.action)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="ch-classification" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${chapTitle(UI.atlasClassification)}</h2>
+          <span class="section-bar__count">06</span>
+        </div>
+        <div class="compare-grid">
+          ${CLASSIFICATION_SYSTEMS.map((cl) => `
+            <article class="compare-card">
+              <h3 class="compare-card__head">${tr(cl.head)}</h3>
+              <p class="compare-card__sub">${tr(cl.sub)}</p>
+              <p>${tr(cl.body)}</p>
+            </article>
           `).join('')}
         </div>
       </div>
@@ -1036,7 +1118,7 @@ function render(forceShell = false) {
       <header class="masthead">
         <div class="container masthead__inner">
           <a href="#top" class="brand" data-view="cellar">
-            <img class="brand__mark" src="./assets/logo.svg?v=20261222d" alt="" width="34" height="34">
+            <img class="brand__mark" src="./assets/logo.svg?v=20261222e" alt="" width="34" height="34">
             <span class="brand__copy">
               <span class="brand__title">${tr(UI.brand)}</span>
               <span class="brand__by">${tr(UI.brandBy)}</span>
