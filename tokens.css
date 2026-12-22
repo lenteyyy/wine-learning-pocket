@@ -17,6 +17,9 @@
   --seal-red: oklch(44% 0.142 22);
   --seal-bg: oklch(96% 0.014 70 / 0.85);
   --plinth-shadow: oklch(22% 0.025 52 / 0.18);
+  --btn-hover-bg: oklch(89.5% 0.014 73);
+  --ripple-ink: oklch(19% 0.024 52 / 0.12);
+  --ripple-light: oklch(98% 0.006 82 / 0.22);
 
   /* Cotton card stock surfaces */
   --color-card: oklch(97.8% 0.006 82);

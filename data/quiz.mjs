@@ -1,4 +1,4 @@
-import { EXTRA_CORE_QUESTIONS } from './quiz-extra.mjs?v=20261222c';
+import { EXTRA_CORE_QUESTIONS } from './quiz-extra.mjs?v=20261222d';
 
 const T = (s, h, e) => [s, h, e];
 const Q = (id, topic, prompt, options, answer, explain) => ({
