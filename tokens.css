@@ -9,27 +9,28 @@
   --color-rule: oklch(81% 0.011 70);
   --color-rule-strong: oklch(68% 0.014 66);
 
-  /* Atelier cool slate signal + subtle wine stains */
-  --color-accent: oklch(41% 0.075 248);
-  --color-accent-ink: oklch(96% 0.008 76);
-  --color-focus: oklch(50% 0.095 248);
+  /* Atelier warm Bordeaux ink accent & refined editorial focus */
+  --color-accent: oklch(38% 0.072 18);
+  --color-accent-ink: oklch(96.5% 0.008 76);
+  --color-focus: oklch(36% 0.055 24);
+  --color-paper-glass: oklch(94.5% 0.010 76 / 0.86);
 
   /* Cotton card stock surfaces */
-  --color-card: oklch(97.6% 0.007 82);
-  --color-card-edge: oklch(86% 0.012 72);
-  --color-pencil: oklch(48% 0.010 62);
-  --card-lit: oklch(98.6% 0.006 84);
-  --card-shade: oklch(95.8% 0.008 78);
-  --lit: oklch(99.6% 0.004 85 / 0.9);
-  --scrim: oklch(19% 0.024 52 / 0.42);
-  --sheen: oklch(99.6% 0.004 85 / 0.55);
+  --color-card: oklch(97.8% 0.006 82);
+  --color-card-edge: oklch(85.5% 0.012 72);
+  --color-pencil: oklch(46% 0.012 60);
+  --card-lit: oklch(98.9% 0.005 84);
+  --card-shade: oklch(95.6% 0.008 78);
+  --lit: oklch(99.6% 0.004 85 / 0.92);
+  --scrim: oklch(18% 0.024 52 / 0.44);
+  --sheen: oklch(99.6% 0.005 85 / 0.65);
 
   /* Wine-style stain tokens (muted pigment, never neon) */
-  --stain-red: oklch(42% 0.095 16);
-  --stain-rose: oklch(68% 0.075 14);
-  --stain-white: oklch(62% 0.055 128);
-  --stain-sparkling: oklch(62% 0.078 72);
-  --stain-sweet: oklch(58% 0.088 58);
+  --stain-red: oklch(40% 0.095 16);
+  --stain-rose: oklch(66% 0.075 14);
+  --stain-white: oklch(60% 0.052 128);
+  --stain-sparkling: oklch(62% 0.082 74);
+  --stain-sweet: oklch(58% 0.090 62);
 
   /* Semantic feedback */
   --color-ok: oklch(44% 0.085 152);
@@ -37,19 +38,20 @@
   --color-err: oklch(46% 0.115 22);
   --color-err-bg: oklch(93% 0.028 22);
 
-  /* Typography */
-  --font-display: "Sentient", "Cormorant Garamond", "Noto Serif SC", "Noto Serif TC", Georgia, serif;
-  --font-body: "Hanken Grotesk", "Noto Sans SC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  /* Editorial Luxury Typography (Cormorant Garamond + Songti SC / Noto Serif SC) */
+  --font-display: "Cormorant Garamond", "Sentient", "Songti SC", "STSong", "Noto Serif SC", "Noto Serif TC", Georgia, serif;
+  --font-body: "Hanken Grotesk", "PingFang SC", "Noto Sans SC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
 
   /* Type scale */
-  --text-display-xl: clamp(2.4rem, 5.2vw, 4.4rem);
-  --text-display-l: clamp(1.75rem, 3.2vw, 2.75rem);
-  --text-display-s: clamp(1.25rem, 1.8vw, 1.6rem);
-  --text-body: 1rem;
-  --text-meta: 0.9375rem;
+  --text-display-xl: clamp(2.55rem, 5.4vw, 4.65rem);
+  --text-display-l: clamp(1.8rem, 3.2vw, 2.85rem);
+  --text-display-s: clamp(1.25rem, 1.8vw, 1.65rem);
+  --text-body: 0.985rem;
+  --text-meta: 0.915rem;
 
-  --tracking-display: -0.02em;
-  --display-weight: 300;
+  --tracking-display: 0.02em;
+  --tracking-serif-ui: 0.055em;
+  --display-weight: 400;
   --serif-small: 400;
 
   /* Layout & geometry */
@@ -74,14 +76,15 @@
     16px 36px 56px -24px oklch(30% 0.03 55 / 0.28);
   --shadow-thumb: 0 1px 3px oklch(30% 0.03 55 / 0.12);
 
-  /* Motion timings & springs */
-  --dur-micro: 120ms;
-  --dur-short: 240ms;
-  --dur-long: 460ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion timings & luxury expo/spring curves */
+  --dur-micro: 130ms;
+  --dur-short: 280ms;
+  --dur-long: 620ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.55, 0.06, 0.68, 0.19);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-pill: cubic-bezier(0.28, 1.28, 0.42, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-pill: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --shadow-masthead: 0 8px 28px -14px oklch(24% 0.025 52 / 0.14);
 
   /* Generated cotton fibre & paper grain textures (Atelier material) */
   --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.055'/%3E%3C/svg%3E");

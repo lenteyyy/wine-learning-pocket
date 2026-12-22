@@ -569,8 +569,8 @@ function renderSparklingView() {
             <div class="dosage-row">
               <span class="dosage-row__term">${d.term}</span>
               <span class="dosage-row__sugar">${d.sugar}</span>
-              <div class="dosage-row__bar"><div class="dosage-row__fill" style="transform:scaleX(${d.fill})"></div></div>
-              <span>${tr(d.cn)} · ${tr(d.note)}</span>
+              <div class="dosage-row__bar"><div class="dosage-row__fill" style="transform:scaleX(${d.fill / 100})"></div></div>
+              <span>${tr(d.note)}</span>
             </div>
           `).join('')}
         </div>
@@ -1047,7 +1047,9 @@ function setupHeroTilt() {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) translateY(-4px)`;
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      card.style.transform = `translate3d(${(px * 4).toFixed(1)}px, ${(py * 4 - 5).toFixed(1)}px, 0)`;
     });
     card.addEventListener('pointerleave', () => {
       card.style.transform = '';
@@ -1338,13 +1340,15 @@ document.addEventListener('pointermove', (e) => {
   card.style.setProperty('--my', `${e.clientY - r.top}px`);
 });
 
-/* Scroll-linked parallax & spine fallback */
+/* Scroll-linked masthead glass, parallax & spine fallback */
 window.addEventListener('scroll', () => {
-  if (REDUCED()) return;
   const y = window.scrollY;
+  const masthead = document.querySelector('.masthead');
+  if (masthead) masthead.classList.toggle('is-scrolled', y > 20);
+  if (REDUCED()) return;
   const stage = document.getElementById('hero-parallax');
-  if (stage && y < 700) {
-    stage.style.transform = `translate3d(0, ${(y * 0.06).toFixed(1)}px, 0)`;
+  if (stage && y < 760) {
+    stage.style.transform = `translate3d(0, ${(y * 0.055).toFixed(1)}px, 0)`;
   }
   if (!CSS.supports('animation-timeline: scroll()')) {
     const bar = document.getElementById('spine-bar');

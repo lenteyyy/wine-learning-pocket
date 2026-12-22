@@ -75,8 +75,12 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 1.5px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* Scroll-linked hairline progress spine */
@@ -124,13 +128,25 @@ a:hover {
   padding-inline: var(--gutter);
 }
 
-/* Sticky masthead navigation */
+/* Sticky masthead navigation with scroll-reactive warm linen frost */
 .masthead {
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
   background-color: var(--color-paper);
   border-bottom: var(--rule-hair) solid var(--color-rule);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
+}
+
+.masthead.is-scrolled {
+  background-color: var(--color-paper-glass);
+  backdrop-filter: blur(14px) saturate(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+  box-shadow: var(--shadow-masthead);
+  border-bottom-color: var(--color-card-edge);
 }
 
 .masthead__inner {
@@ -214,9 +230,10 @@ a:hover {
   border: 0;
   padding: 0;
   background-color: var(--color-card);
+  box-shadow: var(--shadow-thumb);
   border-radius: var(--radius-card);
   transform-origin: left center;
-  transition: transform var(--dur-short) var(--ease-pill);
+  transition: transform 340ms var(--ease-pill);
   z-index: 0;
   pointer-events: none;
 }
@@ -224,8 +241,10 @@ a:hover {
 .seg-btn {
   position: relative;
   z-index: 1;
-  padding: 0.5rem 0.95rem;
-  font-size: var(--text-meta);
+  padding: clamp(0.42rem, 1vw, 0.52rem) clamp(0.68rem, 1.5vw, 1.02rem);
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.35vw, 1rem);
+  letter-spacing: var(--tracking-serif-ui);
   color: var(--color-ink-2);
   white-space: nowrap;
   border-radius: var(--radius-card);
@@ -239,7 +258,7 @@ a:hover {
 }
 
 .seg-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .seg-btn[aria-pressed="true"],
@@ -248,19 +267,21 @@ a:hover {
   font-weight: 500;
 }
 
-/* Primary & secondary tactile Atelier controls */
+/* Primary & secondary tactile Atelier controls with silk sheen sweep */
 .btn {
   position: relative;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   min-height: 50px;
-  padding: 0 1.5rem;
+  padding: 0 1.65rem;
   border: var(--rule-hair) solid var(--color-ink);
   border-radius: var(--radius-pill);
-  font-size: var(--text-body);
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  letter-spacing: var(--tracking-serif-ui);
   font-weight: 500;
   color: var(--color-ink);
   background-color: transparent;
@@ -268,7 +289,22 @@ a:hover {
     background-color var(--dur-short) var(--ease-out),
     color var(--dur-short) var(--ease-out),
     border-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out),
     transform var(--dur-micro) var(--ease-spring);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, var(--sheen) 50%, transparent 80%);
+  transform: translateX(-125%);
+  transition: transform 680ms var(--ease-out);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(125%);
 }
 
 .btn:hover {
@@ -377,13 +413,14 @@ a:hover {
   padding: 1.25rem 0.9rem 1rem;
   border-radius: var(--radius-card);
   background:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 20%), var(--sheen), transparent 65%),
     var(--fibre) 0 0 / 220px 220px,
     linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade));
   box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
   text-align: left;
   transition:
-    transform var(--dur-short) var(--ease-out),
-    box-shadow var(--dur-short) var(--ease-out);
+    transform 480ms var(--ease-out),
+    box-shadow 480ms var(--ease-out);
 }
 
 .triptych-card::before {
@@ -420,11 +457,12 @@ a:hover {
   max-height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+  filter: contrast(1.03) brightness(1.02);
   transition: transform var(--dur-long) var(--ease-out);
 }
 
 .triptych-card:hover .triptych-card__frame img {
-  transform: scale(1.04);
+  transform: translateY(-6px) scale(1.055);
 }
 
 .triptych-card__name {
@@ -707,11 +745,12 @@ a:hover {
   max-width: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+  filter: contrast(1.03) brightness(1.02);
   transition: transform var(--dur-long) var(--ease-out);
 }
 
 .wine-card:hover .wine-card__plate img {
-  transform: scale(1.045);
+  transform: translateY(-7px) scale(1.055);
 }
 
 .wine-card__fallback {
@@ -2124,10 +2163,56 @@ a:hover {
   animation: backdrop-fade 280ms var(--ease-out) both;
 }
 
-/* Subtle 3D gallery tilt on hero triptych bottles */
-.triptych-card {
-  will-change: transform;
-  transform-style: preserve-3d;
+/* Choreographed Hero editorial curtain arrival */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero__title {
+  animation: hero-rise 820ms var(--ease-out) 0ms both;
+}
+
+.hero__lead {
+  animation: hero-rise 820ms var(--ease-out) 95ms both;
+}
+
+.hero__actions {
+  animation: hero-rise 820ms var(--ease-out) 180ms both;
+}
+
+.hero__stage .triptych-card:nth-child(1) {
+  animation: hero-rise 860ms var(--ease-out) 160ms both;
+}
+
+.hero__stage .triptych-card:nth-child(2) {
+  animation: hero-rise 860ms var(--ease-out) 250ms both;
+}
+
+.hero__stage .triptych-card:nth-child(3) {
+  animation: hero-rise 860ms var(--ease-out) 340ms both;
+}
+
+/* Refine chapter TOC & method step serif typography */
+.atlas-toc__link,
+.method-step-btn {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-serif-ui);
+}
+
+.snap-card__media img {
+  filter: contrast(1.03) brightness(1.02);
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.snap-card:hover .snap-card__media img {
+  transform: translateY(-5px) scale(1.05);
 }
 
 /* Whisper-subtle rising champagne perlage inside Bubbles Hero */
@@ -2181,7 +2266,11 @@ a:hover {
   .is-swapping,
   .wine-dialog[open],
   .wine-dialog[open]::backdrop,
-  .perlage__dot {
+  .perlage__dot,
+  .hero__title,
+  .hero__lead,
+  .hero__actions,
+  .hero__stage .triptych-card {
     animation: none;
   }
   .perlage {
