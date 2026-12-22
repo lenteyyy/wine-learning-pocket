@@ -1,4 +1,4 @@
-import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261207';
+import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261222';
 import {
   ATLAS_CHAPTERS,
   WINE_CATEGORIES_OVERVIEW,
@@ -16,8 +16,20 @@ import {
   LABEL_TOKENS,
   SWEET_METHODS,
   PAIRING_MATRIX
-} from './data/atlas.mjs?v=20261207';
-import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261207';
+} from './data/atlas.mjs?v=20261222';
+import {
+  SPARKLING_CHAPTERS,
+  CHAMPAGNE_SUBREGIONS,
+  CHAMPAGNE_TIERS,
+  TRADITIONAL_METHOD_STEPS,
+  GLOBAL_SPARKLING_METHODS,
+  CHAMPAGNE_GRAPE_CARDS,
+  SPARKLING_LABEL_CODES,
+  GLOBAL_SPARKLING_REGIONS,
+  SPARKLING_SERVICE,
+  SPARKLING_SUBFILTERS
+} from './data/sparkling.mjs?v=20261222';
+import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261222';
 
 const T = (s, h, e) => [s, h, e];
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,6 +49,7 @@ const UI = {
   brandBy: T('冷踢踢 · Lenteyyy 制作', '冷踢踢 · Lenteyyy 製作', 'by Lenteyyy'),
   footerCredit: T('酒窖图谱 · 由 冷踢踢 / Lenteyyy 策展制作', '酒窖圖譜 · 由 冷踢踢 / Lenteyyy 策展製作', 'Cellar Atlas · Curated & Built by Lenteyyy'),
   navCellar: T('全球酒单', '全球酒單', 'Cellar'),
+  navSparkling: T('香槟起泡', '香檳氣泡', 'Bubbles'),
   navAtlas: T('风味辞典', '風味辭典', 'Atlas'),
   navQuiz: T('随机测验', '隨機測驗', 'Quiz'),
   heroTitle: T('全球奢华酒单与品鉴图谱', '全球奢華酒單與品鑑圖譜', 'Global Luxury Wine Lists & Tasting Atlas'),
@@ -59,6 +72,23 @@ const UI = {
   aromaLabel: T('风味特征', '風味特徵', 'Tasting notes'),
   pairingLabel: T('餐酒搭配', '餐酒搭配', 'Pairing'),
   tempLabel: T('适饮温度', '適飲溫度', 'Serving temperature'),
+  priceLabel: T('参考价格', '參考價格', 'Reference price'),
+  ratingLabel: T('综合评级', '綜合評級', 'Rating'),
+  sortDefault: T('默认排序', '預設排序', 'Default order'),
+  sortRating: T('评分由高到低', '評分由高到低', 'Highest rated'),
+  sortPriceAsc: T('价格由低到高', '價格由低到高', 'Price: Low to High'),
+  sortPriceDesc: T('价格由高到低', '價格由高到低', 'Price: High to Low'),
+  bubblesTitle: T('香槟与全球起泡酒专题', '香檳與全球氣泡酒專題', 'Champagne & Global Sparkling Atelier'),
+  bubblesLead: T('从北纬 49° 白垩地窖与传统法七步工艺，到独立酒农 RM 解码、全球九大起泡产区及 125 款精选酒单。', '從北緯 49° 白堊地窖與傳統法七步工藝，到獨立酒農 RM 解碼、全球九大氣泡產區及 125 款精選酒單。', 'From 49th-parallel chalk cellars and the seven-stage traditional method to Grower RM decoding, global regions, and 125 curated bottles.'),
+  bubblesQuizCta: T('开启香槟起泡随机测验', '開啟香檳氣泡隨機測驗', 'Start Bubbles Quiz'),
+  spTerroir: T('01 香槟产区风土、五大子产区与特级村', '01 香檳產區風土、五大子產區與特級村', '01 Champagne Terroir, Sub-Regions & Village Tiers'),
+  spMethod: T('02 香槟传统法七步工坊全解', '02 香檳傳統法七步工坊全解', '02 Seven Stages of the Traditional Method'),
+  spMethods: T('03 全球六大起泡酒酿造工艺对比', '03 全球六大氣泡酒釀造工藝對比', '03 Six Global Sparkling Methods Compared'),
+  spGrapes: T('04 葡萄品种、遗产古品种与桃红双工艺', '04 葡萄品種、遺產古品種與桃紅雙工藝', '04 Grapes, Heritage Quartet & Rosé Craft'),
+  spCodes: T('05 残糖补液全标尺与香槟酒标密码', '05 殘糖補液全標尺與香檳酒標密碼', '05 Dosage Scale & Champagne Label Codes'),
+  spWorld: T('06 全球九大顶级起泡酒产区版图', '06 全球九大頂級氣泡酒產區版圖', '06 Nine Global Sparkling Appellations'),
+  spService: T('07 侍酒温度、郁金香杯型、开瓶与搭餐实战', '07 侍酒溫度、鬱金香杯型、開瓶與搭餐實戰', '07 Temperature, Glassware, Opening & Pairing'),
+  spCellar: T('08 香槟与全球起泡酒精选酒单', '08 香檳與全球氣泡酒精選酒單', '08 Curated Champagne & Sparkling Cellar'),
   atlasStyles: T('01 葡萄酒的五大基本分类', '01 葡萄酒的五大基本分類', '01 Five Fundamental Styles'),
   atlasTasting: T('02 五维品鉴指标与四步法', '02 五維品鑑指標與四步法', '02 Five Dimensions & Four-Step Tasting'),
   atlasSparkling: T('03 香槟与全球起泡酒体系', '03 香檳與全球氣泡酒體系', '03 Champagne & Sparkling Systems'),
@@ -98,9 +128,14 @@ const state = {
   venueCat: 'all',
   style: 'all',
   country: 'all',
+  sortBy: 'default',
   search: '',
   savedOnly: false,
   visibleLimit: 48,
+  sparkFilter: 'all',
+  sparkLimit: 48,
+  activeMethod: TRADITIONAL_METHOD_STEPS[0].key,
+  activeSparkCode: SPARKLING_LABEL_CODES[0].key,
   savedIds: Array.isArray(readJSON('cellar-saved', [])) ? readJSON('cellar-saved', []) : [],
   activeAnatomy: LABEL_ANATOMY[0].key,
   activeToken: LABEL_TOKENS[0].key,
@@ -153,9 +188,28 @@ if (!state.quizSession.length) {
   startQuizSession(state.quizTopic, state.quizCount);
 }
 
+function parsePriceLow(priceStr) {
+  if (!priceStr) return 0;
+  const m = String(priceStr).replace(/,/g, '').match(/\d+/);
+  return m ? Number(m[0]) : 0;
+}
+
+function sortWines(list) {
+  if (state.sortBy === 'rating') {
+    return [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0) || parsePriceLow(b.price) - parsePriceLow(a.price));
+  }
+  if (state.sortBy === 'price-asc') {
+    return [...list].sort((a, b) => parsePriceLow(a.price) - parsePriceLow(b.price));
+  }
+  if (state.sortBy === 'price-desc') {
+    return [...list].sort((a, b) => parsePriceLow(b.price) - parsePriceLow(a.price));
+  }
+  return list;
+}
+
 function filteredWines() {
   const q = state.search.trim().toLowerCase();
-  return WINES.filter((w) => {
+  const base = WINES.filter((w) => {
     if (state.savedOnly && !state.savedIds.includes(w.id)) return false;
     if (state.venueCat !== 'all' && w.venueCategory !== state.venueCat) return false;
     if (state.style !== 'all' && w.style !== state.style) return false;
@@ -172,6 +226,43 @@ function filteredWines() {
     ].join(' ').toLowerCase();
     return hay.includes(q);
   });
+  return sortWines(base);
+}
+
+function filteredSparklingWines() {
+  const all = WINES.filter((w) => w.style === 'sparkling');
+  if (state.sparkFilter === 'all') return all;
+  return all.filter((w) => {
+    const txt = [w.name, ...w.classification, ...w.region, ...w.grape].join(' ').toLowerCase();
+    if (state.sparkFilter === 'prestige') {
+      return /(vintage|年份|prestige|特酿|特釀|p2|r\.d\.|clos|cristal|krug|salon|dom pérignon|grande dame|belle époque|comtes|grand siècle|churchill|rare|npu|celebris|hemera|1086|giulio|annamaria|moretti|turó|batlle)/.test(txt);
+    }
+    if (state.sparkFilter === 'grower') {
+      return /\(rm\)|酒农|酒農|selosse|egly|ulysse|prévost|bérêche|agrapart|péters|larmandier|bouchard|chartogne|savart|laherte|vilmart|laval/.test(txt);
+    }
+    if (state.sparkFilter === 'bdb') {
+      return /blanc de blancs|白中白|satèn/.test(txt);
+    }
+    if (state.sparkFilter === 'rose') {
+      return /rosé|rose|桃红|桃紅/.test(txt);
+    }
+    if (state.sparkFilter === 'global') {
+      return w.country !== 'france' || /crémant|pétillant/.test(txt);
+    }
+    return true;
+  });
+}
+
+function renderStars(rating) {
+  const r = Math.max(0, Math.min(5, Number(rating) || 4.5));
+  const full = Math.round(r);
+  const starPath = 'M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z';
+  let svgs = '';
+  for (let i = 1; i <= 5; i++) {
+    const cls = i <= full ? 'stars__svg' : 'stars__svg stars__svg--empty';
+    svgs += `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${starPath}"/></svg>`;
+  }
+  return `<span class="stars" aria-label="${r.toFixed(1)} / 5">${svgs}<span class="stars__num">${r.toFixed(1)}</span></span>`;
 }
 
 function heartSvg(filled) {
@@ -180,7 +271,7 @@ function heartSvg(filled) {
 
 function renderGauge(label, value) {
   const ratio = Math.max(0, Math.min(1, value / 5));
-  return `<div class="gauge"><span class="gauge__label">${label}</span><div class="gauge__track"><div class="gauge__fill" style="transform:scaleX(${ratio})"></div></div></div>`;
+  return `<div class="gauge"><span class="gauge__label">${label}</span><div class="gauge__track"><div class="gauge__fill" style="--ratio:${ratio};transform:scaleX(${ratio})"></div></div></div>`;
 }
 
 function renderWineCard(w) {
@@ -195,8 +286,12 @@ function renderWineCard(w) {
       </div>
       <div class="wine-card__body">
         <span class="wine-card__venue">${esc(tr(w.venue))}</span>
-        <h3 class="wine-card__name" data-open="${w.id}">${esc(w.name)}</h3>
+        <h3 class="wine-card__name" data-open="${esc(w.id)}">${esc(w.name)}</h3>
         <p class="wine-card__meta">${esc(tr(w.region))} / ${esc(tr(w.grape))}</p>
+        <div class="wine-card__appraisal">
+          ${renderStars(w.rating)}
+          <span class="wine-card__price">${esc(w.price || '')}</span>
+        </div>
         <p class="wine-card__aromas">${esc(tr(w.aromas))}</p>
         <div class="gauges">
           ${renderGauge(tr(UI.acidity), w.profile.acidity)}
@@ -271,6 +366,10 @@ function renderCellarView() {
                 <span class="snap-card__venue">${esc(tr(w.venue))}</span>
                 <span class="snap-card__name">${esc(w.name)}</span>
                 <span class="snap-card__region">${esc(tr(w.region))}</span>
+                <span class="snap-card__appraisal">
+                  <span>★ ${(Number(w.rating) || 4.5).toFixed(1)}</span>
+                  <span>${esc(w.price || '')}</span>
+                </span>
               </span>
             </button>
           `).join('')}
@@ -303,6 +402,12 @@ function renderCellarView() {
             <select id="country-select" class="field-select" aria-label="${tr(UI.regionLabel)}">
               ${COUNTRIES.map((c) => `<option value="${c.id}" ${state.country === c.id ? 'selected' : ''}>${tr(c.label)}</option>`).join('')}
             </select>
+            <select id="sort-select" class="field-select" aria-label="${tr(UI.sortDefault)}">
+              <option value="default" ${state.sortBy === 'default' ? 'selected' : ''}>${tr(UI.sortDefault)}</option>
+              <option value="rating" ${state.sortBy === 'rating' ? 'selected' : ''}>${tr(UI.sortRating)}</option>
+              <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>${tr(UI.sortPriceAsc)}</option>
+              <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>${tr(UI.sortPriceDesc)}</option>
+            </select>
             <button type="button" class="fav-filter-btn" id="saved-filter" aria-pressed="${state.savedOnly}">
               ${heartSvg(state.savedOnly)}
               <span>${tr(UI.savedOnly)} (${state.savedIds.length})</span>
@@ -314,6 +419,225 @@ function renderCellarView() {
           ${visible.length ? visible.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`}
         </div>
         <div id="cellar-more-slot">${renderCellarMore(list.length)}</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderSparklingMore(totalCount) {
+  const remaining = totalCount - state.sparkLimit;
+  if (remaining <= 0) return '';
+  return `
+    <div class="cellar-more" id="sparkling-more">
+      <button type="button" class="btn btn--primary" id="load-more-sparkling" data-magnetic data-ripple>${tr(UI.loadMore)} (+${Math.min(48, remaining)})</button>
+      <button type="button" class="btn" id="show-all-sparkling" data-magnetic data-ripple>${tr(UI.showAll)} (${totalCount})</button>
+    </div>
+  `;
+}
+
+function renderSparklingView() {
+  const activeStep = TRADITIONAL_METHOD_STEPS.find((s) => s.key === state.activeMethod) || TRADITIONAL_METHOD_STEPS[0];
+  const activeCode = SPARKLING_LABEL_CODES.find((c) => c.key === state.activeSparkCode) || SPARKLING_LABEL_CODES[0];
+  const allBubbles = WINES.filter((w) => w.style === 'sparkling');
+  const list = filteredSparklingWines();
+  const visible = list.slice(0, state.sparkLimit);
+  const sparkQuizCount = POOL.filter((q) => q.topic === 'sparkling').length;
+  const perlageDots = [
+    { x: '12%', sz: '3px', dur: '7.5s', delay: '0s', drift: '6px' },
+    { x: '26%', sz: '4px', dur: '9.2s', delay: '1.8s', drift: '-5px' },
+    { x: '44%', sz: '3px', dur: '8.1s', delay: '3.2s', drift: '8px' },
+    { x: '62%', sz: '5px', dur: '10.4s', delay: '0.9s', drift: '-7px' },
+    { x: '76%', sz: '3px', dur: '7.8s', delay: '2.5s', drift: '5px' },
+    { x: '88%', sz: '4px', dur: '8.8s', delay: '4.1s', drift: '-6px' }
+  ];
+
+  return `
+    <section class="atlas-section container">
+      <div class="bubbles-hero">
+        <div class="perlage" aria-hidden="true">
+          ${perlageDots.map((d) => `<span class="perlage__dot" style="--x:${d.x};--sz:${d.sz};--dur:${d.dur};--delay:${d.delay};--drift:${d.drift}"></span>`).join('')}
+        </div>
+        <div class="bubbles-hero__top">
+          <div>
+            <h1 class="bubbles-hero__title">${tr(UI.bubblesTitle)}</h1>
+            <p class="bubbles-hero__lead">${tr(UI.bubblesLead)}</p>
+          </div>
+          <button type="button" class="btn btn--primary" id="start-sparkling-quiz" data-magnetic data-ripple>${tr(UI.bubblesQuizCta)} (${sparkQuizCount})</button>
+        </div>
+        <div class="bubbles-metrics">
+          <div class="bubbles-metric"><span class="bubbles-metric__val">${allBubbles.length}</span><span class="bubbles-metric__lbl">${tr(T('香槟与全球起泡藏酒', '香檳與全球氣泡藏酒', 'Curated Sparkling Bottles'))}</span></div>
+          <div class="bubbles-metric"><span class="bubbles-metric__val">17 / 42</span><span class="bubbles-metric__lbl">${tr(T('香槟特级村 / 一级村', '香檳特級村 / 一級村', 'Grand Cru / Premier Cru'))}</span></div>
+          <div class="bubbles-metric"><span class="bubbles-metric__val">5–6 bar</span><span class="bubbles-metric__lbl">${tr(T('香槟标准瓶内气压', '香檳標準瓶內氣壓', 'Standard Bottle Pressure'))}</span></div>
+          <div class="bubbles-metric"><span class="bubbles-metric__val">${sparkQuizCount}</span><span class="bubbles-metric__lbl">${tr(T('香槟起泡专题测验题', '香檳氣泡專題測驗題', 'Bubbles Exam Questions'))}</span></div>
+        </div>
+      </div>
+
+      <nav class="atlas-toc" aria-label="Sparkling chapters">
+        ${SPARKLING_CHAPTERS.map((ch) => `<a class="atlas-toc__link" href="#${ch.id}">${tr(ch.label)}</a>`).join('')}
+      </nav>
+
+      <div class="atlas-chapter" id="sp-terroir" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.spTerroir)}</h2>
+          <span class="section-bar__count">05</span>
+        </div>
+        <div class="subregion-grid">
+          ${CHAMPAGNE_SUBREGIONS.map((sr) => `
+            <article class="subregion-cell">
+              <h3 class="subregion-cell__name">${tr(sr.name)}</h3>
+              <span class="subregion-cell__grape">${tr(sr.grape)}</span>
+              <span class="subregion-cell__meta">${tr(sr.soil)} · ${tr(sr.villages)}</span>
+              <p>${tr(sr.style)}</p>
+            </article>
+          `).join('')}
+        </div>
+        <div class="compare-grid">
+          ${CHAMPAGNE_TIERS.map((tier) => `
+            <article class="compare-card">
+              <h3 class="compare-card__head">${tr(tier.head)}</h3>
+              <p class="compare-card__sub">${tr(tier.sub)}</p>
+              <p>${tr(tier.body)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="sp-method" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.spMethod)}</h2>
+          <span class="section-bar__count">07</span>
+        </div>
+        <div class="method-pipeline">
+          <div class="method-steps">
+            ${TRADITIONAL_METHOD_STEPS.map((st) => `
+              <button type="button" class="method-step-btn" data-method="${st.key}" aria-pressed="${st.key === activeStep.key}">
+                <span class="method-step-btn__num">${st.num}</span>
+                <span>${tr(st.title)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <article class="method-detail" id="method-detail">
+            <div class="method-detail__head">
+              <h3 class="method-detail__title">${activeStep.num} · ${esc(tr(activeStep.title))}</h3>
+              <span class="method-detail__metric">${esc(tr(activeStep.metric))}</span>
+            </div>
+            <p class="method-detail__body">${esc(tr(activeStep.detail))}</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="sp-methods" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.spMethods)}</h2>
+          <span class="section-bar__count">06</span>
+        </div>
+        <div class="metric-table">
+          ${GLOBAL_SPARKLING_METHODS.map((m) => `
+            <div class="metric-row">
+              <span class="metric-row__name">${tr(m.name)}</span>
+              <span class="metric-row__en">${tr(m.regions)}</span>
+              <span>${tr(m.process)}</span>
+              <span>${tr(m.style)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="sp-grapes" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.spGrapes)}</h2>
+          <span class="section-bar__count">04</span>
+        </div>
+        <div class="compare-grid">
+          ${CHAMPAGNE_GRAPE_CARDS.map((g) => `
+            <article class="compare-card">
+              <h3 class="compare-card__head">${tr(g.name)}</h3>
+              <p class="compare-card__sub">${tr(g.share)}</p>
+              <p>${tr(g.role)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="sp-codes" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.spCodes)}</h2>
+          <span class="section-bar__count">${SPARKLING_LABEL_CODES.length}</span>
+        </div>
+        <div class="dosage-table">
+          ${CHAMPAGNE_DOSAGE.map((d) => `
+            <div class="dosage-row">
+              <span class="dosage-row__term">${d.term}</span>
+              <span class="dosage-row__sugar">${d.sugar}</span>
+              <div class="dosage-row__bar"><div class="dosage-row__fill" style="transform:scaleX(${d.fill})"></div></div>
+              <span>${tr(d.cn)} · ${tr(d.note)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="decoder">
+          <div class="decoder__tokens">
+            ${SPARKLING_LABEL_CODES.map((c) => `
+              <button type="button" class="decoder-chip" data-spark-code="${esc(c.key)}" aria-pressed="${c.key === activeCode.key}">${esc(c.term)}</button>
+            `).join('')}
+          </div>
+          <article class="decoder__panel" id="spark-code-panel">
+            <span class="decoder__cat">${esc(tr(activeCode.category))}</span>
+            <h3 class="decoder__term">${esc(activeCode.term)}</h3>
+            <p class="decoder__meaning">${esc(tr(activeCode.meaning))}</p>
+            <p class="decoder__example">${esc(activeCode.example)}</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="sp-world" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.spWorld)}</h2>
+          <span class="section-bar__count">${GLOBAL_SPARKLING_REGIONS.length}</span>
+        </div>
+        <div class="region-grid">
+          ${GLOBAL_SPARKLING_REGIONS.map((r) => `
+            <button type="button" class="region-cell" data-grape-jump="${esc(r.query)}">
+              <span class="region-cell__country">${tr(r.country)}</span>
+              <span class="region-cell__name">${tr(r.name)}</span>
+              <span>${tr(r.style)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="sp-service" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.spService)}</h2>
+          <span class="section-bar__count">04</span>
+        </div>
+        <div class="steps-grid">
+          ${SPARKLING_SERVICE.map((s) => `
+            <article class="step-cell">
+              <span class="step-cell__num">${s.step}</span>
+              <h3 class="step-cell__title">${tr(s.title)}</h3>
+              <p>${tr(s.body)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="atlas-chapter" id="sp-cellar" data-reveal>
+        <div class="section-bar">
+          <h2 class="section-bar__title">${tr(UI.spCellar)}</h2>
+          <span class="section-bar__count" id="sparkling-count">${list.length} / ${allBubbles.length}</span>
+        </div>
+        <div class="filter-rail__top">
+          <div class="seg-group" data-seg="spark-filter" role="group">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            ${SPARKLING_SUBFILTERS.map((f) => `
+              <button type="button" class="seg-btn" data-spark-filter="${f.id}" aria-pressed="${state.sparkFilter === f.id}">${tr(f.label)}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="wine-grid" id="sparkling-grid">
+          ${visible.length ? visible.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`}
+        </div>
+        <div id="sparkling-more-slot">${renderSparklingMore(list.length)}</div>
       </div>
     </section>
   `;
@@ -663,6 +987,7 @@ function render() {
 
   const mainContent =
     state.view === 'cellar' ? renderCellarView()
+    : state.view === 'sparkling' ? renderSparklingView()
     : state.view === 'atlas' ? renderAtlasView()
     : renderQuizView();
 
@@ -670,7 +995,7 @@ function render() {
     <header class="masthead">
       <div class="container masthead__inner">
         <a href="#top" class="brand" data-view="cellar">
-          <img class="brand__mark" src="./assets/logo.svg?v=20261207" alt="" width="34" height="34">
+          <img class="brand__mark" src="./assets/logo.svg?v=20261222" alt="" width="34" height="34">
           <span class="brand__copy">
             <span class="brand__title">${tr(UI.brand)}</span>
             <span class="brand__by">${tr(UI.brandBy)}</span>
@@ -680,6 +1005,7 @@ function render() {
           <nav class="seg-group" data-seg="view" aria-label="Main navigation">
             <span class="seg-thumb" aria-hidden="true"></span>
             <button type="button" class="seg-btn" data-view="cellar" aria-selected="${state.view === 'cellar'}">${tr(UI.navCellar)}</button>
+            <button type="button" class="seg-btn" data-view="sparkling" aria-selected="${state.view === 'sparkling'}">${tr(UI.navSparkling)}</button>
             <button type="button" class="seg-btn" data-view="atlas" aria-selected="${state.view === 'atlas'}">${tr(UI.navAtlas)}</button>
             <button type="button" class="seg-btn" data-view="quiz" aria-selected="${state.view === 'quiz'}">${tr(UI.navQuiz)}</button>
           </nav>
@@ -692,7 +1018,7 @@ function render() {
         </div>
       </div>
     </header>
-    <main id="top">${mainContent}</main>
+    <main id="top" class="view-enter">${mainContent}</main>
     <footer class="site-footer">
       <div class="container site-footer__inner">
         <span>${tr(UI.footerCredit)}</span>
@@ -710,6 +1036,22 @@ function render() {
     syncAllSegThumbs();
     setupReveals();
     setupMagnetic();
+    setupHeroTilt();
+  });
+}
+
+function setupHeroTilt() {
+  if (REDUCED()) return;
+  document.querySelectorAll('.triptych-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
   });
 }
 
@@ -725,20 +1067,23 @@ function syncAllSegThumbs() {
 }
 
 function setupReveals() {
-  const nodes = document.querySelectorAll('[data-reveal]');
+  const nodes = document.querySelectorAll('[data-reveal]:not(.is-seen)');
   if (!nodes.length) return;
   if (REDUCED() || !('IntersectionObserver' in window)) {
     nodes.forEach((n) => n.classList.add('is-seen'));
     return;
   }
   const io = new IntersectionObserver((entries) => {
+    let batchIdx = 0;
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
+        entry.target.style.setProperty('--stagger', `${Math.min(batchIdx, 5) * 55}ms`);
+        batchIdx += 1;
         entry.target.classList.add('is-seen');
         io.unobserve(entry.target);
       }
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px -6% 0px' });
   nodes.forEach((n) => io.observe(n));
 }
 
@@ -803,6 +1148,8 @@ function openWineDialog(id) {
         <div class="dialog-row"><span class="dialog-row__k">${tr(UI.aromaLabel)}</span><span class="dialog-row__v">${esc(tr(w.aromas))}</span></div>
         <div class="dialog-row"><span class="dialog-row__k">${tr(UI.pairingLabel)}</span><span class="dialog-row__v">${esc(tr(w.pairing))}</span></div>
         <div class="dialog-row"><span class="dialog-row__k">${tr(UI.tempLabel)}</span><span class="dialog-row__v">${esc(w.temp)}</span></div>
+        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.priceLabel)}</span><span class="dialog-row__v">${esc(w.price || '')}</span></div>
+        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.ratingLabel)}</span><span class="dialog-row__v">${renderStars(w.rating)}</span></div>
         <div class="gauges">
           ${renderGauge(tr(UI.acidity), w.profile.acidity)}
           ${renderGauge(w.style === 'red' ? tr(UI.tannin) : tr(UI.sweetness), w.style === 'red' ? w.profile.tannin : w.profile.sweetness)}
@@ -834,6 +1181,13 @@ function updateWineGridOnly(resetLimit = true) {
   setupMagnetic();
 }
 
+function triggerCalmSwap(el) {
+  if (!el || REDUCED()) return;
+  el.classList.remove('is-swapping');
+  void el.offsetWidth;
+  el.classList.add('is-swapping');
+}
+
 function updateAnatomyOnly() {
   const anatomy = LABEL_ANATOMY.find((a) => a.key === state.activeAnatomy) || LABEL_ANATOMY[0];
   document.querySelectorAll('[data-anatomy]').forEach((b) => {
@@ -845,6 +1199,7 @@ function updateAnatomyOnly() {
       <span class="anatomy-readout__role">${esc(tr(anatomy.role))}</span>
       <span class="anatomy-readout__desc">${esc(tr(anatomy.desc))}</span>
     `;
+    triggerCalmSwap(readout);
   }
 }
 
@@ -861,7 +1216,59 @@ function updateTokenOnly() {
       <p class="decoder__meaning">${esc(tr(token.meaning))}</p>
       <p class="decoder__example">${esc(token.example)}</p>
     `;
+    triggerCalmSwap(panel);
   }
+}
+
+function updateMethodStepOnly() {
+  const st = TRADITIONAL_METHOD_STEPS.find((s) => s.key === state.activeMethod) || TRADITIONAL_METHOD_STEPS[0];
+  document.querySelectorAll('[data-method]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.method === st.key));
+  });
+  const detail = document.getElementById('method-detail');
+  if (detail) {
+    detail.innerHTML = `
+      <div class="method-detail__head">
+        <h3 class="method-detail__title">${st.num} · ${esc(tr(st.title))}</h3>
+        <span class="method-detail__metric">${esc(tr(st.metric))}</span>
+      </div>
+      <p class="method-detail__body">${esc(tr(st.detail))}</p>
+    `;
+    triggerCalmSwap(detail);
+  }
+}
+
+function updateSparkCodeOnly() {
+  const code = SPARKLING_LABEL_CODES.find((c) => c.key === state.activeSparkCode) || SPARKLING_LABEL_CODES[0];
+  document.querySelectorAll('[data-spark-code]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.sparkCode === code.key));
+  });
+  const panel = document.getElementById('spark-code-panel');
+  if (panel) {
+    panel.innerHTML = `
+      <span class="decoder__cat">${esc(tr(code.category))}</span>
+      <h3 class="decoder__term">${esc(code.term)}</h3>
+      <p class="decoder__meaning">${esc(tr(code.meaning))}</p>
+      <p class="decoder__example">${esc(code.example)}</p>
+    `;
+    triggerCalmSwap(panel);
+  }
+}
+
+function updateSparklingGridOnly(resetLimit = true) {
+  if (resetLimit) state.sparkLimit = 48;
+  const grid = document.getElementById('sparkling-grid');
+  const count = document.getElementById('sparkling-count');
+  const moreSlot = document.getElementById('sparkling-more-slot');
+  if (!grid) return;
+  const allBubbles = WINES.filter((w) => w.style === 'sparkling');
+  const list = filteredSparklingWines();
+  const visible = list.slice(0, state.sparkLimit);
+  grid.innerHTML = visible.length ? visible.map(renderWineCard).join('') : `<p>${tr(UI.emptyWines)}</p>`;
+  if (count) count.textContent = `${list.length} / ${allBubbles.length}`;
+  if (moreSlot) moreSlot.innerHTML = renderSparklingMore(list.length);
+  setupReveals();
+  setupMagnetic();
 }
 
 function updateQuizStageOnly() {
@@ -1090,6 +1497,51 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  const methodBtn = e.target.closest('[data-method]');
+  if (methodBtn) {
+    state.activeMethod = methodBtn.dataset.method;
+    updateMethodStepOnly();
+    return;
+  }
+
+  const sparkCodeBtn = e.target.closest('[data-spark-code]');
+  if (sparkCodeBtn) {
+    state.activeSparkCode = sparkCodeBtn.dataset.sparkCode;
+    updateSparkCodeOnly();
+    return;
+  }
+
+  const sparkFilterBtn = e.target.closest('[data-spark-filter]');
+  if (sparkFilterBtn) {
+    state.sparkFilter = sparkFilterBtn.dataset.sparkFilter;
+    sparkFilterBtn.closest('.seg-group').querySelectorAll('[data-spark-filter]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === sparkFilterBtn));
+    });
+    syncAllSegThumbs();
+    updateSparklingGridOnly(true);
+    return;
+  }
+
+  if (e.target.closest('#load-more-sparkling')) {
+    state.sparkLimit += 48;
+    updateSparklingGridOnly(false);
+    return;
+  }
+
+  if (e.target.closest('#show-all-sparkling')) {
+    state.sparkLimit = WINES.length;
+    updateSparklingGridOnly(false);
+    return;
+  }
+
+  if (e.target.closest('#start-sparkling-quiz')) {
+    state.view = 'quiz';
+    startQuizSession('sparkling', state.quizCount);
+    render();
+    window.scrollTo({ top: 0, behavior: REDUCED() ? 'auto' : 'smooth' });
+    return;
+  }
+
   const topicBtn = e.target.closest('[data-topic]');
   if (topicBtn) {
     startQuizSession(topicBtn.dataset.topic, state.quizCount);
@@ -1145,6 +1597,9 @@ document.addEventListener('change', (e) => {
     updateWineGridOnly();
   } else if (e.target.id === 'country-select') {
     state.country = e.target.value;
+    updateWineGridOnly();
+  } else if (e.target.id === 'sort-select') {
+    state.sortBy = e.target.value;
     updateWineGridOnly();
   }
 });

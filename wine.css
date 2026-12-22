@@ -580,8 +580,8 @@ a:hover {
 
 .filter-rail__bottom {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr) auto;
-  gap: 0.85rem;
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 0.72fr)) auto;
+  gap: 0.75rem;
   align-items: center;
 }
 
@@ -1801,4 +1801,408 @@ a:hover {
   justify-content: center;
   gap: 0.9rem;
   padding-top: 2.5rem;
+}
+
+/* 5-star rating & reference price appraisal row */
+.wine-card__appraisal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.45rem;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.wine-card__price {
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16rem;
+  color: var(--stain-sweet);
+}
+
+.stars__svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.stars__svg--empty {
+  color: var(--color-rule-strong);
+}
+
+.stars__num {
+  margin-left: 0.35rem;
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.snap-card__appraisal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-meta);
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dedicated Champagne & Sparkling Page */
+.bubbles-hero {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.bubbles-hero__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.bubbles-hero__title {
+  font-size: var(--text-display-xl);
+  line-height: 1.08;
+}
+
+.bubbles-hero__lead {
+  max-width: 62ch;
+  color: var(--color-ink-2);
+  font-size: 1.05rem;
+}
+
+.bubbles-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: var(--rule-head) solid var(--color-ink);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.bubbles-metric {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.1rem 1rem;
+  border-right: var(--rule-hair) solid var(--color-rule);
+}
+
+.bubbles-metric:last-child {
+  border-right: 0;
+}
+
+.bubbles-metric__val {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.bubbles-metric__lbl {
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+}
+
+.subregion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--rule-head) solid var(--color-ink);
+}
+
+.subregion-cell {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.35rem 1.25rem;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  border-right: var(--rule-hair) solid var(--color-rule);
+  align-content: start;
+}
+
+.subregion-cell:nth-child(even) {
+  border-right: 0;
+}
+
+.subregion-cell__name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-ink);
+}
+
+.subregion-cell__grape {
+  font-size: var(--text-meta);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.subregion-cell__meta {
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+}
+
+/* Interactive 7-step Traditional Method pipeline (zero flicker) */
+.method-pipeline {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.method-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.method-step-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.65rem 1.05rem;
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  font-size: var(--text-meta);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
+}
+
+.method-step-btn:hover {
+  border-color: var(--color-ink);
+}
+
+.method-step-btn[aria-pressed="true"] {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.method-step-btn__num {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  opacity: 0.72;
+}
+
+.method-detail {
+  position: relative;
+  padding: 1.85rem 2rem;
+  border-radius: var(--radius-card);
+  background:
+    var(--fibre) 0 0 / 220px 220px,
+    linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade));
+  box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.method-detail::before {
+  content: "";
+  position: absolute;
+  inset: 0.65rem;
+  border: var(--rule-hair) solid var(--color-card-edge);
+  pointer-events: none;
+}
+
+.method-detail__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.method-detail__title {
+  font-size: var(--text-display-l);
+}
+
+.method-detail__metric {
+  font-size: var(--text-meta);
+  color: var(--color-accent);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.method-detail__body {
+  font-size: 1.05rem;
+  color: var(--color-ink);
+  line-height: 1.7;
+}
+
+/* ── Luxury Motion Choreography (Atelier Editorial) ── */
+@keyframes view-settle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.view-enter {
+  animation: view-settle 380ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+/* Staggered gallery print reveal */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.986);
+  transition:
+    opacity 720ms cubic-bezier(0.19, 1, 0.22, 1) var(--stagger, 0ms),
+    transform 720ms cubic-bezier(0.19, 1, 0.22, 1) var(--stagger, 0ms);
+}
+
+.js [data-reveal].is-seen {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Unfurling hairline gauges when card enters view */
+.js .wine-card .gauge__fill {
+  transform: scaleX(0);
+  transition: transform 760ms cubic-bezier(0.19, 1, 0.22, 1) 180ms;
+}
+
+.js .wine-card.is-seen .gauge__fill {
+  transform: scaleX(var(--ratio, 0.5));
+}
+
+/* Whisper-calm text swap on in-place panels (zero flicker) */
+@keyframes calm-swap {
+  from {
+    opacity: 0.78;
+    transform: translate3d(0, 3px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.is-swapping {
+  animation: calm-swap 220ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+/* Velvet cellar dossier dialog entrance */
+@keyframes dialog-open {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes backdrop-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.wine-dialog[open] {
+  animation: dialog-open 340ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.wine-dialog[open]::backdrop {
+  backdrop-filter: blur(6px);
+  animation: backdrop-fade 280ms var(--ease-out) both;
+}
+
+/* Subtle 3D gallery tilt on hero triptych bottles */
+.triptych-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* Whisper-subtle rising champagne perlage inside Bubbles Hero */
+.bubbles-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.perlage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bubbles-hero > *:not(.perlage) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes perlage-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.7);
+  }
+  20% {
+    opacity: 0.34;
+  }
+  80% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 6px), -140px, 0) scale(1.05);
+  }
+}
+
+.perlage__dot {
+  position: absolute;
+  bottom: 0;
+  width: var(--sz, 4px);
+  height: var(--sz, 4px);
+  border-radius: 50%;
+  background-color: var(--stain-sweet);
+  left: var(--x, 50%);
+  animation: perlage-rise var(--dur, 7s) linear var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-enter,
+  .is-swapping,
+  .wine-dialog[open],
+  .wine-dialog[open]::backdrop,
+  .perlage__dot {
+    animation: none;
+  }
+  .perlage {
+    display: none;
+  }
+  .js .wine-card .gauge__fill {
+    transform: scaleX(var(--ratio, 0.5));
+    transition: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .bubbles-metrics,
+  .subregion-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bubbles-metric,
+  .subregion-cell {
+    border-right: 0;
+  }
+  .bubbles-metric {
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
 }

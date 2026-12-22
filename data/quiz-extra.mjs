@@ -1656,5 +1656,367 @@ export const EXTRA_CORE_QUESTIONS = [
       T('年轻博若莱新酒', '年輕博若萊新酒', 'Young Beaujolais')
     ], 0,
     T('坚果焦糖香的茶色波特与马德拉、蜂蜜杏桃香的苏玳与托卡伊，能为一顿美餐画上绵长余韵的句号。', '堅果焦糖香的茶色波特與馬德拉、蜂蜜杏桃香的蘇玳與托卡伊，能為一頓美餐畫上綿長餘韻的句號。', 'Nutty Tawny Port, Madeira, Sauternes, and Tokaji close a formal dinner with lingering elegance.')
+  ),
+
+  /* ── 第三批趣味扩充：香槟与全球起泡酒专题趣味题 (sparkling +36 → 共 68 题) ── */
+  Q('s4-dom-perignon-myth', 'sparkling',
+    T('人们常说修道士唐培里侬（Dom Pérignon）“发明”了带气泡的香槟，历史真相其实是？', '人們常說修道士唐培里儂（Dom Pérignon）「發明」了帶氣泡的香檳，歷史真相其實是？', 'Popular legend credits monk Dom Pérignon with inventing sparkling Champagne — what is the real historical truth?'),
+    [
+      T('当年气泡曾被视为缺陷，唐培里侬一生反而致力于消除气泡，他真正的贡献是开创黑葡萄酿白基酒与精准调配工艺', '當年氣泡曾被視為缺陷，唐培里儂一生反而致力於消除氣泡，他真正的貢獻是開創黑葡萄釀白基酒與精準調配工藝', 'He actually tried to prevent bubbles; his true legacy was gentle pressing of black grapes and master blending'),
+      T('他在 1950 年代发明了二氧化碳打气机', '他在 1950 年代發明了二氧化碳打氣機', 'He invented a CO₂ carbonation pump in the 1950s'),
+      T('他其实是意大利普罗塞克酒庄的庄主', '他其實是意大利普羅塞克酒莊的莊主', 'He was an Italian Prosecco winemaker'),
+      T('他从未酿过葡萄酒，只是设计了香槟酒杯', '他從未釀過葡萄酒，只是設計了香檳酒杯', 'He never made wine and only designed glassware')
+    ], 0,
+    T('17 世纪冷冬后春季回暖引发瓶内意外二次发酵，常把酒瓶炸裂（当时戏称“魔鬼之酒”）；反而是英国人用厚煤炉玻璃瓶率先迷上了起泡香槟。', '17 世紀冷冬引發瓶內意外二次發酵，反而是英國人用厚玻璃瓶率先迷上了氣泡香檳。', 'Accidental spring refermentation used to shatter bottles; English coal-fired glass helped make sparkling Champagne safe.')
+  ),
+  Q('s4-sabrage', 'sparkling',
+    T('拿破仑骑兵时代流传下来的炫酷开香槟仪式“马刀开香槟（Sabrage）”，真正的物理原理是？', '拿破崙騎兵時代流傳下來的炫酷開香檳儀式「馬刀開香檳（Sabrage）」，真正的物理原理是？', 'What actually happens physically during the ceremonial “Sabrage” (sabering a Champagne bottle)?'),
+    [
+      T('刀背顺着瓶身合模线轻推撞击瓶口玻璃凸缘，配合 6 个大气压将整段玻璃瓶口连同软木塞干脆齐切弹飞', '刀背順著瓶身合模線輕推撞擊瓶口玻璃凸緣，配合 6 個大氣壓將整段玻璃瓶口連同軟木塞乾脆齊切彈飛', 'Sliding the dull spine along the seam strikes the lip, letting internal pressure snap the glass collar and cork cleanly off'),
+      T('用锋利刀刃把软木塞像切萝卜一样横向切开', '用鋒利刀刃把軟木塞像切蘿蔔一樣橫向切開', 'Slicing through the cork with a razor-sharp edge'),
+      T('把刀插进瓶塞里撬出来', '把刀插進瓶塞裡撬出來', 'Prying the cork out with the blade tip'),
+      T('必须先摇晃酒瓶 50 下再猛砍瓶身中间', '必須先搖晃酒瓶 50 下再猛砍瓶身中間', 'Shaking 50 times and chopping the middle of the bottle')
+    ], 0,
+    T('马刀开香槟一定要把瓶颈冰到极冷且使用刀背，高气压会把任何细碎玻璃向外喷走；第一小口习惯先倒掉一点再侍酒。', '馬刀開香檳一定要把瓶頸冰到極冷且使用刀背，高氣壓會把碎屑向外帶走。', 'Chilling the neck and using the blunt back of the sabre creates a clean break blown outward by 6 bar pressure.')
+  ),
+  Q('s4-nucleation-bubbles', 'sparkling',
+    T('仔细看香槟杯里一串串优雅升腾的气泡，为什么它们总是从杯底固定几个点源源不断冒出来？', '仔細看香檳杯裡一串串優雅升騰的氣泡，為什麼它們總是從杯底固定幾個點源源不斷冒出來？', 'Why do fine streams of Champagne bubbles rise continuously from specific fixed points in the glass?'),
+    [
+      T('靠杯底激光蚀刻的微小起泡点或极微纤维（成核点）触发二氧化碳析出成泡', '靠杯底雷射蝕刻的微小起泡點或極微纖維（成核點）觸發二氧化碳析出成泡', 'Microscopic laser-etched nucleation points or tiny fibres trigger dissolved CO₂ to form bubble streams'),
+      T('因为杯底藏着微型电动打气泵', '因為杯底藏著微型電動打氣泵', 'A hidden micro-pump inside the glass stem'),
+      T('因为香槟里加入了跳跳糖粉末', '因為香檳裡加入了跳跳糖粉末', 'Popping candy is dissolved in the wine'),
+      T('因为空气从玻璃外面渗进了杯子', '因為空氣從玻璃外面滲進了杯子', 'Air leaks through the glass from outside')
+    ], 0,
+    T('如果水晶杯绝对光滑无瑕，香槟几乎冒不出漂亮气泡串；因此 Riedel、Zalto 等高端香槟杯底常有肉眼难见的激光微雕起泡点。', '如果水晶杯絕對光滑無瑕，香檳幾乎冒不出漂亮氣泡串，因此高端香檳杯底常有雷射微雕起泡點。', 'Top Champagne stems feature microscopic laser-etched points at the base to sustain a fine, lively bead.')
+  ),
+  Q('s4-bubbles-count', 'sparkling',
+    T('据香槟物理学家 Gérard Liger-Belair 测算，一瓶 750 ml 标准香槟大约蕴含多少个气泡的二氧化碳量？', '據香檳物理學家 Gérard Liger-Belair 測算，一瓶 750 ml 標準香檳大約蘊含多少個氣泡的二氧化碳量？', 'Roughly how many bubbles’ worth of CO₂ can a single 750 ml bottle of Champagne produce?'),
+    [
+      T('约 2,000 万至 4,900 万个细密气泡', '約 2,000 萬至 4,900 萬個細密氣泡', 'Roughly 20 to 49 million tiny bubbles'),
+      T('大约只有 500 个气泡', '大約只有 500 個氣泡', 'Only around 500 bubbles'),
+      T('大约 10,000 个气泡', '大約 10,000 個氣泡', 'Around 10,000 bubbles'),
+      T('不到 100 个气泡', '不到 100 個氣泡', 'Fewer than 100 bubbles')
+    ], 0,
+    T('每毫升香槟都蕴含数万微泡，气泡破裂瞬间把芳香分子喷溅到杯口空气中，这就是香槟格外迷人的感官魔力。', '氣泡破裂瞬間把芳香分子噴濺到杯口空氣中，這正是香檳格外迷人的感官魔力。', 'Bursting bubbles aerosolise aromatic compounds right into the headspace above the glass.')
+  ),
+  Q('s4-coupe-legend', 'sparkling',
+    T('关于宽口浅碟香槟杯（Coupe）与现代侍酒师对其的态度，以下哪项最准确？', '關於寬口淺碟香檳杯（Coupe）與現代侍酒師對其的態度，以下哪項最準確？', 'How do modern sommeliers view the vintage wide, shallow Champagne coupe glass?'),
+    [
+      T('造型复古浪漫适合搭香槟塔，但开口太宽导致气泡与香气散失极快，专业品鉴顶级香槟并不推荐', '造型復古浪漫適合搭香檳塔，但開口太寬導致氣泡與香氣散失極快，專業品鑑頂級香檳並不推薦', 'Glamorous for Champagne towers, yet too wide — bubbles and aromas dissipate rapidly, so tulip glasses are preferred'),
+      T('它是保留气泡最久的专业比赛标准杯', '它是保留氣泡最久的專業比賽標準杯', 'It preserves bubbles longer than any other glass'),
+      T('只有用碟形杯喝香槟才算懂酒', '只有用碟形杯喝香檳才算懂酒', 'The only glass accepted by fine sommeliers'),
+      T('碟形杯只用来装波尔多红酒', '碟形杯只用來裝波爾多紅酒', 'Used exclusively for Bordeaux reds')
+    ], 0,
+    T('派对搭香槟塔用 Coupe 氛围拉满，但认真品鉴 Krug、Dom Pérignon、Selosse 时请果断换郁金香杯或标准白葡萄酒杯。', '派對搭香檳塔用 Coupe 氛圍拉滿，但認真品鑑頂級香檳時請果斷換鬱金香杯或白葡萄酒杯。', 'Save coupes for retro parties and towers; use a tulip or white-wine stem for serious Champagne tasting.')
+  ),
+  Q('s4-bottle-sizes', 'sparkling',
+    T('香槟拥有葡萄酒界最富戏剧性的大瓶装命名体系（多取自圣经国王），其中相当于 20 瓶标准装（15 升）的巨无霸叫？', '香檳擁有葡萄酒界最富戲劇性的大瓶裝命名體系，其中相當於 20 瓶標準裝（15 升）的巨無霸叫？', 'Champagne’s oversized bottles are named after biblical kings — what is the massive 15-litre (20-bottle) format called?'),
+    [
+      T('尼布甲尼撒（Nebuchadnezzar，15 L）', '尼布甲尼撒（Nebuchadnezzar，15 L）', 'Nebuchadnezzar (15 L)'),
+      T('半瓶装（Demi，0.375 L）', '半瓶裝（Demi，0.375 L）', 'Demi (0.375 L)'),
+      T('马格南（Magnum，1.5 L）', '馬格南（Magnum，1.5 L）', 'Magnum (1.5 L)'),
+      T('耶罗波安（Jeroboam，3 L）', '耶羅波安（Jeroboam，3 L）', 'Jeroboam (3 L)')
+    ], 0,
+    T('常见规格速记：Magnum 1.5L（2瓶）→ Jeroboam 3L（4瓶）→ Methuselah 6L（8瓶）→ Salmanazar 9L（12瓶）→ Balthazar 12L（16瓶）→ Nebuchadnezzar 15L（20瓶）。', 'Magnum 1.5L → Jeroboam 3L → Methuselah 6L → Nebuchadnezzar 15L，是香檳慶典的經典序列。', 'Magnum (1.5L), Jeroboam (3L), Methuselah (6L), and Nebuchadnezzar (15L) crown Champagne celebrations.')
+  ),
+  Q('s4-grand-cru-count', 'sparkling',
+    T('香槟区共有三百多个酿酒村庄，其中站在金字塔最顶端、享有 100% 评级的特级村（Grand Cru）一共有多少个？', '香檳區共有三百多個釀酒村莊，其中站在金字塔最頂端、享有 100% 評級的特級村（Grand Cru）一共有多少個？', 'Out of more than 300 Champagne villages, how many hold top Grand Cru status?'),
+    [
+      T('17 个特级村（以及 42 个一级村 Premier Cru）', '17 個特級村（以及 42 個一級村 Premier Cru）', '17 Grand Cru villages (plus 42 Premier Cru villages)'),
+      T('3 个特级村', '3 個特級村', 'Only 3 villages'),
+      T('185 个特级村', '185 個特級村', '185 villages'),
+      T('香槟区所有村庄全是特级村', '香檳區所有村莊全是特級村', 'Every village is Grand Cru')
+    ], 0,
+    T('不同于勃艮第把单一小块地评为特级园，香槟的 Grand Cru 是按“整座村庄”授予的，如 Le Mesnil-sur-Oger、Avize、Aÿ、Ambonnay。', '不同於勃艮第按地塊評級，香檳的 Grand Cru 是按「整座村莊」授予的。', 'Unlike Burgundy’s vineyard-level Grand Crus, Champagne grants Grand Cru status to 17 entire villages.')
+  ),
+  Q('s4-chalk-crayeres', 'sparkling',
+    T('香槟区之所以能诞生世界最顶级的起泡酒，地下数百米深的古老白垩土（Chalk）与罗马时期白垩酒窖（Crayères）起到了什么神奇作用？', '香檳區之所以能誕生世界最頂級的氣泡酒，地下深處古老白堊土與白堊酒窖（Crayères）起到了什麼神奇作用？', 'How does Champagne’s ancient marine chalk soil and underground Crayères chalk cellars elevate its wines?'),
+    [
+      T('多孔白垩土像天然海绵雨季排水、旱季供水并反射阳光，地下酒窖则全年恒温约 10–12°C 适合漫长酒泥陈年', '多孔白堊土像天然海綿雨季排水、旱季供水，地下酒窖全年恆溫約 10–12°C 適合漫長陳年', 'Porous chalk regulates water like a sponge and reflects warmth, while chalk cellars stay a constant 10–12°C for long ageing'),
+      T('白垩土会让葡萄尝起来像粉笔灰一样甜', '白堊土會讓葡萄嚐起來像粉筆灰一樣甜', 'Chalk makes grapes taste sugary sweet'),
+      T('白垩土会让地下酒窖温度高达 40°C', '白堊土會讓地下酒窖溫度高達 40°C', 'Chalk keeps cellars heated to 40°C'),
+      T('白垩土只用来刷白酒庄外墙，与种葡萄无关', '白堊土只用來刷白酒莊外牆，與種葡萄無關', 'Chalk is only used to paint walls')
+    ], 0,
+    T('7,000 万年前古海洋贝类沉积形成的白垩岩，既是香槟的矿感风土源泉，又是 Ruinart、Taittinger、Krug 珍贵的世界遗产地下酒窖。', '7,000 萬年前古海洋沉積的白堊岩，既是香檳風土源泉，也是世界遺產地下酒窖。', 'Ancient marine chalk acts as both a natural moisture sponge in the vineyard and a cool cellar beneath Reims.')
+  ),
+  Q('s4-cuvee-vs-taille', 'sparkling',
+    T('香槟压榨法规规定每 4,000 公斤葡萄只能榨取 2,550 升果汁，其中最纯净的前 2,050 升头道汁叫什么？', '香檳壓榨法規規定每 4,000 公斤葡萄只能榨取 2,550 升果汁，其中最純淨的前 2,050 升頭道汁叫什麼？', 'Champagne law limits pressing 4,000 kg of grapes to 2,550 litres — what is the prized purest first 2,050 litres called?'),
+    [
+      T('头汁（Cuvée，酸度最精致、最适合长年陈年；后 500 升称 Taille 尾汁）', '頭汁（Cuvée，酸度最精緻、最適合長年陳年；後 500 升稱 Taille 尾汁）', 'Cuvée (the finest, highest-acid heart of the press; the final 500 L is the Taille)'),
+      T('酒泥（Lees）', '酒泥（Lees）', 'Lees'),
+      T('补液（Dosage）', '補液（Dosage）', 'Dosage'),
+      T('酒花（Flor）', '酒花（Flor）', 'Flor')
+    ], 0,
+    T('像 Laurent-Perrier La Cuvée、Krug、Salon 等顶级佳酿常常坚持 100% 只采用最纯净的 Cuvée 头汁。', '顶级香檳常堅持 100% 只採用最純淨的 Cuvée 頭汁。', 'Many prestige cuvées are crafted exclusively from the pure first-press Cuvée.')
+  ),
+  Q('s4-saignee-rose', 'sparkling',
+    T('香槟区酿造桃红香槟有两种合法工艺：主流是“白基酒调配少量静红酒”，另一种更稀有、色泽更深、果味更奔放的是？', '香檳區釀造桃紅香檳有兩種合法工藝：主流是「白基酒調配少量靜紅酒」，另一種更稀有、色澤更深、果味更奔放的是？', 'Alongside blending still red wine into white base wine, what is the rarer, more intense method for making Rosé Champagne?'),
+    [
+      T('浸皮放血法（Rosé de Saignée），让黑皮诺带皮短浸上色，如 Laurent-Perrier Cuvée Rosé', '浸皮放血法（Rosé de Saignée），讓黑皮諾帶皮短浸上色，如 Laurent-Perrier Cuvée Rosé', 'Rosé de Saignée — brief skin maceration of Pinot Noir, as in Laurent-Perrier Cuvée Rosé'),
+      T('往香槟里滴入覆盆子糖浆', '往香檳裡滴入紅桑子糖漿', 'Adding raspberry syrup at dosage'),
+      T('在阳光下暴晒三天变粉红', '在陽光下暴曬三天變粉紅', 'Sun-bleaching red wine for three days'),
+      T('只用白葡萄霞多丽在红木桶陈年', '只用白葡萄霞多麗在紅木桶陳年', 'Ageing Chardonnay in red-painted barrels')
+    ], 0,
+    T('浸皮法桃红香槟难度极高，时间差几小时颜色和单宁就会失控，因此格外受藏家追捧。', '浸皮法桃紅香檳極考驗釀酒師精準度，果香濃郁深邃，備受藏家追捧。', 'Saignée Rosé Champagne demands split-second skin contact timing and yields rich, vinous fruit.')
+  ),
+  Q('s4-meunier-star', 'sparkling',
+    T('过去曾被低估的香槟第三大品种莫尼耶（Meunier），如今因 Jérôme Prévost 等传奇酒农身价暴涨，它在香槟葡萄园里最大的天然优势是？', '過去曾被低估的香檳第三大品種莫尼耶（Meunier），如今因 Jérôme Prévost 等傳奇酒農身價暴漲，它最大的天然優勢是？', 'Once overlooked, Meunier now powers cult Champagnes like Jérôme Prévost — what is its key natural vineyard advantage?'),
+    [
+      T('发芽晚、成熟早、抗春季霜冻能力强，在马恩河谷黏土坡地表现极佳且果香迷人', '發芽晚、成熟早、抗春季霜凍能力強，在馬恩河谷黏土坡地表現極佳且果香迷人', 'Buds late and ripens early, resisting spring frosts while delivering plush fruit on clay slopes'),
+      T('它是白葡萄品种，皮薄无色', '它是白葡萄品種，皮薄無色', 'It is a white-skinned grape'),
+      T('它完全不需要阳光就能成熟', '它完全不需要陽光就能成熟', 'It ripens in total darkness'),
+      T('它酿出的酒酒精度天然高达 18%', '它釀出的酒酒精度天然高達 18%', 'It naturally ferments to 18% ABV')
+    ], 0,
+    T('法语 Meunier 意为“磨坊主”，因为它的叶片背面覆有一层酷似面粉的白色绒毛！', '法語 Meunier 意為「磨坊主」，因為葉片背面覆有一層酷似麵粉的白色絨毛！', 'Meunier means “miller” in French — named for the white flour-like down on the underside of its leaves.')
+  ),
+  Q('s4-muselet-turns', 'sparkling',
+    T('一个有趣的侍酒冷知识：开香槟时拧松软木塞外面的金属铁丝网套（Muselet），标准出厂状态下通常需要拧几半圈？', '一個有趣的侍酒冷知識：開香檳時擰鬆軟木塞外面的金屬鐵絲網套（Muselet），標準出廠狀態下通常需要擰幾半圈？', 'A fun sommelier trivia fact: how many half-turns does it universally take to untwist a Champagne wire cage (muselet)?'),
+    [
+      T('固定 6 个半圈（全行业通用标准）', '固定 6 個半圈（全行業通用標準）', 'Exactly six half-turns (industry standard worldwide)'),
+      T('随机 1 到 20 圈不等', '隨機 1 到 20 圈不等', 'Randomly between 1 and 20 turns'),
+      T('只需拧半圈就会弹开', '只需擰半圈就會彈開', 'Just a single half-turn'),
+      T('需要用剪刀剪断铁丝', '需要用剪刀剪斷鐵絲', 'Must be cut with wire cutters')
+    ], 0,
+    T('无论 300 元的基础香槟还是 20,000 元的 Krug 单一园，工业装瓶标准一律是精准的 6 个半圈；记住拧松时大拇指务必一直按在塞顶！', '無論入門還是頂級香檳，標準一律是精準 6 個半圈；擰鬆時大拇指務必按穩塞頂！', 'Every Champagne cage is twisted six half-turns — keep your thumb over the cork the moment you start untwisting.')
+  ),
+  Q('s4-saten-franciacorta', 'sparkling',
+    T('在意大利伦巴第弗朗齐亚科塔（Franciacorta）酒单上看到 “Satèn” 这个专属术语，代表这款传统法起泡酒有何特别之处？', '在意大利倫巴第弗朗齊亞科塔（Franciacorta）酒單上看到「Satèn」這個專屬術語，代表這款傳統法氣泡酒有何特別之處？', 'What makes a Franciacorta labelled “Satèn” unique on an Italian wine list?'),
+    [
+      T('100% 白葡萄酿造且瓶内气压控制在 5 bar 以下，口感如丝绸（Silk）般柔滑绵密', '100% 白葡萄釀造且瓶內氣壓控制在 5 bar 以下，口感如絲綢般柔滑綿密', 'Always Blanc de Blancs bottled at lower pressure (<5 bar) for a famously silky, creamy mousse'),
+      T('一定是深红色的高单宁起泡酒', '一定是深紅色的高單寧氣泡酒', 'Always a deep red tannic sparkling'),
+      T('一定是残糖超过 80 g/L 的极甜酒', '一定是殘糖超過 80 g/L 的極甜酒', 'Always ultra-sweet with >80 g/L sugar'),
+      T('必须采用人工打气法酿造', '必須採用人工打氣法釀造', 'Made by artificial CO₂ injection')
+    ], 0,
+    T('Satèn 源自“丝绸（Satin）”，气压更轻柔、气泡像奶油慕斯一样细腻，非常讨喜易饮。', 'Satèn 源自「絲綢」，氣壓更輕柔、氣泡像忌廉慕斯般細膩。', 'Satèn means silky — lower bottle pressure softens the bubbles into a velvety creaminess.')
+  ),
+  Q('s4-pet-nat', 'sparkling',
+    T('在时髦自然酒吧与先锋餐厅爆火的 “Pét-Nat（自然起泡酒）” 常带有一点云雾般的微浑和啤酒皇冠盖，它的酿造法叫？', '在時髦自然酒吧與先鋒餐廳爆火的「Pét-Nat（自然氣泡酒）」常帶有一點微渾和皇冠蓋，它的釀造法叫？', 'Trendy Pét-Nat sparkling wines often look lightly hazy and wear a crown cap — what method makes them?'),
+    [
+      T('祖先法（Méthode Ancestrale）：一次发酵尚未完成就封瓶，不加糖不除渣自然产气', '祖先法（Méthode Ancestrale）：一次發酵尚未完成就封瓶，不加糖不除渣自然產氣', 'Ancestral Method — bottled before primary fermentation finishes, trapping natural fizz without disgorging'),
+      T('直接把啤酒和白葡萄酒混合', '直接把啤酒和白葡萄酒混合', 'Blending beer with white wine'),
+      T('必须陈年 15 年才装瓶', '必須陳年 15 年才裝瓶', 'Aged 15 years in oak before bottling'),
+      T('在高压罐里二次加糖发酵', '在高壓罐裡二次加糖發酵', 'Second tank fermentation with added sugar')
+    ], 0,
+    T('祖先法比香槟传统法还要古老数百年，保留野生果味与微浑酵母质感，冰透后像成年人的高级手工果汽。', '祖先法比香檳傳統法更古老，冰透後果味鮮活野趣。', 'Predating Champagne itself, the Ancestral Method delivers fresh, cloudy, artisanal fizz.')
+  ),
+  Q('s4-krug-id', 'sparkling',
+    T('库克香槟（Krug）每瓶背标上都印有一串 6 位数的 “Krug ID”，扫码或查询它能看到什么实用信息？', '庫克香檳（Krug）每瓶背標上都印有一串 6 位數的「Krug ID」，查詢它能看到什麼實用信息？', 'Every bottle of Krug carries a 6-digit “Krug ID” on the back label — what does it reveal?'),
+    [
+      T('这瓶酒确切的除渣季度、基酒年份构成、调配比例与酒窖故事', '這瓶酒確切的除渣季度、基酒年份構成、調配比例與酒窖故事', 'The exact disgorgement quarter, base vintage breakdown, blend composition, and cellar notes'),
+      T('只是一串随机抽奖验证码', '只是一串隨機抽獎驗證碼', 'A random lottery code'),
+      T('葡萄采摘工人的手机号', '葡萄採摘工人的手機號', 'The vineyard picker’s phone number'),
+      T('规定必须开瓶的截止日期', '規定必須開瓶的截止日期', 'A strict expiration date')
+    ], 0,
+    T('Krug ID 的第一位代表季度、后两位代表除渣年份（如 423... 代表 2023 年第 4 季度除渣），帮藏家精准追踪瓶陈演进。', 'Krug ID 標示除渣季度與年份，方便藏家精準追蹤這瓶庫克的瓶陳演進。', 'Krug ID reveals disgorgement timing and blend history, helping collectors track bottle age.')
+  ),
+  Q('s4-salon-vintages', 'sparkling',
+    T('白丘勒梅尼尔传奇名庄沙龙（Salon Le Mesnil）被称为香槟界最挑剔的“孤傲王者”，因为它在过去一百年间大约只出产了多少个年份？', '白丘勒梅尼爾傳奇名莊沙龍（Salon Le Mesnil）被稱為香檳界最挑剔的「孤傲王者」，過去百年間大約只出產了多少個年份？', 'Why is Salon Le Mesnil considered Champagne’s most selective house over the past century?'),
+    [
+      T('仅在极少数完美年份发布，百年来只酿了四十多个年份（且只做单一村单一品种白中白）', '僅在極少數完美年份發布，百年來只釀了四十多個年份（且只做單一村單一品種白中白）', 'Released only in extraordinary years — barely ~45 vintages in over a century, always 100% Le Mesnil Chardonnay'),
+      T('每年固定出产 10 款不同甜度香槟', '每年固定出產 10 款不同甜度香檳', 'Releases 10 styles every single year'),
+      T('它只生产无年份入门香槟', '它只生產無年份入門香檳', 'Produces only Non-Vintage entry cuvées'),
+      T('它只用黑皮诺酿造桃红香槟', '它只用黑皮諾釀造桃紅香檳', 'Makes only Pinot Noir rosé')
+    ], 0,
+    T('不达沙龙标准的年份，葡萄全数交给同门姐妹酒庄德拉莫特（Delamotte）酿造——所以买 Delamotte Blanc de Blancs 堪称喝到“小沙龙”风土的秘诀！', '不達沙龍標準的年份葡萄交給姐妹莊 Delamotte 釀造，因此 Delamotte 白中白堪稱高性價比「小沙龍」！', 'In non-Salon years, the fruit goes to sister house Delamotte — making Delamotte Blanc de Blancs a famous insider secret.')
+  ),
+  Q('s4-non-mlf-style', 'sparkling',
+    T('像 Gosset、Lanson、Krug、Salon 等顶级名庄刻意“阻止苹果酸-乳酸发酵（Non-MLF）”，这会让香槟呈现什么风格？', '像 Gosset、Lanson、Krug、Salon 等頂級名莊刻意「阻止蘋果酸-乳酸發酵（Non-MLF）」，這會讓香檳呈現什麼風格？', 'Why do prestige houses like Salon, Krug, Gosset, and Lanson block malolactic conversion (Non-MLF)?'),
+    [
+      T('保留刀锋般明亮的青苹果锐利酸度，极大延长数十年陈年潜力与清新张力', '保留刀鋒般明亮的青蘋果銳利酸度，極大延長數十年陳年潛力與清新張力', 'Preserves razor-sharp malic acidity, giving electric freshness and multi-decade ageing stamina'),
+      T('让香槟喝起来充满厚重黄油奶味', '讓香檳喝起來充滿厚重牛油奶味', 'Creates heavy buttery creaminess'),
+      T('彻底消除所有气泡', '徹底消除所有氣泡', 'Removes all bubbles'),
+      T('让酒变成深宝石红色', '讓酒變成深寶石紅色', 'Turns the wine deep ruby red')
+    ], 0,
+    T('保留尖锐青苹果酸需要更长酒泥陈年去打磨圆融，但也赋予这些名庄跨越二三十年依然青春鲜活的魔力。', '保留青蘋果酸需要更長陳年打磨，卻賦予名莊跨越數十年依然青春鮮活的魔力。', 'Blocking MLF keeps vibrant acidity intact so the Champagne stays electric even after 20–30 years.')
+  ),
+  Q('s4-english-chalk', 'sparkling',
+    T('英格兰南部萨塞克斯、肯特郡的 Nyetimber、Gusbourne 屡次在盲品中击败法国香槟，其地质上的天然秘密是什么？', '英格蘭南部薩塞克斯、肯特郡的 Nyetimber、Gusbourne 屢次在盲品中擊敗法國香檳，其地質上的天然秘密是什麼？', 'What geological advantage explains why English sparkling wines from Sussex and Kent rival Champagne in blind tastings?'),
+    [
+      T('与法国香槟区同属一条横跨英吉利海峡的巴黎盆地白垩地质带，且气候更冷凉、生长期更长', '與法國香檳區同屬一條橫跨英吉利海峽的巴黎盆地白堊地質帶，且氣候更冷涼', 'They sit on the exact same Paris Basin chalk seam running under the English Channel, with an even cooler climate'),
+      T('英国葡萄全部种在火山熔岩上', '英國葡萄全部種在火山熔岩上', 'Grown on active volcanic lava'),
+      T('英国法规允许往酒里加香精', '英國法規允許往酒裡加香精', 'Flavourings are added during bottling'),
+      T('英国气候比西班牙南部更炎热', '英國氣候比西班牙南部更炎熱', 'England is hotter than southern Spain')
+    ], 0,
+    T('随着全球变暖，英格兰南部如今的温度恰恰接近几十年前香槟区的黄金区间，连 Taittinger、Pommery 等香槟巨头也纷纷赴英买地建庄。', '全球變暖讓英格蘭南部氣溫逼近昔日香檳黃金區間，連香檳巨頭也紛紛赴英買地建莊。', 'Major Champagne houses like Taittinger and Pommery have even invested in English chalk vineyards.')
+  ),
+  Q('s4-cartizze-prosecco', 'sparkling',
+    T('在意大利威尼托普罗塞克产区，被誉为普罗塞克“特级园”的传奇陡峭山坡叫什么？', '在意大利威尼托普羅塞克產區，被譽為普羅塞克「特級園」的傳奇陡峭山坡叫什麼？', 'Which prized steep hillside in Valdobbiadene is celebrated as the “Grand Cru” of Prosecco?'),
+    [
+      T('卡尔蒂泽（Cartizze，面积仅约 107 公顷）', '卡爾蒂澤（Cartizze，面積僅約 107 公頃）', 'Cartizze (a tiny 107-hectare amphitheatre)'),
+      T('波雅克（Pauillac）', '波雅克（Pauillac）', 'Pauillac'),
+      T('白丘（Côte des Blancs）', '白丘（Côte des Blancs）', 'Côte des Blancs'),
+      T('巴罗萨（Barossa）', '巴羅薩（Barossa）', 'Barossa')
+    ], 0,
+    T('Cartizze 山坡全手工采摘，地价位居意大利之巅，酿出的 Prosecco Superiore di Cartizze DOCG 花果香极为细腻优雅。', 'Cartizze 山坡全手工採摘，釀出的 Prosecco Superiore di Cartizze 花果香極為細膩優雅。', 'Hand-harvested Cartizze is Italy’s most expensive Prosecco terroir, yielding silky, fragrant DOCG fizz.')
+  ),
+  Q('s4-champagne-fried-chicken', 'sparkling',
+    T('米其林侍酒师圈里有一个广为流传的“高雅配接地气”神级搭配：干型香槟配上哪种日常美食竟然惊为天人？', '米芝蓮侍酒師圈裡有一個廣為流傳的「高雅配接地氣」神級搭配：乾型香檳配上哪種日常美食竟然驚為天人？', 'Which everyday comfort food is a famous Michelin-sommelier cult pairing with dry Champagne?'),
+    [
+      T('酥脆炸鸡、薯片或日式天妇罗（高酸与气泡瞬间切油解腻、脆香加倍）', '酥脆炸雞、薯片或日式天婦羅（高酸與氣泡瞬間切油解膩、脆香加倍）', 'Crispy fried chicken, salted potato chips, or tempura — acidity and bubbles cut grease effortlessly'),
+      T('冰镇苦瓜汁', '冰鎮苦瓜汁', 'Chilled bitter melon juice'),
+      T('极甜奶油翻糖蛋糕', '極甜忌廉翻糖蛋糕', 'Ultra-sweet fondant cake'),
+      T('纯黑咖啡不加糖', '純黑咖啡不加糖', 'Unsweetened black espresso')
+    ], 0,
+    T('咸酥油炸外皮 + 香槟高酸细泡 + 酵母烤面包香，从纽约到东京的侍酒师下班后最爱这一口！', '鹹酥油炸外皮 + 香檳高酸細泡 + 酵母烤香，是全球侍酒師最愛的反差絕配！', 'Salty crisp crunch plus Champagne’s brisk acidity and brioche notes is an unbeatable pairing.')
+  ),
+  Q('s4-cork-mushroom', 'sparkling',
+    T('为什么香槟拔出来的软木塞是下粗上圆的“蘑菇形”，而且越年轻的香槟塞子裙摆张得越开？', '為什麼香檳拔出來的軟木塞是下粗上圓的「蘑菇形」，而且越年輕的香檳塞子裙擺張得越開？', 'Why do Champagne corks look like mushrooms, and why does a freshly corked bottle flare wider than an old one?'),
+    [
+      T('香槟塞原本是比瓶口粗得多的圆柱体，强力压缩塞入瓶颈；年轻木塞弹性足立刻回弹成宽裙，陈年久了则弹性减弱变窄', '香檳塞原本是比瓶口粗得多的圓柱體，強力壓縮塞入瓶頸；年輕木塞彈性足立刻回彈成寬裙，陳年久了則彈性減弱變窄', 'Compressed from a much wider cylinder — young corks spring back wide, while old corks lose elasticity and stay narrow'),
+      T('酒庄专门按年份雕刻成不同胖瘦', '酒莊專門按年份雕刻成不同胖瘦', 'Carved differently by vintage'),
+      T('因为老香槟用的是塑料塞', '因為老香檳用的是塑膠塞', 'Old Champagnes use plastic corks'),
+      T('裙摆宽窄只取决于开瓶力气大小', '裙擺寬窄只取決於開瓶力氣大小', 'Depends solely on pulling strength')
+    ], 0,
+    T('这是一个极帅的酒桌实战技巧：看拔出来的香槟塞底部是宽裙（年轻除渣）还是笔直窄柱（除渣已久的老香槟），一眼就能判断它的瓶陈岁月！', '看香檳塞底部是寬裙（年輕除渣）還是筆直窄柱（除渣已久），一眼就能判斷它的瓶陳歲月！', 'A wide flare signals recent disgorgement; a straight narrow “peg” cork signals years of post-disgorgement age.')
+  ),
+  Q('s4-champagne-cotes-des-bar', 'sparkling',
+    T('香槟最南端的巴尔丘（Côte des Bar / Aube）距离兰斯百余公里、反而紧邻勃艮第夏布利，它的土壤和核心品种是？', '香檳最南端的巴爾丘（Côte des Bar / Aube）反而緊鄰勃艮第夏布利，它的土壤和核心品種是？', 'Champagne’s southernmost sub-region, the Côte des Bar (Aube), borders Chablis — what are its signature soil and grape?'),
+    [
+      T('与夏布利同源的启莫里阶海洋化石石灰岩，种植 80% 以上黑皮诺', '與夏布利同源的啟莫里階海洋化石石灰岩，種植 80% 以上黑皮諾', 'Kimmeridgian fossil limestone (like Chablis), planted over 80% to Pinot Noir'),
+      T('火山玄武岩，全种赤霞珠', '火山玄武岩，全種赤霞珠', 'Volcanic basalt planted to Cabernet'),
+      T('纯沙漠细沙，全种长相思', '純沙漠細沙，全種長相思', 'Desert sand planted to Sauvignon Blanc'),
+      T('花岗岩，只产甜白葡萄酒', '花崗岩，只產甜白葡萄酒', 'Granite producing sweet whites only')
+    ], 0,
+    T('巴尔丘诞生了 Cédric Bouchard、Drappier 等明星名庄，风格比北部更纯净果香、极具勃艮第酒体质感。', '巴爾丘誕生了 Cédric Bouchard、Drappier 等明星名莊，極具勃艮第酒體質感。', 'Kimmeridgian limestone and Pinot Noir make the Côte des Bar a hotbed of artisanal grower Champagnes.')
+  ),
+  Q('s4-tasmania-sparkling', 'sparkling',
+    T('澳大利亚哪座冷凉海岛因酷似香槟的凉爽气候，诞生了 House of Arras、Jansz 等屡获国际大奖的顶级传统法起泡酒？', '澳洲哪座冷涼海島因酷似香檳的涼爽氣候，誕生了 House of Arras、Jansz 等屢獲國際大獎的頂級傳統法氣泡酒？', 'Which cool Australian island is famed for world-class traditional-method sparkling wines like House of Arras and Jansz?'),
+    [
+      T('塔斯马尼亚（Tasmania）', '塔斯曼尼亞（Tasmania）', 'Tasmania'),
+      T('巴罗萨谷（Barossa Valley）', '巴羅薩谷（Barossa Valley）', 'Barossa Valley'),
+      T('猎人谷（Hunter Valley）', '獵人谷（Hunter Valley）', 'Hunter Valley'),
+      T('玛格丽特河（Margaret River）', '瑪格麗特河（Margaret River）', 'Margaret River')
+    ], 0,
+    T('塔斯马尼亚是澳大利亚最南端的冷凉海岛，霞多丽与黑皮诺天然高酸纯净，澳航头等舱与悉尼顶级餐厅常年力推。', '塔斯曼尼亞冷涼海島賦予霞多麗與黑皮諾天然高酸，澳航頭等艙常年力推。', 'Tasmania’s southern maritime chill yields vibrant acidity ideal for long-aged traditional-method sparkling.')
+  ),
+  Q('s4-cremant-value', 'sparkling',
+    T('如果在巴黎餐馆想喝到传统法瓶中二次发酵、带细密气泡与酵母烤香，但预算只有香槟三分之一左右，点酒单上哪类法国酒最聪明？', '如果在巴黎餐館想喝到傳統法氣泡酒但預算只有香檳三分之一，點酒單上哪類法國酒最聰明？', 'What is the smartest French wine-list choice for traditional-method sparkling quality at a fraction of Champagne’s price?'),
+    [
+      T('克雷芒（Crémant，如 Crémant de Bourgogne、Crémant d’Alsace、Crémant de Loire）', '克雷芒（Crémant，如 Crémant de Bourgogne、Crémant d’Alsace、Crémant de Loire）', 'Crémant (Crémant de Bourgogne, d’Alsace, de Loire, or du Jura)'),
+      T('波尔多超级干红', '波爾多超級乾紅', 'Bordeaux Supérieur'),
+      T('苏玳贵腐甜白', '蘇玳貴腐甜白', 'Sauternes'),
+      T('教皇新堡干红', '教皇新堡乾紅', 'Châteauneuf-du-Pape')
+    ], 0,
+    T('法国八大 Crémant 法定产区全部强制手工采收与传统法瓶中二次发酵，且至少带酒泥陈年 9–12 个月，是侍酒师私藏的性价比之王。', '法國八大 Crémant 全部強制傳統法瓶中二次發酵，是侍酒師私藏的性價比之王。', 'France’s eight Crémant AOCs mandate hand harvesting and traditional-method bottle fermentation at great value.')
+  ),
+  Q('s4-champagne-decant', 'sparkling',
+    T('顶级老年份香槟或极紧闭的年轻白中白（如 Krug、Selosse、Salon）能不能用大肚酒杯摇杯甚至短时间轻柔醒酒？', '頂級老年份香檳或極緊閉的年輕白中白（如 Krug、Selosse、Salon）能不能用大肚酒杯搖杯甚至短時間輕柔醒酒？', 'Can complex prestige or grower Champagnes like Krug, Selosse, or Salon benefit from swirling in a wine glass or gentle aeration?'),
+    [
+      T('可以！它们本质上是带气泡的伟大干白葡萄酒，适度透气与略高温度（11–13°C）才能彻底释放深层矿感与坚果香', '可以！它們本質上是帶氣泡的偉大乾白葡萄酒，適度透氣與 11–13°C 才能徹底釋放深層礦感與堅果香', 'Yes — great Champagne is fine wine first; gentle air and 11–13°C unlock its deepest nutty and mineral layers'),
+      T('绝对禁止，只要晃一下就会立刻变毒', '絕對禁止，只要晃一下就會立刻變毒', 'Strictly forbidden — swirling spoils Champagne instantly'),
+      T('必须倒进搅拌机里高速打发', '必須倒進攪拌機裡高速打發', 'Must be aerated in a kitchen blender'),
+      T('只能用吸管直接从瓶口吸', '只能用吸管直接從瓶口吸', 'Must be sipped straight from the bottle with a straw')
+    ], 0,
+    T('记住大师名言：“先把伟大香槟当成顶级的勃艮第白葡萄酒来对待，只是它恰好带着精致气泡。”', '「先把偉大香檳當成頂級勃艮第白酒來對待，只是它恰好帶著精緻氣泡。」', 'Treat grand Champagne like fine white Burgundy that happens to carry a delicate mousse.')
+  ),
+  Q('s4-blason-rose-vs-white', 'sparkling',
+    T('一顿饭如果只想点一瓶酒从海鲜前菜一路喝到烤鸭、菌菇和微辣主菜，哪一类香槟的跨界搭餐兼容度最惊人？', '一頓飯如果只想點一瓶酒從海鮮前菜一路喝到烤鴨、菌菇和微辣主菜，哪一類香檳的跨界搭餐兼容度最驚人？', 'If you want a single bottle to carry an entire dinner from seafood starters through roast duck and mushrooms, which Champagne shines widest?'),
+    [
+      T('干型桃红香槟（Brut Rosé Champagne，兼具白酒清爽高酸与红果微单宁骨感）', '乾型桃紅香檳（Brut Rosé Champagne，兼具白酒清爽高酸與紅果微單寧骨感）', 'Dry Rosé Champagne — combining white-wine freshness with subtle red-fruit grip'),
+      T('超甜 Doux 甜型香槟', '超甜 Doux 甜型香檳', 'Ultra-sweet Doux Champagne'),
+      T('低度甜型 Moscato d’Asti', '低度甜型 Moscato d’Asti', 'Sweet Moscato d’Asti'),
+      T('廉价人工注气果味起泡酒', '廉價人工注氣果味氣泡酒', 'Sweet carbonated fruit fizz')
+    ], 0,
+    T('干型桃红香槟（如 Billecart-Salmon Rosé、Krug Rosé、Egly-Ouriet Rosé）上配生蚝刺身、下配烤鸭牛排毫不违和，是米其林餐厅公认的全场通吃王牌。', '乾型桃紅香檳上配生蠔刺身、下配烤鴨乳鴿毫不違和，是米芝蓮餐廳公認的全場通吃王牌。', 'Brut Rosé Champagne bridges raw seafood, roast duck, and savoury dishes seamlessly.')
+  ),
+  Q('s4-champagne-climate', 'sparkling',
+    T('香槟区位于北纬约 49° 的葡萄种植冷凉北界，正是这种“ barely ripe（勉强成熟）”的凉爽气候赋予了香槟什么无可替代的特质？', '香檳區位於北緯約 49° 的葡萄種植冷涼北界，正是這種涼爽氣候賦予了香檳什麼無可替代的特質？', 'Champagne sits near the cool 49th parallel limit of viticulture — what irreplaceable hallmark does this give its wines?'),
+    [
+      T('极高天然酸度与低糖高张力的清爽基酒，经二次发酵与多年陈年后依然骨感鲜活不腻口', '極高天然酸度與低糖高張力的清爽基酒，經二次發酵與多年陳年後依然骨感鮮活不膩口', 'Electrifying natural acidity and delicate base-wine tension that keep aged Champagne razor-fresh'),
+      T('极高糖分与 16% 超高酒精度', '極高糖分與 16% 超高酒精度', 'Extreme sugar and 16% alcohol'),
+      T('浓重的果酱甜腻感', '濃重的果醬甜膩感', 'Heavy jammy sweetness'),
+      T('全年零酸度的柔和口感', '全年零酸度的柔和口感', 'Zero acidity year-round')
+    ], 0,
+    T('温暖产区酿起泡酒往往酸度不足显笨重；香槟的冷凉酸度骨架正是它历经十年酒泥陈年仍神采奕奕的根基。', '冷涼酸度骨架正是香檳歷經十年酒泥陳年仍神采奕奕的根基。', 'Cool-climate acidity is the structural spine that lets Champagne age for decades without feeling heavy.')
+  ),
+  Q('s4-perp-reserve', 'sparkling',
+    T('Louis Roederer 把经典无年份酒款改名为 “Collection 244 / 245”，背后引入的核心高端酿造理念是？', 'Louis Roederer 把經典無年份酒款改名為「Collection 244 / 245」，背後引入的核心高端釀造理念是？', 'What winemaking innovation sits behind Louis Roederer’s shift to numbered “Collection” Champagnes (244, 245)?'),
+    [
+      T('标注当年份基酒批次号，并融入跨多年份循环的“永续珍藏基酒（Perpetual Reserve）”提升复杂度与透明度', '標註當年份基酒批次號，並融入跨多年份循環的「永續珍藏基酒（Perpetual Reserve）」提升複雜度與透明度', 'Numbering each harvest release while blending in a multi-vintage Perpetual Reserve for deeper complexity and transparency'),
+      T('代表每瓶酒含有 244 颗葡萄', '代表每瓶酒含有 244 顆葡萄', 'Each bottle uses exactly 244 grapes'),
+      T('代表这款酒售价固定 244 欧元', '代表這款酒售價固定 244 歐元', 'Fixed retail price of €244'),
+      T('代表改成了罐中法起泡酒', '代表改成了罐中法氣泡酒', 'Switched to tank-method fermentation')
+    ], 0,
+    T('如今越来越多顶级香槟（如 Krug Edition、Jacquesson 746、Roederer Collection）用编号透明呈现每一次调配的基酒年份与风土印记。', '越來越多頂級香檳用編號透明呈現每一次調配的基酒年份與風土印記。', 'Numbered releases like Krug Editions, Jacquesson 700s, and Roederer Collection celebrate vintage individuality.')
+  ),
+  Q('s4-riddling-widow', 'sparkling',
+    T('香槟史上把浑浊发酵液变成晶莹剔透的划时代发明“斜孔转瓶架（Pupitre）”，是由哪位传奇女性酒庄掌门人推动完善的？', '香檳史上把渾濁發酵液變成晶瑩剔透的劃時代發明「斜孔轉瓶架（Pupitre）」，是由哪位傳奇女性酒莊掌門人推動完善的？', 'Which legendary Champagne matriarch pioneered the riddling table (pupitre) that made Champagne crystal clear?'),
+    [
+      T('凯歌夫人（Madame Barbe-Nicole Clicquot / Veuve Clicquot）', '凱歌夫人（Madame Barbe-Nicole Clicquot / Veuve Clicquot）', 'Madame Clicquot (Veuve Clicquot)'),
+      T('拿破仑的妹妹', '拿破崙的妹妹', 'Napoleon’s sister'),
+      T('玛丽皇后', '瑪麗皇后', 'Marie Antoinette'),
+      T('维多利亚女王', '維多利亞女王', 'Queen Victoria')
+    ], 0,
+    T('27 岁守寡接手酒庄的凯歌夫人不仅发明了转瓶架，还首创了年份香槟与调配法桃红香槟，堪称香槟界一代宗师（旗舰 La Grande Dame 正是致敬她）。', '凱歌夫人不僅完善轉瓶架，還首創年份香檳與調配法桃紅香檳，旗艦 La Grande Dame 正是致敬她。', 'Madame Clicquot revolutionised Champagne with the riddling table, first vintage bottling, and blended rosé.')
+  ),
+  Q('s4-sparkling-price-why', 'sparkling',
+    T('为什么一瓶真正的法国香槟通常比同级别意大利 Prosecco 贵出三到五倍？', '為什麼一瓶真正的法國香檳通常比同級別意大利 Prosecco 貴出三到五倍？', 'Why does authentic Champagne typically cost 3–5× more than everyday Prosecco?'),
+    [
+      T('核心地价昂贵、强制全手工采摘、耗时的逐瓶传统法二次发酵与至少 15–36 个月以上酒窖占库陈年成本', '核心地價昂貴、強制全手工採摘、耗時的逐瓶傳統法二次發酵與漫長酒窖佔庫陳年成本', 'Prized chalk land, mandatory hand-harvesting, labour-intensive individual bottle fermentation, and years of cellar ageing'),
+      T('只是因为香槟酒瓶多了一张金纸', '只是因為香檳酒瓶多了一張金紙', 'Only because of the gold foil wrapper'),
+      T('因为 Prosecco 不需要葡萄酿造', '因為 Prosecco 不需要葡萄釀造', 'Prosecco is not made from grapes'),
+      T('因为香槟每一瓶都装 3 升酒', '因為香檳每一瓶都裝 3 升酒', 'Every Champagne bottle holds 3 litres')
+    ], 0,
+    T('Prosecco 在高压大罐里数周即可装瓶上市；香槟则把数百万瓶酒在地下白垩酒窖里静置数年甚至十余年，时间与工艺成本截然不同。', 'Prosecco 數週即可上市；香檳則在地下白堊窖靜置數年甚至十餘年，時間與工藝成本截然不同。', 'Prosecco can be bottled in weeks via tank method, while Champagne ties up cellar inventory for years.')
+  ),
+  Q('s4-blanc-de-noirs-color', 'sparkling',
+    T('看到酒单上写着 “Blanc de Noirs（黑中白）” 香槟（如 Bollinger PN、Egly-Ouriet Les Crayères），倒进杯里酒液是什么颜色？', '看到酒單上寫著「Blanc de Noirs（黑中白）」香檳，倒進杯裡酒液是什麼顏色？', 'When you pour a “Blanc de Noirs” Champagne (made from 100% black grapes), what colour is the wine in the glass?'),
+    [
+      T('金黄色或浅稻草白色（偶带极微一丝铜金光泽），绝非红酒色', '金黃色或淺稻草白色（偶帶極微一絲銅金光澤），絕非紅酒色', 'Pale gold or white-straw (occasionally a faint coppery glint) — never red'),
+      T('深紫红色', '深紫紅色', 'Deep purple-red'),
+      T('纯黑色不透明', '純黑色不透明', 'Opaque pitch black'),
+      T('明亮荧光粉红色', '明亮螢光粉紅色', 'Bright neon pink')
+    ], 0,
+    T('Blanc de Noirs 字面意思就是“黑葡萄酿的白酒”——全靠轻柔整串压榨迅速分离果皮，只取无色清汁。', 'Blanc de Noirs 字面就是「黑葡萄釀的白酒」，全靠輕柔壓榨迅速分離果皮。', 'Blanc de Noirs literally means “white from blacks” — gentle pressing avoids extracting red skin pigment.')
+  ),
+  Q('s4-grower-vs-house', 'sparkling',
+    T('酒单上大酒庄香槟（NM，如 Krug、Pol Roger）与独立酒农香槟（RM，如 Pierre Péters、Agrapart）的核心魅力差异是什么？', '酒單上大酒莊香檳（NM）與獨立酒農香檳（RM）的核心魅力差異是什麼？', 'What is the fundamental stylistic appeal contrasting Grande Marque houses (NM) with Grower Champagnes (RM)?'),
+    [
+      T('NM 擅长跨产区大视野调配与历年基酒艺术、风格宏大稳定；RM 聚焦自家单一村/地块微风土、个性鲜明如勃艮第', 'NM 擅長跨產區調配與歷年基酒藝術、風格宏大穩定；RM 聚焦自家單一地塊微風土、個性鮮明', 'NM houses master multi-village blending and consistency; RM growers spotlight singular estate terroir and vintage personality'),
+      T('RM 一定比 NM 贵十倍', 'RM 一定比 NM 貴十倍', 'RM is always ten times pricier than NM'),
+      T('NM 不能使用自家葡萄园', 'NM 不能使用自家葡萄園', 'NM houses are banned from owning vineyards'),
+      T('RM 不能在酒标上写 Champagne', 'RM 不能在酒標上寫 Champagne', 'RM cannot print Champagne on the label')
+    ], 0,
+    T('两者并无绝对高下：许多顶级 NM（如 Roederer、Bollinger）也拥有大片自有特级园，而优秀 RM 则让你像品鉴勃艮第单一园一样读懂香槟每一座小村。', '兩者並無絕對高下，大名莊看調配格局，獨立酒農看單一村微風土。', 'Neither is inherently better — Grandes Marques celebrate blending mastery while growers spotlight micro-terroir.')
+  ),
+  Q('s4-champagne-glass-fill', 'sparkling',
+    T('用标准郁金香香槟杯或白葡萄酒杯倒香槟时，倒酒高度应该控制在什么位置最专业？', '用標準鬱金香香檳杯或白葡萄酒杯倒香檳時，倒酒高度應該控制在什麼位置最專業？', 'How full should a sommelier pour Champagne into a tulip or white-wine glass?'),
+    [
+      T('约三分之一至不到一半（杯肚最宽处附近），既留足聚香空间又保证每口都冰爽有气泡', '約三分之一至不到一半（杯肚最寬處附近），既留足聚香空間又保證每口都冰爽有氣泡', 'About one-third to just under half (widest bowl point), leaving aroma headroom and keeping every sip chilled'),
+      T('必须倒满到齐平杯口快溢出来', '必須倒滿到齊平杯口快溢出來', 'Filled right to the very rim'),
+      T('只需倒杯底 1 毫米', '只需倒杯底 1 毫米', 'Just 1 mm at the bottom'),
+      T('一定要把冰块一起倒满杯', '一定要把冰塊一起倒滿杯', 'Topped to the brim with ice cubes')
+    ], 0,
+    T('少量勤倒（且随时把瓶身放回冰桶）是让整顿饭每一杯香槟都维持完美温度与细致气泡的秘诀。', '少量勤倒並隨時放回冰桶，才能讓整頓飯每一杯香檳都維持完美溫度與氣泡。', 'Smaller, more frequent pours straight from the ice bucket keep Champagne crisp and vibrant all evening.')
+  ),
+  Q('s4-cava-grapes', 'sparkling',
+    T('西班牙传统卡瓦（Cava）与顶级科尔皮纳特（Corpinnat）起泡酒最经典的三剑客本土白葡萄是？', '西班牙傳統卡瓦（Cava）與頂級科爾皮納特（Corpinnat）氣泡酒最經典的三劍客本土白葡萄是？', 'Which classic trio of native Catalan white grapes forms the traditional backbone of Cava and Corpinnat?'),
+    [
+      T('马卡贝奥（Macabeo）、沙雷洛（Xarel·lo）与帕雷亚达（Parellada）', '馬卡貝奧（Macabeo）、沙雷洛（Xarel·lo）與帕雷亞達（Parellada）', 'Macabeo, Xarel·lo, and Parellada'),
+      T('赤霞珠、梅洛与西拉', '赤霞珠、梅洛與西拉', 'Cabernet Sauvignon, Merlot, and Syrah'),
+      T('格雷拉、灰皮诺与雷司令', '格雷拉、灰皮諾與雷司令', 'Glera, Pinot Grigio, and Riesling'),
+      T('内比奥罗、桑娇维塞与科维纳', '內比奧羅、桑嬌維塞與科維納', 'Nebbiolo, Sangiovese, and Corvina')
+    ], 0,
+    T('其中沙雷洛（Xarel·lo）天然高酸、结构紧致且带地中海茴香草本感，是 Recaredo、Gramona 顶级十年陈 Corpinnat 的灵魂所在。', '其中沙雷洛天然高酸結構緊緻，是西班牙頂級十年陳起泡酒的靈魂。', 'High-acid, herbal Xarel·lo gives top Catalan sparklers like Recaredo and Gramona decades of ageing power.')
+  ),
+  Q('s4-champagne-aging-color', 'sparkling',
+    T('一瓶历经 15 年陈年的顶级年份香槟（如 Dom Pérignon P2 或 2008 年份名庄）倒进杯中，通常呈现怎样的迷人色泽与香气演变？', '一瓶歷經 15 年陳年的頂級年份香檳倒進杯中，通常呈現怎樣的迷人色澤與香氣演變？', 'How do colour and aroma evolve in a 15-year-old prestige vintage Champagne like Dom Pérignon P2?'),
+    [
+      T('色泽转为明亮深金黄，气泡更细柔，香气从青柠演化为烤榛子、焦糖布丁、白松露与干杏脯', '色澤轉為明亮深金黃，氣泡更細柔，香氣演化為烤榛子、焦糖布甸、白松露與乾杏脯', 'Deepens to luminous gold with creamier mousse and notes of toasted hazelnut, crème brûlée, truffle, and dried apricot'),
+      T('变成无色透明矿泉水且毫无香气', '變成無色透明礦泉水且毫無香氣', 'Turns colourless and odourless like water'),
+      T('变成鲜艳翠绿色', '變成鮮豔翠綠色', 'Turns bright emerald green'),
+      T('气泡变得比可乐还猛烈扎嘴', '氣泡變得比可樂還猛烈扎嘴', 'Bubbles become harsher than soda')
+    ], 0,
+    T('成熟年份香槟是葡萄酒世界最令人着迷的体验之一：既保留穿透力十足的酸度骨架，又披上奢华的坚果蜂蜜与松露华服。', '成熟年份香檳既有穿透力酸度骨架，又披上堅果蜂蜜與松露華服，極具魅力。', 'Aged prestige Champagne pairs electric acidity with decadent truffle, praline, and honeyed complexity.')
+  ),
+  Q('s4-vouvray-petillant', 'sparkling',
+    T('法国卢瓦尔河谷武弗雷名庄（如 Domaine Huet）出产的 “Pétillant（微起泡）”，与标准香槟在气压上的区别是？', '法國盧瓦爾河谷武弗雷名莊（如 Domaine Huet）出產的「Pétillant（微起泡）」，與標準香檳在氣壓上的區別是？', 'How does a Loire “Pétillant” (like Domaine Huet Vouvray Pétillant) differ in pressure from full sparkling Champagne?'),
+    [
+      T('气压更轻柔（约 2.5–3 bar，约为香槟的一半），呈现细腻柔和的珍珠微泡，极其衬托白诗南矿感与花香', '氣壓更輕柔（約 2.5–3 bar，約為香檳的一半），呈現細膩柔和的珍珠微泡', 'Half the pressure (~2.5–3 bar vs Champagne’s 5–6 bar), giving a gentle pearly fizz that highlights Chenin Blanc'),
+      T('气压是香槟的五倍', '氣壓是香檳的五倍', 'Five times Champagne’s pressure'),
+      T('完全零气泡的静止酒', '完全零氣泡的靜止酒', 'Completely still with zero bubbles'),
+      T('属于烈性蒸馏白兰地', '屬於烈性蒸餾白蘭地', 'Distilled grape brandy')
+    ], 0,
+    T('轻轻的珍珠微泡不会冲击味蕾，让卢瓦尔白诗南的榅桲、洋甘菊与白垩矿石感显得格外优雅。', '輕柔珍珠微泡讓白詩南的榲桲、洋甘菊與白堊礦石感顯得格外優雅。', 'Gentle half-pressure lets Vouvray’s quince, chamomile, and chalky Chenin Blanc shine softly.')
   )
 ];
