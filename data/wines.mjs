@@ -79,7 +79,7 @@ export const WINES = [
     price: '¥1,650–2,200',
     rating: 4.9,
     temp: '9–11 °C',
-    img: 'https://medias.taittinger.com/files/user-4/comtes-de-champagne-blanc-2015-page-produit-6aba7b1db7071083868689.jpg',
+    img: 'https://images.vivino.com/thumbs/kPJzCwsqT72d4v2vEgDdXQ_pb_x600.png',
     source: 'https://www.taittinger.com'
   },
   {

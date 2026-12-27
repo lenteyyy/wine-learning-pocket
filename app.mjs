@@ -1,4 +1,4 @@
-import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261222e';
+import { WINES, VENUE_CATEGORIES, WINE_STYLES, COUNTRIES } from './data/wines.mjs?v=20261222f';
 import {
   ATLAS_CHAPTERS,
   WINE_CATEGORIES_OVERVIEW,
@@ -6,7 +6,6 @@ import {
   TASTING_STEPS,
   AROMA_TIERS,
   SPARKLING_STYLES,
-  CHAMPAGNE_TYPES,
   CHAMPAGNE_DOSAGE,
   WHITE_GRAPES,
   CHARDONNAY_COMPARE,
@@ -21,7 +20,7 @@ import {
   SERVICE_GUIDE,
   WINE_FAULTS,
   CLASSIFICATION_SYSTEMS
-} from './data/atlas.mjs?v=20261222e';
+} from './data/atlas.mjs?v=20261222f';
 import {
   SPARKLING_CHAPTERS,
   CHAMPAGNE_SUBREGIONS,
@@ -33,8 +32,8 @@ import {
   GLOBAL_SPARKLING_REGIONS,
   SPARKLING_SERVICE,
   SPARKLING_SUBFILTERS
-} from './data/sparkling.mjs?v=20261222e';
-import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261222e';
+} from './data/sparkling.mjs?v=20261222f';
+import { QUIZ_TOPICS, buildQuestionPool, drawRandomSession, hydrateSession } from './data/quiz.mjs?v=20261222f';
 
 const T = (s, h, e) => [s, h, e];
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,9 +63,14 @@ const UI = {
   heroMetricSparkling: T('香槟起泡', '香檳氣泡', 'Sparkling'),
   heroMetricQuiz: T('随机题库', '隨機題庫', 'Quiz Pool'),
   heroLead: T('收录全球航司头等商务舱、机场贵宾室、奢华酒店、行政酒廊与米其林餐厅真实选酒，随时随机抽题检验储备。', '收錄全球航司頭等商務艙、機場貴賓室、奢華酒店、行政酒廊與米芝蓮餐廳真實選酒，隨時隨機抽題檢驗儲備。', 'Real wine lists from First & Business cabins, airport lounges, grand hotels, executive clubs, and Michelin dining rooms — paired with randomized testing.'),
-  ctaQuiz: T('开始随机测验', '開始隨機測驗', 'Start random quiz'),
-  ctaCellar: T('浏览全库酒单', '瀏覽全庫酒單', 'Browse cellar'),
+  ctaQuiz: T('进入随机测验', '進入隨機測驗', 'Start random quiz'),
+  ctaCellar: T('查看全库酒单', '查看全庫酒單', 'Jump to cellar list'),
   showcaseTitle: T('传奇场所酒单精选', '傳奇場所酒單精選', 'Signature Venue Pours'),
+  railPrev: T('向左浏览精选酒单', '向左瀏覽精選酒單', 'Previous pours'),
+  railNext: T('向右浏览精选酒单', '向右瀏覽精選酒單', 'Next pours'),
+  openDetailPrefix: T('查看详情：', '查看詳情：', 'View details: '),
+  filterJumpCue: T('筛选对应酒单 →', '篩選對應酒單 →', 'Filter in cellar →'),
+  openSparklingFull: T('进入香槟起泡完整专题（含传统法七步与补液标尺）', '進入香檳氣泡完整專題（含傳統法七步與補液標尺）', 'Open full Champagne & Sparkling Atelier'),
   cellarTitle: T('全库酒单图鉴', '全庫酒單圖鑑', 'Complete Cellar'),
   searchPlaceholder: T('搜索酒庄、酒名、产区、葡萄或场所', '搜尋酒莊、酒名、產區、葡萄或場所', 'Search estate, wine, region, grape, or venue'),
   savedOnly: T('已收藏', '已收藏', 'Saved'),
@@ -89,8 +93,8 @@ const UI = {
   sortPriceAsc: T('价格由低到高', '價格由低到高', 'Price: Low to High'),
   sortPriceDesc: T('价格由高到低', '價格由高到低', 'Price: High to Low'),
   bubblesTitle: T('香槟与全球起泡酒专题', '香檳與全球氣泡酒專題', 'Champagne & Global Sparkling Atelier'),
-  bubblesLead: T('从北纬 49° 白垩地窖与传统法七步工艺，到独立酒农 RM 解码、全球九大起泡产区及 125 款精选酒单。', '從北緯 49° 白堊地窖與傳統法七步工藝，到獨立酒農 RM 解碼、全球九大氣泡產區及 125 款精選酒單。', 'From 49th-parallel chalk cellars and the seven-stage traditional method to Grower RM decoding, global regions, and 125 curated bottles.'),
-  bubblesQuizCta: T('开启香槟起泡随机测验', '開啟香檳氣泡隨機測驗', 'Start Bubbles Quiz'),
+  bubblesLead: T('系统拆解北纬 49° 白垩风土、传统法七步工艺、独立酒农 RM 酒标密码与全球起泡产区。', '系統拆解北緯 49° 白堊風土、傳統法七步工藝、獨立酒農 RM 酒標密碼與全球氣泡產區。', 'Deep dive into 49th-parallel chalk terroir, the seven-stage traditional method, Grower RM codes, and global sparkling appellations.'),
+  bubblesQuizCta: T('进入香槟起泡专项测验', '進入香檳氣泡專項測驗', 'Start Bubbles Exam'),
   spTerroir: T('01 香槟产区风土、五大子产区与特级村', '01 香檳產區風土、五大子產區與特級村', '01 Champagne Terroir, Sub-Regions & Village Tiers'),
   spMethod: T('02 香槟传统法七步工坊全解', '02 香檳傳統法七步工坊全解', '02 Seven Stages of the Traditional Method'),
   spMethods: T('03 全球六大起泡酒酿造工艺对比', '03 全球六大氣泡酒釀造工藝對比', '03 Six Global Sparkling Methods Compared'),
@@ -113,21 +117,22 @@ const UI = {
   atlasClassification: T('12 世界顶级产区分级制度与陈年潜力', '12 世界頂級產區分級制度與陳年潛力', '12 Appellation Hierarchies & Ageing'),
   quizTitle: T('随机酒品知识测验', '隨機酒品知識測驗', 'Randomized Sommelier Exam'),
   quizWrongMode: T('错题专练', '錯題專練', 'Missed'),
-  quizReshuffle: T('重新洗牌', '重新洗牌', 'Reshuffle'),
-  quizNext: T('下一题', '下一題', 'Next question'),
-  quizFinish: T('查看成绩', '查看成績', 'View score'),
-  quizAgain: T('再抽一轮随机题', '再抽一輪隨機題', 'Draw new random set'),
-  quizCorrect: T('答对', '答對', 'Correct'),
-  quizStreak: T('连胜', '連勝', 'Streak'),
-  quizAccuracy: T('正确率', '正確率', 'Accuracy'),
+  quizReshuffle: T('重抽本轮题目', '重抽本輪題目', 'Draw new set'),
+  quizUnit: T('题', '題', 'Q'),
+  quizNext: T('进入下一题', '進入下一題', 'Next question'),
+  quizFinish: T('查看本轮成绩', '查看本輪成績', 'View round score'),
+  quizAgain: T('重抽新一轮题目', '重抽新一輪題目', 'Start new random round'),
+  quizCorrect: T('本轮答对', '本輪答對', 'Round score'),
+  quizStreak: T('本轮连胜', '本輪連勝', 'Round streak'),
+  quizAccuracy: T('本轮正确率', '本輪正確率', 'Round accuracy'),
   quizDoneTitle: T('本轮随机测验完成', '本輪隨機測驗完成', 'Session complete'),
   quizRightPrefix: T('回答正确：', '回答正確：', 'Correct — '),
   quizWrongPrefix: T('正确答案：', '正確答案：', 'Answer — '),
-  close: T('关闭', '關閉', 'Close'),
-  save: T('收藏酒款', '收藏酒款', 'Save bottle'),
-  saved: T('已收藏', '已收藏', 'Saved'),
-  loadMore: T('加载更多藏酒', '載入更多藏酒', 'Load more bottles'),
-  showAll: T('展开全部藏酒', '展開全部藏酒', 'Show all bottles')
+  close: T('关闭详情', '關閉詳情', 'Close details'),
+  save: T('加入收藏', '加入收藏', 'Save to cellar'),
+  saved: T('已收藏 · 点击取消', '已收藏 · 點擊取消', 'Saved · Remove'),
+  loadMore: T('再展开藏酒', '再展開藏酒', 'Show more bottles'),
+  showAll: T('一次展开全部', '一次展開全部', 'Show all bottles')
 };
 
 const POOL = buildQuestionPool(WINES);
@@ -158,11 +163,18 @@ const state = {
   quizIndex: restoredQuestions && Number.isInteger(savedSession.index) ? Math.max(0, Math.min(restoredQuestions.length, savedSession.index)) : 0,
   quizAnswered: restoredQuestions && (savedSession.answered === null || Number.isInteger(savedSession.answered)) ? savedSession.answered : null,
   quizScore: restoredQuestions && Number.isInteger(savedSession.score) ? savedSession.score : 0,
+  quizRoundStreak: restoredQuestions && Number.isInteger(savedSession.roundStreak) ? savedSession.roundStreak : 0,
   quizStreak: Number(localStorage.getItem('cellar-streak') || 0) || 0,
   wrongIds: Array.isArray(readJSON('cellar-wrong', [])) ? readJSON('cellar-wrong', []) : [],
   totalAnswered: Number(localStorage.getItem('cellar-total') || 0) || 0,
   totalCorrect: Number(localStorage.getItem('cellar-correct') || 0) || 0
 };
+
+function getTopicPoolCount(topic) {
+  if (topic === 'wrong') return state.wrongIds.length;
+  if (topic === 'all') return POOL.length;
+  return POOL.filter((q) => q.topic === topic).length;
+}
 
 const tr = (arr) => arr[state.lang];
 function chapTitle(arr) {
@@ -186,6 +198,7 @@ function persist() {
       index: state.quizIndex,
       answered: state.quizAnswered,
       score: state.quizScore,
+      roundStreak: state.quizRoundStreak,
       items: state.quizSession.map((q) => ({ id: q.id, order: q.optionOrder }))
     }));
   } catch {
@@ -200,6 +213,7 @@ function startQuizSession(topic = state.quizTopic, count = state.quizCount) {
   state.quizIndex = 0;
   state.quizAnswered = null;
   state.quizScore = 0;
+  state.quizRoundStreak = 0;
   persist();
 }
 
@@ -298,17 +312,19 @@ function renderWineCard(w, idx = 0, allowSpread = false) {
   const isSpread = allowSpread && idx === 0;
   const plateNum = String(idx + 1).padStart(3, '0');
   return `
-    <article class="wine-card${isSpread ? ' wine-card--spread' : ''}" data-style="${w.style}" data-reveal>
+    <article class="wine-card${isSpread ? ' wine-card--spread' : ''}" data-style="${w.style}">
       <span class="wine-card__index" aria-hidden="true">N° ${plateNum}</span>
       <button type="button" class="fav-btn" data-fav="${w.id}" aria-pressed="${isSaved}" aria-label="${isSaved ? tr(UI.saved) : tr(UI.save)}">
         ${heartSvg(isSaved)}
       </button>
-      <div class="wine-card__plate" data-open="${esc(w.id)}" role="button" tabindex="0" aria-label="${esc(w.name)}">
-        <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" loading="lazy" referrerpolicy="no-referrer" data-bottle-img>
+      <div class="wine-card__plate" aria-hidden="true">
+        <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" width="180" height="230" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-bottle-img>
       </div>
       <div class="wine-card__body">
         <span class="wine-card__venue">${esc(tr(w.venue))}</span>
-        <h3 class="wine-card__name" data-open="${esc(w.id)}">${esc(w.name)}</h3>
+        <h3 class="wine-card__name">
+          <button type="button" class="wine-card__open-btn" data-open="${esc(w.id)}" aria-label="${esc(tr(UI.openDetailPrefix))}${esc(w.name)}">${esc(w.name)}</button>
+        </h3>
         <p class="wine-card__meta">${esc(tr(w.region))} / ${esc(tr(w.grape))}</p>
         <div class="wine-card__appraisal">
           ${renderStars(w.rating)}
@@ -361,15 +377,15 @@ function renderHero() {
             <p class="hero__lead">${tr(UI.heroLead)}</p>
             <div class="hero__actions">
               <button type="button" class="btn btn--primary" data-view="quiz" data-magnetic data-ripple>${tr(UI.ctaQuiz)}</button>
-              <button type="button" class="btn" data-scroll="#cellar-anchor" data-magnetic data-ripple>${tr(UI.ctaCellar)}</button>
+              <button type="button" class="btn" data-scroll="#cellar-anchor" data-magnetic data-ripple>${tr(UI.ctaCellar)} (${WINES.length})</button>
             </div>
           </div>
           <div class="hero__stage" id="hero-parallax">
             ${picks.map((w, i) => `
-              <button type="button" class="triptych-card" data-open="${w.id}" data-parallax-speed="${speeds[i] || '0.02'}">
+              <button type="button" class="triptych-card" data-open="${w.id}" data-parallax-speed="${speeds[i] || '0.02'}" aria-label="${esc(tr(UI.openDetailPrefix))}${esc(w.name)} (${esc(tr(w.venue))})">
                 <span class="triptych-card__plate">${plateLabels[i] || ''}</span>
                 <span class="triptych-card__frame">
-                  <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" referrerpolicy="no-referrer">
+                  <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" width="160" height="215" decoding="async" referrerpolicy="no-referrer">
                 </span>
                 <span class="triptych-card__name">${esc(w.name)}</span>
                 <span class="triptych-card__venue">${esc(tr(w.venue))}</span>
@@ -403,13 +419,17 @@ function renderCellarView() {
       <div class="container">
         <div class="section-bar">
           <h2 class="section-bar__title">${tr(UI.showcaseTitle)}</h2>
-          <span class="section-bar__count">${featured.length}</span>
+          <div class="rail-nav">
+            <span class="section-bar__count">${featured.length}</span>
+            <button type="button" class="rail-btn" id="rail-prev" aria-label="${esc(tr(UI.railPrev))}">‹</button>
+            <button type="button" class="rail-btn" id="rail-next" aria-label="${esc(tr(UI.railNext))}">›</button>
+          </div>
         </div>
-        <div class="snap-rail">
+        <div class="snap-rail" id="showcase-rail">
           ${featured.map((w) => `
-            <button type="button" class="snap-card" data-open="${w.id}">
+            <button type="button" class="snap-card" data-open="${w.id}" aria-label="${esc(tr(UI.openDetailPrefix))}${esc(w.name)} (${esc(tr(w.venue))})">
               <span class="snap-card__media">
-                <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" loading="lazy" referrerpolicy="no-referrer">
+                <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" width="160" height="205" loading="lazy" decoding="async" referrerpolicy="no-referrer">
               </span>
               <span class="snap-card__info">
                 <span class="snap-card__venue">${esc(tr(w.venue))}</span>
@@ -491,27 +511,16 @@ function renderSparklingView() {
   const list = filteredSparklingWines();
   const visible = list.slice(0, state.sparkLimit);
   const sparkQuizCount = POOL.filter((q) => q.topic === 'sparkling').length;
-  const perlageDots = [
-    { x: '12%', sz: '3px', dur: '7.5s', delay: '0s', drift: '6px' },
-    { x: '26%', sz: '4px', dur: '9.2s', delay: '1.8s', drift: '-5px' },
-    { x: '44%', sz: '3px', dur: '8.1s', delay: '3.2s', drift: '8px' },
-    { x: '62%', sz: '5px', dur: '10.4s', delay: '0.9s', drift: '-7px' },
-    { x: '76%', sz: '3px', dur: '7.8s', delay: '2.5s', drift: '5px' },
-    { x: '88%', sz: '4px', dur: '8.8s', delay: '4.1s', drift: '-6px' }
-  ];
 
   return `
     <section class="atlas-section container">
       <div class="bubbles-hero">
-        <div class="perlage" aria-hidden="true">
-          ${perlageDots.map((d) => `<span class="perlage__dot" style="--x:${d.x};--sz:${d.sz};--dur:${d.dur};--delay:${d.delay};--drift:${d.drift}"></span>`).join('')}
-        </div>
         <div class="bubbles-hero__top">
           <div>
             <h1 class="bubbles-hero__title">${tr(UI.bubblesTitle)}</h1>
             <p class="bubbles-hero__lead">${tr(UI.bubblesLead)}</p>
           </div>
-          <button type="button" class="btn btn--primary" id="start-sparkling-quiz" data-magnetic data-ripple>${tr(UI.bubblesQuizCta)} (${sparkQuizCount})</button>
+          <button type="button" class="btn btn--primary" id="start-sparkling-quiz" data-magnetic data-ripple>${tr(UI.bubblesQuizCta)} (${sparkQuizCount} ${tr(UI.quizUnit)})</button>
         </div>
         <div class="bubbles-metrics">
           <div class="bubbles-metric"><span class="bubbles-metric__val">${allBubbles.length}</span><span class="bubbles-metric__lbl">${tr(T('香槟与全球起泡藏酒', '香檳與全球氣泡藏酒', 'Curated Sparkling Bottles'))}</span></div>
@@ -525,7 +534,7 @@ function renderSparklingView() {
         ${SPARKLING_CHAPTERS.map((ch) => `<a class="atlas-toc__link" href="#${ch.id}"><span class="atlas-toc__num">${ch.num}</span><span>${tr(ch.label)}</span></a>`).join('')}
       </nav>
 
-      <div class="atlas-chapter" id="sp-terroir" data-reveal>
+      <div class="atlas-chapter" id="sp-terroir">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.spTerroir)}</h2>
           <span class="section-bar__count">05</span>
@@ -551,7 +560,7 @@ function renderSparklingView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="sp-method" data-reveal>
+      <div class="atlas-chapter" id="sp-method">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.spMethod)}</h2>
           <span class="section-bar__count">07</span>
@@ -575,7 +584,7 @@ function renderSparklingView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="sp-methods" data-reveal>
+      <div class="atlas-chapter" id="sp-methods">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.spMethods)}</h2>
           <span class="section-bar__count">06</span>
@@ -592,7 +601,7 @@ function renderSparklingView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="sp-grapes" data-reveal>
+      <div class="atlas-chapter" id="sp-grapes">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.spGrapes)}</h2>
           <span class="section-bar__count">04</span>
@@ -608,7 +617,7 @@ function renderSparklingView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="sp-codes" data-reveal>
+      <div class="atlas-chapter" id="sp-codes">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.spCodes)}</h2>
           <span class="section-bar__count">${SPARKLING_LABEL_CODES.length}</span>
@@ -638,7 +647,7 @@ function renderSparklingView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="sp-world" data-reveal>
+      <div class="atlas-chapter" id="sp-world">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.spWorld)}</h2>
           <span class="section-bar__count">${GLOBAL_SPARKLING_REGIONS.length}</span>
@@ -649,12 +658,13 @@ function renderSparklingView() {
               <span class="region-cell__country">${tr(r.country)}</span>
               <span class="region-cell__name">${tr(r.name)}</span>
               <span>${tr(r.style)}</span>
+              <span class="row-cue">${tr(UI.filterJumpCue)}</span>
             </button>
           `).join('')}
         </div>
       </div>
 
-      <div class="atlas-chapter" id="sp-service" data-reveal>
+      <div class="atlas-chapter" id="sp-service">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.spService)}</h2>
           <span class="section-bar__count">04</span>
@@ -670,7 +680,7 @@ function renderSparklingView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="sp-cellar" data-reveal>
+      <div class="atlas-chapter" id="sp-cellar">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.spCellar)}</h2>
           <span class="section-bar__count" id="sparkling-count">${list.length} / ${allBubbles.length}</span>
@@ -701,7 +711,7 @@ function renderAtlasView() {
         ${ATLAS_CHAPTERS.map((ch) => `<a class="atlas-toc__link" href="#${ch.id}"><span class="atlas-toc__num">${ch.num}</span><span>${tr(ch.label)}</span></a>`).join('')}
       </nav>
 
-      <div class="atlas-chapter" id="ch-styles" data-reveal>
+      <div class="atlas-chapter" id="ch-styles">
         <div class="section-bar">
           <h1 class="section-bar__title">${chapTitle(UI.atlasStyles)}</h1>
           <span class="section-bar__count">05</span>
@@ -713,12 +723,13 @@ function renderAtlasView() {
               <span class="class-card__en">${c.en}</span>
               <span>${tr(c.method)}</span>
               <span>${tr(c.profile)}</span>
+              <span class="row-cue">${tr(UI.filterJumpCue)}</span>
             </button>
           `).join('')}
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-tasting" data-reveal>
+      <div class="atlas-chapter" id="ch-tasting">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasTasting)}</h2>
           <span class="section-bar__count">05 + 04 + 03</span>
@@ -754,10 +765,10 @@ function renderAtlasView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-sparkling" data-reveal>
+      <div class="atlas-chapter" id="ch-sparkling">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasSparkling)}</h2>
-          <span class="section-bar__count">g/L</span>
+          <button type="button" class="btn btn--ghost btn--compact" data-view="sparkling" data-ripple>${tr(UI.openSparklingFull)}</button>
         </div>
         <div class="compare-grid">
           ${SPARKLING_STYLES.map((sp) => `
@@ -768,28 +779,9 @@ function renderAtlasView() {
             </article>
           `).join('')}
         </div>
-        <div class="pairing-table">
-          ${CHAMPAGNE_TYPES.map((ct) => `
-            <div class="pairing-row">
-              <span class="pairing-row__food">${ct.term}</span>
-              <span class="pairing-row__wine">${tr(ct.meaning)}</span>
-              <span>${tr(ct.style)}</span>
-            </div>
-          `).join('')}
-        </div>
-        <div class="dosage-table">
-          ${CHAMPAGNE_DOSAGE.map((d) => `
-            <div class="dosage-row">
-              <span class="dosage-row__term">${d.term}</span>
-              <span class="dosage-row__sugar">${d.sugar}</span>
-              <div class="dosage-row__bar"><div class="dosage-row__fill" style="transform:scaleX(${d.fill / 100})"></div></div>
-              <span>${tr(d.note)}</span>
-            </div>
-          `).join('')}
-        </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-whites" data-reveal>
+      <div class="atlas-chapter" id="ch-whites">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasWhites)}</h2>
           <span class="section-bar__count">${WHITE_GRAPES.length}</span>
@@ -807,6 +799,7 @@ function renderAtlasView() {
                 ${renderGauge(tr(UI.body), g.body)}
                 ${renderGauge(tr(UI.sweetness), 1)}
               </span>
+              <span class="row-cue">${tr(UI.filterJumpCue)}</span>
             </button>
           `).join('')}
         </div>
@@ -821,7 +814,7 @@ function renderAtlasView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-reds" data-reveal>
+      <div class="atlas-chapter" id="ch-reds">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasReds)}</h2>
           <span class="section-bar__count">${RED_GRAPES.length}</span>
@@ -839,12 +832,13 @@ function renderAtlasView() {
                 ${renderGauge(tr(UI.tannin), g.tannin)}
                 ${renderGauge(tr(UI.body), g.body)}
               </span>
+              <span class="row-cue">${tr(UI.filterJumpCue)}</span>
             </button>
           `).join('')}
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-regions" data-reveal>
+      <div class="atlas-chapter" id="ch-regions">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasRegions)}</h2>
           <span class="section-bar__count">${WORLD_REGIONS.length}</span>
@@ -864,12 +858,13 @@ function renderAtlasView() {
               <span class="region-cell__country">${tr(r.country)}</span>
               <span class="region-cell__name">${tr(r.name)}</span>
               <span>${tr(r.style)}</span>
+              <span class="row-cue">${tr(UI.filterJumpCue)}</span>
             </button>
           `).join('')}
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-labels" data-reveal>
+      <div class="atlas-chapter" id="ch-labels">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasLabels)}</h2>
           <span class="section-bar__count">${LABEL_TOKENS.length}</span>
@@ -900,7 +895,7 @@ function renderAtlasView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-sweet" data-reveal>
+      <div class="atlas-chapter" id="ch-sweet">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasSweet)}</h2>
           <span class="section-bar__count">${SWEET_METHODS.length}</span>
@@ -916,7 +911,7 @@ function renderAtlasView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-pairing" data-reveal>
+      <div class="atlas-chapter" id="ch-pairing">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasPairing)}</h2>
           <span class="section-bar__count">${PAIRING_MATRIX.length}</span>
@@ -932,7 +927,7 @@ function renderAtlasView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-vinification" data-reveal>
+      <div class="atlas-chapter" id="ch-vinification">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasVinification)}</h2>
           <span class="section-bar__count">06</span>
@@ -948,7 +943,7 @@ function renderAtlasView() {
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-service" data-reveal>
+      <div class="atlas-chapter" id="ch-service">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasService)}</h2>
           <span class="section-bar__count">04 + 05</span>
@@ -963,18 +958,27 @@ function renderAtlasView() {
           `).join('')}
         </div>
         <div class="metric-table">
-          ${WINE_FAULTS.map((f) => `
-            <div class="metric-row">
-              <span class="metric-row__name">${tr(f.name)}</span>
-              <span class="metric-row__en">${f.en}</span>
-              <span>${tr(f.sign)}</span>
-              <span>${tr(f.action)}</span>
-            </div>
-          `).join('')}
+          ${WINE_FAULTS.map((f) => {
+            const isSevere = /TCA|Oxidation|\bVA\b/.test(f.en);
+            const isRecover = /Sulfur/.test(f.en);
+            const badge = isSevere
+              ? `<span class="fault-badge fault-badge--err">${tr(T('需换瓶处理', '需換瓶處理', 'Replace bottle'))}</span>`
+              : isRecover
+                ? `<span class="fault-badge fault-badge--ok">${tr(T('可醒酒散开', '可醒酒散開', 'Decant to lift'))}</span>`
+                : `<span class="fault-badge fault-badge--note">${tr(T('视程度判断', '視程度判斷', 'Assess intensity'))}</span>`;
+            return `
+              <div class="metric-row">
+                <span class="metric-row__name">${tr(f.name)} ${badge}</span>
+                <span class="metric-row__en">${f.en}</span>
+                <span>${tr(f.sign)}</span>
+                <span>${tr(f.action)}</span>
+              </div>
+            `;
+          }).join('')}
         </div>
       </div>
 
-      <div class="atlas-chapter" id="ch-classification" data-reveal>
+      <div class="atlas-chapter" id="ch-classification">
         <div class="section-bar">
           <h2 class="section-bar__title">${chapTitle(UI.atlasClassification)}</h2>
           <span class="section-bar__count">06</span>
@@ -994,12 +998,13 @@ function renderAtlasView() {
 }
 
 function renderQuizStatsInner() {
-  const accuracy = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
   const total = state.quizSession.length;
+  const answeredInRound = Math.min(total, state.quizIndex + (state.quizAnswered !== null ? 1 : 0));
+  const roundAccuracy = answeredInRound ? Math.round((state.quizScore / answeredInRound) * 100) : 0;
   return `
     <span class="quiz-stat">${tr(UI.quizCorrect)} <strong>${state.quizScore}/${total}</strong></span>
-    <span class="quiz-stat">${tr(UI.quizStreak)} <strong>${state.quizStreak}</strong></span>
-    <span class="quiz-stat">${tr(UI.quizAccuracy)} <strong>${accuracy}%</strong></span>
+    <span class="quiz-stat">${tr(UI.quizStreak)} <strong>${state.quizRoundStreak}</strong></span>
+    <span class="quiz-stat">${tr(UI.quizAccuracy)} <strong>${roundAccuracy}%</strong></span>
   `;
 }
 
@@ -1025,7 +1030,7 @@ function renderQuizStageInner() {
       </div>
       ${current.wine ? `
         <div class="quiz-bottle">
-          <img src="${esc(safeUrl(current.wine.img))}" alt="" referrerpolicy="no-referrer">
+          <img src="${esc(safeUrl(current.wine.img))}" alt="" width="84" height="114" decoding="async" referrerpolicy="no-referrer">
           <div>
             <p class="quiz-bottle__label">${esc(current.subtitle || '')}</p>
             <p>${esc(tr(current.wine.venue))}</p>
@@ -1084,10 +1089,10 @@ function renderQuizView() {
           <div class="seg-group" data-seg="quiz-count" role="group" aria-label="Questions per round">
             <span class="seg-thumb" aria-hidden="true"></span>
             ${[10, 15, 25, 40].map((n) => `
-              <button type="button" class="seg-btn" data-qcount="${n}" aria-pressed="${state.quizCount === n}">${n}</button>
+              <button type="button" class="seg-btn" data-qcount="${n}" aria-pressed="${state.quizCount === n}">${n} ${tr(UI.quizUnit)}</button>
             `).join('')}
           </div>
-          <button type="button" class="btn btn--ghost" id="quiz-reshuffle" data-magnetic data-ripple>${tr(UI.quizReshuffle)} (${POOL.length})</button>
+          <button type="button" class="btn btn--ghost" id="quiz-reshuffle" data-magnetic data-ripple>${tr(UI.quizReshuffle)} (${getTopicPoolCount(state.quizTopic)} ${tr(UI.quizUnit)})</button>
         </div>
       </div>
 
@@ -1118,7 +1123,7 @@ function render(forceShell = false) {
       <header class="masthead">
         <div class="container masthead__inner">
           <a href="#top" class="brand" data-view="cellar">
-            <img class="brand__mark" src="./assets/logo.svg?v=20261222e" alt="" width="34" height="34">
+            <img class="brand__mark" src="./assets/logo.svg?v=20261222f" alt="" width="34" height="34">
             <span class="brand__copy">
               <span class="brand__title">${tr(UI.brand)}</span>
               <span class="brand__by">${tr(UI.brandBy)}</span>
@@ -1298,7 +1303,7 @@ function openWineDialog(id) {
     <div class="wine-dialog__inner">
       <button type="button" class="wine-dialog__close" data-close-dialog aria-label="${tr(UI.close)}">×</button>
       <div class="wine-dialog__plate">
-        <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" referrerpolicy="no-referrer">
+        <img src="${esc(safeUrl(w.img))}" alt="${esc(w.name)}" width="220" height="290" decoding="async" referrerpolicy="no-referrer">
       </div>
       <div class="wine-dialog__content">
         <span class="wine-card__venue">${esc(tr(w.venue))}</span>
@@ -1308,16 +1313,18 @@ function openWineDialog(id) {
         <div class="dialog-row"><span class="dialog-row__k">${tr(UI.classLabel)}</span><span class="dialog-row__v">${esc(tr(w.classification))}</span></div>
         <div class="dialog-row"><span class="dialog-row__k">${tr(UI.aromaLabel)}</span><span class="dialog-row__v">${esc(tr(w.aromas))}</span></div>
         <div class="dialog-row"><span class="dialog-row__k">${tr(UI.pairingLabel)}</span><span class="dialog-row__v">${esc(tr(w.pairing))}</span></div>
-        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.tempLabel)}</span><span class="dialog-row__v">${esc(w.temp)}</span></div>
-        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.priceLabel)}</span><span class="dialog-row__v">${esc(w.price || '')}</span></div>
-        <div class="dialog-row"><span class="dialog-row__k">${tr(UI.ratingLabel)}</span><span class="dialog-row__v">${renderStars(w.rating)}</span></div>
+        <div class="dialog-row dialog-row--split">
+          <div><span class="dialog-row__k">${tr(UI.tempLabel)}</span><span class="dialog-row__v">${esc(w.temp)}</span></div>
+          <div><span class="dialog-row__k">${tr(UI.priceLabel)}</span><span class="dialog-row__v">${esc(w.price || '')}</span></div>
+          <div><span class="dialog-row__k">${tr(UI.ratingLabel)}</span><span class="dialog-row__v">${renderStars(w.rating)}</span></div>
+        </div>
         <div class="gauges">
           ${renderGauge(tr(UI.acidity), w.profile.acidity)}
           ${renderGauge(w.style === 'red' ? tr(UI.tannin) : tr(UI.sweetness), w.style === 'red' ? w.profile.tannin : w.profile.sweetness)}
           ${renderGauge(tr(UI.body), w.profile.body)}
         </div>
-        <div style="padding-top:0.5rem;">
-          <button type="button" class="btn ${isSaved ? 'btn--primary' : ''}" data-fav="${w.id}" data-ripple>
+        <div class="wine-dialog__actions">
+          <button type="button" class="btn ${isSaved ? 'btn--primary' : ''}" data-fav="${w.id}" aria-pressed="${isSaved}" data-ripple>
             ${heartSvg(isSaved)} <span>${isSaved ? tr(UI.saved) : tr(UI.save)}</span>
           </button>
         </div>
@@ -1441,6 +1448,10 @@ function updateQuizStageOnly() {
   }
   stage.innerHTML = renderQuizStageInner();
   if (stats) stats.innerHTML = renderQuizStatsInner();
+  const reshuffleBtn = document.getElementById('quiz-reshuffle');
+  if (reshuffleBtn) {
+    reshuffleBtn.textContent = `${tr(UI.quizReshuffle)} (${getTopicPoolCount(state.quizTopic)} ${tr(UI.quizUnit)})`;
+  }
   const wrongBtn = document.querySelector('[data-topic="wrong"]');
   if (wrongBtn) {
     if (state.wrongIds.length) {
@@ -1478,10 +1489,12 @@ function answerQuiz(idx) {
   state.totalAnswered += 1;
   if (idx === current.correctIndex) {
     state.quizScore += 1;
+    state.quizRoundStreak += 1;
     state.quizStreak += 1;
     state.totalCorrect += 1;
     state.wrongIds = state.wrongIds.filter((id) => id !== current.id);
   } else {
+    state.quizRoundStreak = 0;
     state.quizStreak = 0;
     if (!state.wrongIds.includes(current.id)) state.wrongIds.push(current.id);
   }
@@ -1513,11 +1526,6 @@ window.addEventListener('scroll', () => {
       card.style.setProperty('--py', `${offset.toFixed(1)}px`);
     });
   }
-  if (!CSS.supports('animation-timeline: scroll()')) {
-    const bar = document.getElementById('spine-bar');
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (bar && max > 0) bar.style.transform = `scaleY(${Math.min(1, y / max)})`;
-  }
 }, { passive: true });
 
 window.addEventListener('resize', () => requestAnimationFrame(syncAllSegThumbs));
@@ -1526,6 +1534,15 @@ window.addEventListener('resize', () => requestAnimationFrame(syncAllSegThumbs))
 document.addEventListener('click', (e) => {
   const rippleTarget = e.target.closest('[data-ripple]');
   if (rippleTarget) spawnRipple(rippleTarget, e);
+
+  if (e.target.closest('#rail-prev') || e.target.closest('#rail-next')) {
+    const rail = document.getElementById('showcase-rail');
+    if (rail) {
+      const dir = e.target.closest('#rail-prev') ? -1 : 1;
+      rail.scrollBy({ left: dir * 640, behavior: REDUCED() ? 'auto' : 'smooth' });
+    }
+    return;
+  }
 
   const closeBtn = e.target.closest('[data-close-dialog]');
   if (closeBtn) {
@@ -1771,14 +1788,8 @@ document.addEventListener('change', (e) => {
   }
 });
 
-/* Keyboard shortcuts: Enter/Space on wine plate, 1-4 & Enter in quiz */
+/* Keyboard shortcuts: 1-4 & Enter in quiz (native <button> handles card Enter/Space) */
 document.addEventListener('keydown', (e) => {
-  const openPlate = e.target.closest && e.target.closest('[data-open]');
-  if (openPlate && (e.key === 'Enter' || e.key === ' ')) {
-    e.preventDefault();
-    openWineDialog(openPlate.dataset.open);
-    return;
-  }
   if (state.view !== 'quiz' || document.getElementById('wine-dialog').open) return;
   if (['1', '2', '3', '4'].includes(e.key) && state.quizAnswered === null) {
     answerQuiz(Number(e.key) - 1);
